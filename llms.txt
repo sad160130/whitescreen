@@ -11,6 +11,10 @@ WhiteScreen.wiki turns a browser window into a solid color screen. Pick a color,
 - [About](https://whitescreen.wiki/about.html): What the site is for, and how solid colors are used for focus and calm.
 - [FAQ](https://whitescreen.wiki/faq.html): Fullscreen use, eye comfort, offline use, and photography lighting.
 - [Contact](https://whitescreen.wiki/contact.html): Write to support@whitescreen.wiki. The form opens the visitor's email app.
+- [Privacy policy](https://whitescreen.wiki/privacy.html): What the site stores, and how content-area advertising cookies would work.
+- [Terms of service](https://whitescreen.wiki/terms.html): Rules for using the free color screens.
+
+The fullscreen color canvas is always ad-free. Advertising, if added, would appear in the content around the canvas, not on the color display.
 
 ## Color screens
 
