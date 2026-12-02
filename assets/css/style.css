@@ -504,6 +504,11 @@ strong {
 
 .hero-cta {
     margin-bottom: var(--space-2xl);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
 }
 
 .color-quick-access {
