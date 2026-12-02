@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dead Pixel Test &amp; Stuck Pixel Fixer — Free Online Tool</title>
+    <meta name="description" content="Free dead pixel test and stuck pixel fixer. Spot dead (always black), stuck (red, green, or blue), and hot (always white) pixels. The fullscreen canvas is 100% ad-free.">
+    <meta name="keywords" content="dead pixel test, stuck pixel test, stuck pixel fixer, hot pixel, monitor test, screen test">
+    <link rel="canonical" href="https://whitescreen.wiki/dead-pixel-test.html">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="WhiteScreen.wiki">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:title" content="Dead Pixel Test &amp; Stuck Pixel Fixer — Free Online Tool">
+    <meta property="og:description" content="Cycle black, white, red, green, and blue in a fullscreen canvas that is always 100% ad-free. Optional stuck pixel fixer with a seizure warning.">
+    <meta property="og:image" content="https://whitescreen.wiki/assets/img/og-image.png">
+    <meta property="og:url" content="https://whitescreen.wiki/dead-pixel-test.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WhiteScreen.wiki">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dead Pixel Test &amp; Stuck Pixel Fixer — Free Online Tool">
+    <meta name="twitter:description" content="Find dead, stuck, and hot pixels on any monitor, laptop, tablet, or phone. Fullscreen canvas is 100% ad-free.">
+    <meta name="twitter:image" content="https://whitescreen.wiki/assets/img/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/dead-pixel-test.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Dead Pixel Test & Stuck Pixel Fixer",
+        "url": "https://whitescreen.wiki/dead-pixel-test.html",
+        "description": "Free fullscreen dead pixel test and stuck pixel fixer. Cycle solid colors to spot dead, stuck, and hot pixels. The fullscreen canvas is always 100% ad-free.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Works in current desktop, laptop, tablet, and phone browsers.",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Fullscreen dead pixel test",
+            "Black, white, red, green, and blue cycle",
+            "Cyan, magenta, yellow, and dark gray uniformity checks",
+            "Click, tap, and keyboard controls",
+            "Optional 3, 5, and 10 second auto-cycle",
+            "Stuck pixel fixer with photosensitive epilepsy confirmation",
+            "Fullscreen canvas is always 100% ad-free"
+        ],
+        "screenshot": "https://whitescreen.wiki/assets/img/og-image.png"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is the difference between a dead pixel and a stuck pixel?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The difference between a dead pixel and a stuck pixel is that a dead pixel stays black on every color, while a stuck pixel stays lit in one color, usually red, green, or blue. A hot pixel is a third case: it stays white because it never turns off. Fullscreen black, white, red, green, and blue make each kind visible."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can a dead pixel be fixed, or only a stuck pixel?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A dead pixel usually cannot be fixed with software, because the subpixels never turn on. Only a stuck pixel sometimes clears after a rapid red, green, and blue cycle over that spot. Flashing does not repair a dead pixel. Pressing on the panel can crack it, Dell says not to rely on pixel-fixing software, and no method is guaranteed."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How many dead pixels qualify for a monitor warranty replacement?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "How many dead pixels qualify for a monitor warranty replacement depends on the brand, the panel, and the country. There is no single count. ISO 9241-307 defines pixel-fault classes, and Dell, LG, ASUS, and Samsung each publish their own limits. Check the policy for the exact model before the return window closes."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does the stuck pixel fixer work on OLED and LCD screens?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The stuck pixel fixer is a common attempt on LCD screens, where a stuck subpixel is sometimes freed by rapid color cycling. It does not repair a dead pixel. OLED pixels are driven differently, so the same flash is less predictable and should be used only after the seizure warning is accepted."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I test a new monitor before my return window closes?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "To test a new monitor before the return window closes, clean the panel, dim the room, and cycle fullscreen black, white, red, green, and blue, including the edges and corners. Photograph any dot that does not change color, then compare it with the maker policy while the display can still be returned."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How long should I run the stuck pixel fixer?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Run the stuck pixel fixer for 5 to 10 minutes with the flashing square placed on the stuck subpixel, then recheck the solid colors. Stop sooner if the pixel clears or if the flashing feels uncomfortable. A longer run is not a promise that the pixel will recover."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header" id="site-header">
+        <nav class="nav-container">
+            <a href="/" class="logo" aria-label="WhiteScreen.wiki Home">
+                <span class="logo-icon">&#9711;</span>
+                <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/colors.html">Colors</a></li>
+                <li><a href="/dead-pixel-test.html" class="active">Pixel Test</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dpt-page" id="dpt-main">
+        <div class="container">
+            <p class="dpt-kicker">Free online tool</p>
+            <h1>Dead Pixel Test &amp; Stuck Pixel Fixer</h1>
+            <p class="dpt-answer" id="direct-answer">A dead pixel is always black because it never turns on. A stuck pixel locks on red, green, or blue. A hot pixel stays white because it never turns off. Use fullscreen solid colors to see which kind you have.</p>
+            <p>The same names vary slightly by brand. Dell calls an always-white pixel a bright pixel and an always-black pixel a dark or dead pixel. This test uses solid colors so you can see the dot either way.</p>
+
+            <div class="dpt-actions">
+                <button type="button" class="btn btn-primary btn-large" id="dpt-start">Start fullscreen test</button>
+                <button type="button" class="btn btn-outline btn-large" id="dpt-open-fixer">Open stuck pixel fixer</button>
+            </div>
+            <p class="dpt-adfree">The fullscreen canvas is always 100% ad-free.</p>
+            <div class="dpt-cycle" role="group" aria-label="Auto-cycle timer">
+                <span class="dpt-cycle-label">Auto-cycle</span>
+                <button type="button" class="dpt-seg" data-cycle="0" aria-pressed="true">Off</button>
+                <button type="button" class="dpt-seg" data-cycle="3000" aria-pressed="false">3s</button>
+                <button type="button" class="dpt-seg" data-cycle="5000" aria-pressed="false">5s</button>
+                <button type="button" class="dpt-seg" data-cycle="10000" aria-pressed="false">10s</button>
+            </div>
+            <p>Works on a desktop, laptop, tablet, or phone. Click or tap the canvas for the next color. Space or the right arrow also steps forward. The left arrow steps back. Press Esc, double-tap the canvas, or use Exit to leave. The floating controls hide after 2 seconds of mouse inactivity.</p>
+            <noscript>
+                <p>The fullscreen cycle and the stuck pixel fixer need JavaScript. The checklist, definitions, and source links on this page work without it.</p>
+            </noscript>
+
+            <aside class="dpt-warning-banner" role="note">
+                <p><strong>Photosensitive epilepsy warning.</strong> The stuck pixel fixer flashes red, green, and blue rapidly inside a small square. Flashing lights can trigger seizures in people with photosensitive epilepsy, even from a small area. The fixer does not start until you confirm that you understand this risk. Do not start it if flashing lights are a risk for you or for anyone who can see the screen.</p>
+            </aside>
+            <p>The fixer is a 100 by 100 pixel square. Drag it onto a colored dot and pull the corner to resize it. Leave it there for 5 or 10 minutes, then recheck the solid colors. It does not repair a dead pixel. Dell’s pixel guidelines say a dead pixel cannot be brought back, and Dell tells owners not to rely on pixel-fixing software or to press on the panel. Treat the square as an optional attempt, not a repair.</p>
+
+            <section class="dpt-section" id="checklist" aria-labelledby="checklist-heading">
+                <h2 id="checklist-heading">New Monitor Inspection Checklist</h2>
+                <ol>
+                    <li>Clean the screen first. Dust and a speck of lint look like a dead pixel.</li>
+                    <li>Dim the room so a single dot is not lost in glare or a bright window.</li>
+                    <li>Cycle <a href="/black-screen.html">black</a>, <a href="/white-screen.html">white</a>, <a href="/red-screen.html">red</a>, <a href="/green-screen.html">green</a>, and <a href="/blue-screen.html">blue</a>. Start with black, then step through the rest.</li>
+                    <li>Check the edges and the corners, not only the middle of the panel.</li>
+                    <li>If a colored dot stays lit, you can run the stuck pixel fixer for 5 to 10 minutes. A black dot that never turns on is a dead pixel, and flashing will not repair it.</li>
+                    <li>Optional: cyan, magenta, yellow, plus 5% dark gray (#0D0D0D) and 10% dark gray (#1A1A1A), for a single subpixel and for near-black uniformity.</li>
+                </ol>
+            </section>
+
+            <section class="dpt-section" id="color-guide" aria-labelledby="color-guide-heading">
+                <h2 id="color-guide-heading">What each color shows</h2>
+                <p>Look for a dot that stays the same when the background changes. A dead pixel is black on white and on the primary colors. A stuck or hot pixel is bright on black.</p>
+                <div class="dpt-table-wrap">
+                    <table class="dpt-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Color</th>
+                                <th scope="col">Hex</th>
+                                <th scope="col">What a defect looks like</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#000000;"></span>Pure Black</td>
+                                <td>#000000</td>
+                                <td>Stuck and hot pixels show as bright dots. On an LCD, gray corners are often backlight bleed, which is a different issue.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#FFFFFF;"></span>Pure White</td>
+                                <td>#FFFFFF</td>
+                                <td>Dead pixels show as black dots. A dark subpixel can look like a small colored shadow.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#FF0000;"></span>Red</td>
+                                <td>#FF0000</td>
+                                <td>A green or blue speck is another subpixel stuck on. A dark speck can be a red subpixel that is off.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#00FF00;"></span>Green</td>
+                                <td>#00FF00</td>
+                                <td>A red or blue speck is another subpixel stuck on. A dark speck can be a green subpixel that is off.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#0000FF;"></span>Blue</td>
+                                <td>#0000FF</td>
+                                <td>A red or green speck is another subpixel stuck on. A dark speck can be a blue subpixel that is off.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#00FFFF;"></span>Cyan</td>
+                                <td>#00FFFF</td>
+                                <td>Optional. Cyan is green plus blue, so a missing red subpixel is easier to separate from the background.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#FF00FF;"></span>Magenta</td>
+                                <td>#FF00FF</td>
+                                <td>Optional. Magenta is red plus blue, so a missing green subpixel stands out.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#FFFF00;"></span>Yellow</td>
+                                <td>#FFFF00</td>
+                                <td>Optional. Yellow is red plus green, so a missing blue subpixel stands out.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#0D0D0D;"></span>5% dark gray</td>
+                                <td>#0D0D0D</td>
+                                <td>Optional. Near-black field for clouding, glow, and backlight uniformity.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="dpt-swatch" style="background:#1A1A1A;"></span>10% dark gray</td>
+                                <td>#1A1A1A</td>
+                                <td>Optional. A slightly lighter uniformity check when pure black hides gray patches.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="dpt-section" id="primary-sources" aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Primary sources</h2>
+                <p>These are the standard and the manufacturer policies, not a generic blog recap. Limits differ by brand, model, and country. The warranty that counts is the one that came with your display.</p>
+
+                <article class="dpt-source">
+                    <h3>ISO 9241-307:2008</h3>
+                    <p>ISO catalog entry for <cite>Ergonomics of human-system interaction — Part 307: Analysis and compliance test methods for electronic visual displays</cite>. It is the compliance-test standard that includes pixel-fault classification. ISO confirmed this edition in 2024.</p>
+                    <p><a href="https://www.iso.org/standard/40102.html" rel="noopener noreferrer">ISO 9241-307:2008 on iso.org</a></p>
+                </article>
+
+                <article class="dpt-source">
+                    <h3>Dell Display Pixel Guidelines</h3>
+                    <p>Dell KB 000126004 defines pixels, subpixels, bright pixels, and dark pixels, and it publishes the allowance tables for Dell monitors, laptops, and all-in-one computers. Premium Panel Exchange models allow zero bright pixels. Dell also says a dead pixel cannot be repaired and tells owners not to use pixel-fixing software or to press on the screen.</p>
+                    <p><a href="https://www.dell.com/support/kbdoc/en-us/000126004/dell-display-pixel-guidelines" rel="noopener noreferrer">Dell Display Pixel Guidelines</a></p>
+                </article>
+
+                <article class="dpt-source">
+                    <h3>LG LCD Monitor Pixel Policy</h3>
+                    <p>LG’s pixel policy PDF defines bright and dark subpixels and the counts LG allows by resolution. The US support article explains how LG says to check bright dots on a black screen and dark dots on red, green, and blue.</p>
+                    <p><a href="https://www.lg.com/content/dam/channel/wcms/ca_en/products/documents/LG%20LCD%20Monitor%20Pixel%20Policy.pdf" rel="noopener noreferrer">LG Electronics LCD Monitor Pixel Policy (PDF)</a></p>
+                    <p><a href="https://www.lg.com/us/support/help-library/lg-monitor-troubleshooting-the-monitor-screen--20153192527480" rel="noopener noreferrer">LG monitor screen troubleshooting</a></p>
+                </article>
+
+                <article class="dpt-source">
+                    <h3>ASUS Zero Bright Dot</h3>
+                    <p>ASUS describes a bright dot as a subpixel that is permanently on, showing red, green, or blue. The same article says a dark dot is a subpixel that is permanently off, and that dark dots are not part of the Zero Bright Dot program. Covered models and time limits are on the ASUS page.</p>
+                    <p><a href="https://www.asus.com/us/support/article/696/" rel="noopener noreferrer">ASUS Zero Bright Dot policy</a></p>
+                </article>
+
+                <article class="dpt-source">
+                    <h3>Samsung pixel policy and warranty</h3>
+                    <p>Samsung’s German support article on TFT pixel defects explains bright, dark, and subpixel faults and publishes a class table it attributes to ISO 9241-307. The page is in German. Samsung Singapore’s limited warranty says black dots not exceeding 7 are within that region’s factory specification, and it gives monitors a 7-day zero bright-dot exchange. Other countries publish different terms.</p>
+                    <p><a href="https://www.samsung.com/de/support/displays/pixelfehler-monitore/" rel="noopener noreferrer">Samsung: pixel defects on TFT monitors (Germany)</a></p>
+                    <p><a href="https://www.samsung.com/sg/support/warranty/" rel="noopener noreferrer">Samsung product warranty (Singapore)</a></p>
+                </article>
+            </section>
+
+            <section class="dpt-section dpt-faq" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Dead pixel test FAQ</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>What is the difference between a dead pixel and a stuck pixel?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p class="dpt-faq-a">The difference between a dead pixel and a stuck pixel is that a dead pixel stays black on every color, while a stuck pixel stays lit in one color, usually red, green, or blue. A hot pixel is a third case: it stays white because it never turns off. Fullscreen black, white, red, green, and blue make each kind visible.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Can a dead pixel be fixed, or only a stuck pixel?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p class="dpt-faq-a">A dead pixel usually cannot be fixed with software, because the subpixels never turn on. Only a stuck pixel sometimes clears after a rapid red, green, and blue cycle over that spot. Flashing does not repair a dead pixel. Pressing on the panel can crack it, Dell says not to rely on pixel-fixing software, and no method is guaranteed.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How many dead pixels qualify for a monitor warranty replacement?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p class="dpt-faq-a">How many dead pixels qualify for a monitor warranty replacement depends on the brand, the panel, and the country. There is no single count. ISO 9241-307 defines pixel-fault classes, and Dell, LG, ASUS, and Samsung each publish their own limits. Check the policy for the exact model before the return window closes.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Does the stuck pixel fixer work on OLED and LCD screens?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p class="dpt-faq-a">The stuck pixel fixer is a common attempt on LCD screens, where a stuck subpixel is sometimes freed by rapid color cycling. It does not repair a dead pixel. OLED pixels are driven differently, so the same flash is less predictable and should be used only after the seizure warning is accepted.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How do I test a new monitor before my return window closes?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p class="dpt-faq-a">To test a new monitor before the return window closes, clean the panel, dim the room, and cycle fullscreen black, white, red, green, and blue, including the edges and corners. Photograph any dot that does not change color, then compare it with the maker policy while the display can still be returned.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How long should I run the stuck pixel fixer?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p class="dpt-faq-a">Run the stuck pixel fixer for 5 to 10 minutes with the flashing square placed on the stuck subpixel, then recheck the solid colors. Stop sooner if the pixel clears or if the flashing feels uncomfortable. A longer run is not a promise that the pixel will recover.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-colors" aria-labelledby="related-heading">
+                <h2 id="related-heading">Solid color screens</h2>
+                <p>Each primary color also has its own fullscreen page if you only need one field.</p>
+                <div class="related-colors-grid">
+                    <a class="related-color-card" href="/black-screen.html">
+                        <div class="color-preview" style="background-color:#000000;"></div>
+                        <span>Black screen</span>
+                    </a>
+                    <a class="related-color-card" href="/white-screen.html">
+                        <div class="color-preview" style="background-color:#ffffff;"></div>
+                        <span>White screen</span>
+                    </a>
+                    <a class="related-color-card" href="/red-screen.html">
+                        <div class="color-preview" style="background-color:#ff0000;"></div>
+                        <span>Red screen</span>
+                    </a>
+                    <a class="related-color-card" href="/green-screen.html">
+                        <div class="color-preview" style="background-color:#00ff00;"></div>
+                        <span>Green screen</span>
+                    </a>
+                    <a class="related-color-card" href="/blue-screen.html">
+                        <div class="color-preview" style="background-color:#0000ff;"></div>
+                        <span>Blue screen</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="dpt-care" id="monitor-care" aria-labelledby="monitor-care-heading">
+                <h2 id="monitor-care-heading">Monitor Care &amp; Replacement</h2>
+                <p>This slot is reserved for monitor care guidance. It is not monetized: no ads, no product links, and no affiliate offers.</p>
+                <div id="monitor-care-slot" data-slot="monitor-care" data-monetized="false"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-icon">&#9711;</span>
+                        <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+                    </a>
+                    <p class="footer-tagline">The fullscreen canvas is always 100% ad-free.</p>
+                </div>
+                <div class="footer-meta">
+                    <p>&copy; 2026 WhiteScreen.wiki. All rights reserved.</p>
+                    <p class="footer-links">
+                        <a href="/privacy.html">Privacy</a> ·
+                        <a href="/terms.html">Terms</a> ·
+                        <a href="/contact.html">Contact</a> ·
+                        <a href="/sitemap.xml">Sitemap</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="dpt-stage" class="dpt-stage" hidden tabindex="-1" role="region" aria-label="Fullscreen dead pixel test" data-color="#000000">
+        <div id="dpt-canvas"></div>
+        <div id="dpt-fixer" hidden data-state="off">
+            <div id="dpt-flash" class="dpt-fixer-flash" aria-hidden="true"></div>
+            <div class="dpt-fixer-chrome">
+                <span id="dpt-fixer-time">10:00</span>
+                <button type="button" id="dpt-fixer-stop">Stop</button>
+            </div>
+            <button type="button" class="dpt-resize" id="dpt-resize" aria-label="Resize the flashing square"></button>
+        </div>
+        <div id="dpt-hud" class="dpt-hud">
+            <p class="dpt-hud-name"><span id="dpt-name">Pure Black</span> <span id="dpt-hex">#000000</span></p>
+            <p id="dpt-note">Hot and stuck pixels show as bright dots.</p>
+            <p id="dpt-count">1 / 10</p>
+            <div class="dpt-hud-row">
+                <button type="button" id="dpt-prev">Previous</button>
+                <button type="button" id="dpt-next">Next</button>
+                <button type="button" id="dpt-exit">Exit</button>
+                <button type="button" id="dpt-hud-fixer">Stuck pixel fixer</button>
+            </div>
+            <div class="dpt-hud-row" role="group" aria-label="Auto-cycle timer in the test">
+                <button type="button" data-cycle="0" aria-pressed="true">Off</button>
+                <button type="button" data-cycle="3000" aria-pressed="false">3s</button>
+                <button type="button" data-cycle="5000" aria-pressed="false">5s</button>
+                <button type="button" data-cycle="10000" aria-pressed="false">10s</button>
+            </div>
+            <p class="dpt-hud-help">Click, Space, or Right arrow: next color. Left arrow: previous. Esc or double-tap: exit. This canvas is 100% ad-free.</p>
+        </div>
+        <p id="dpt-live" class="dpt-sr" aria-live="polite"></p>
+    </div>
+
+    <div id="dpt-warn" class="dpt-modal" hidden>
+        <div class="dpt-modal-card" id="dpt-warn-card" role="dialog" aria-modal="true" aria-labelledby="dpt-warn-title" aria-describedby="dpt-warn-desc">
+            <p class="dpt-modal-flag">Photosensitive epilepsy warning</p>
+            <h2 id="dpt-warn-title">The stuck pixel fixer flashes red, green, and blue rapidly</h2>
+            <p id="dpt-warn-desc">Flashing lights can trigger seizures in people with photosensitive epilepsy, even from a small square. Do not start if that is a risk for you or for anyone who can see the screen. Nothing flashes until you confirm. The square starts at 100 by 100 pixels. Drag it onto the dot and resize it from the corner.</p>
+            <fieldset>
+                <legend>Run time</legend>
+                <label><input type="radio" name="dpt-minutes" value="5"> 5 minutes</label>
+                <label><input type="radio" name="dpt-minutes" value="10" checked> 10 minutes</label>
+            </fieldset>
+            <label class="dpt-confirm">
+                <input type="checkbox" id="dpt-warn-ok">
+                I understand the seizure risk and I want to start the flashing square.
+            </label>
+            <div class="dpt-actions">
+                <button type="button" class="btn btn-primary" id="dpt-warn-start" disabled>Start stuck pixel fixer</button>
+                <button type="button" class="btn btn-outline" id="dpt-warn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/dead-pixel-test.js"></script>
+</body>
+</html>

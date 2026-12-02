@@ -6,7 +6,7 @@
       "has": [
         {
           "type": "host",
-          "value": "www\\.whitescreen\\.wiki"
+          "value": "www.whitescreen.wiki"
         }
       ],
       "destination": "https://whitescreen.wiki/:path*",
