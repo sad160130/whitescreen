@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Test — Free Display &amp; Color Accuracy Suite</title>
+    <meta name="description" content="Free monitor test for dead pixels, gamma 2.2 banding, contrast, sRGB color accuracy, and backlight uniformity, plus an 8-step new-monitor checklist.">
+    <meta name="keywords" content="monitor test, test my monitor, display test, color accuracy test, new monitor inspection, gamma 2.2, backlight bleed, dead pixel test">
+    <link rel="canonical" href="https://whitescreen.wiki/monitor-test.html">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="WhiteScreen.wiki">
+    <meta name="theme-color" content="#111111">
+
+    <meta property="og:title" content="Monitor Test — Free Display &amp; Color Accuracy Suite">
+    <meta property="og:description" content="Free monitor test for dead pixels, gamma 2.2 banding, contrast, sRGB color accuracy, and backlight uniformity, plus an 8-step new-monitor checklist.">
+    <meta property="og:image" content="https://whitescreen.wiki/assets/img/og-monitor-test.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Monitor test suite frame with color bars, a gray ramp, and 24 reference patches">
+    <meta property="og:url" content="https://whitescreen.wiki/monitor-test.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WhiteScreen.wiki">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Monitor Test — Free Display &amp; Color Accuracy Suite">
+    <meta name="twitter:description" content="Free monitor test for dead pixels, gamma 2.2 banding, contrast, sRGB color accuracy, and backlight uniformity, plus an 8-step new-monitor checklist.">
+    <meta name="twitter:image" content="https://whitescreen.wiki/assets/img/og-monitor-test.png">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/monitor-test.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Monitor Test",
+        "url": "https://whitescreen.wiki/monitor-test.html",
+        "dateModified": "2026-12-02",
+        "description": "A free fullscreen monitor test for dead pixels, grayscale and gamma banding, contrast, sharpness, sRGB color accuracy, and backlight uniformity. The fullscreen canvas is always 100% ad-free.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript for the interactive patterns. The checklist and references work without JavaScript. Works in current desktop, laptop, tablet, and TV browsers.",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Dead and stuck pixel color cycle",
+            "Grayscale ramp and 17-level gray chart for banding and black crush",
+            "Approximate gamma 2.2 / sRGB reference, not a colorimeter",
+            "Contrast, sharpness, and text legibility patterns",
+            "sRGB primary and secondary patches",
+            "24-patch ColorChecker-style reference chart",
+            "Backlight uniformity fields at 0%, 5%, and 10% gray",
+            "Optional motion and ghosting bar",
+            "Keyboard controls and auto-hiding HUD",
+            "Fullscreen canvas is always 100% ad-free"
+        ],
+        "screenshot": "https://whitescreen.wiki/assets/img/og-monitor-test.png"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I test a new monitor for dead pixels, uniformity, and color accuracy?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A new-monitor test starts with a dim room and a fullscreen cycle of black, white, red, green, and blue, then a grayscale/gamma ramp, a sharpness chart, sRGB reference patches, and 0%/5%/10% gray uniformity checks before the return window closes."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between a monitor test and a dead pixel test?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A dead pixel test checks only for stuck, dead, or hot pixels on solid colors; a monitor test is a broader suite that also covers uniformity, contrast, sharpness, color patches, and optional motion/ghosting."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I check for backlight bleed or clouding?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You check for backlight bleed or clouding by viewing a 0% black, then 5% and 10% gray fullscreen in a dark room and looking for brighter patches at the edges and corners."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What does a gamma 2.2 gradient show on my screen?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A gamma 2.2 / sRGB grayscale gradient shows whether shadow and highlight steps stay distinct or collapse (black crush) and whether you can see banding instead of a smooth ramp."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I use this monitor test on a TV or laptop?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, you can use this monitor test on a TV, laptop, tablet, or desktop browser; open the page fullscreen, sit on-axis, and use the keyboard or on-screen controls to move through each pattern."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is this monitor test a substitute for a hardware calibrator?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No, this monitor test is a visual inspection tool, not a substitute for a hardware colorimeter or a factory DisplayHDR / ISO compliance measurement."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="has-monitor-nav">
+    <header class="site-header" id="site-header">
+        <nav class="nav-container">
+            <a href="/" class="logo" aria-label="WhiteScreen.wiki Home">
+                <span class="logo-icon">&#9711;</span>
+                <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/colors.html">Colors</a></li>
+                <li><a href="/dead-pixel-test.html">Pixel Test</a></li>
+                <li><a href="/monitor-test.html" class="active">Monitor Test</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="mt-page" id="mt-main">
+        <div class="container">
+            <p class="mt-kicker">Free online tool</p>
+            <h1>Monitor Test</h1>
+            <p class="mt-subtitle">Free display and color accuracy suite</p>
+            <p class="mt-answer" id="direct-answer">A monitor test is a fullscreen suite that checks dead pixels, grayscale and gamma banding, contrast, sharpness, sRGB color accuracy, and backlight uniformity. Cycle each pattern in a dim room and inspect the edges before your return window closes.</p>
+
+            <div class="mt-actions">
+                <button type="button" class="btn btn-primary btn-large" id="mt-start">Start fullscreen test</button>
+                <a href="#checklist" class="btn btn-outline btn-large">Start inspection checklist</a>
+            </div>
+            <p class="mt-adfree">The fullscreen canvas is always 100% ad-free.</p>
+            <p>Works in a desktop, laptop, tablet, or TV browser. Nothing to install. Keys 1 through 6 open the six modules. Space or the right arrow moves to the next pattern. The left arrow moves back. Esc, or a double-tap on the pattern, leaves fullscreen. The on-screen controls hide after about 2 seconds without pointer movement and come back when the pointer moves or any key is pressed.</p>
+            <noscript>
+                <p>The fullscreen patterns need JavaScript. The checklist, the reference chart, the definitions, and the source links on this page work without it. You can still open the solid <a href="/black-screen.html">black</a>, <a href="/white-screen.html">white</a>, <a href="/red-screen.html">red</a>, <a href="/green-screen.html">green</a>, <a href="/blue-screen.html">blue</a>, and <a href="/gray-screen.html">gray</a> screens, or the <a href="/dead-pixel-test.html">dead pixel test</a>.</p>
+            </noscript>
+
+            <div class="mt-jump" role="group" aria-label="Open a module">
+                <button type="button" class="btn btn-outline" data-start="0">1 Dead pixels</button>
+                <button type="button" class="btn btn-outline" data-start="1">2 Grayscale</button>
+                <button type="button" class="btn btn-outline" data-start="2">3 Sharpness</button>
+                <button type="button" class="btn btn-outline" data-start="3">4 Color</button>
+                <button type="button" class="btn btn-outline" data-start="4">5 Uniformity</button>
+                <button type="button" class="btn btn-outline" data-start="5">6 Motion</button>
+            </div>
+
+            <section class="mt-section" id="modules" aria-labelledby="modules-heading">
+                <h2 id="modules-heading">What this monitor test checks</h2>
+
+                <h3>1. Dead / stuck pixels</h3>
+                <p>Cycle pure <a href="/black-screen.html">black</a> (#000000), <a href="/white-screen.html">white</a> (#FFFFFF), <a href="/red-screen.html">red</a> (#FF0000), <a href="/green-screen.html">green</a> (#00FF00), and <a href="/blue-screen.html">blue</a> (#0000FF), then optional cyan, magenta, and yellow. A dead pixel stays black. A hot pixel stays white. A stuck pixel locks on red, green, or blue. Check the edges and the corners, not only the middle. The rapid-flash stuck pixel fixer is a separate tool: <a href="/dead-pixel-test.html">open the dedicated Stuck Pixel Fixer</a>. This page does not flash.</p>
+
+                <h3>2. Grayscale and gamma 2.2</h3>
+                <p>A horizontal ramp, an optional vertical ramp, and a 17-level chart step through 8-bit code values from 0 to 255. On a display that roughly follows gamma 2.2 / sRGB, nearby codes should stay separable. Visible stripes on the smooth ramp are banding, also called false contouring, which is common on an 8-bit panel. If codes 16 and 32 collapse into black, that is black crush. This is an approximate gamma 2.2 / sRGB ramp for visual inspection, not a calibrated colorimeter. The sRGB electro-optical transfer function is specified in <a href="https://webstore.iec.ch/en/publication/6169" rel="noopener noreferrer">IEC 61966-2-1</a>. A single flat field is also on the <a href="/gray-screen.html">gray screen</a>.</p>
+                <div class="mt-steps-static" role="img" aria-label="17 gray steps from code 0 to 255">
+                    <div style="background:#000000"><span style="color:#ffffff">0</span></div>
+                    <div style="background:#101010"><span style="color:#ffffff">16</span></div>
+                    <div style="background:#202020"><span style="color:#ffffff">32</span></div>
+                    <div style="background:#303030"><span style="color:#ffffff">48</span></div>
+                    <div style="background:#404040"><span style="color:#ffffff">64</span></div>
+                    <div style="background:#505050"><span style="color:#ffffff">80</span></div>
+                    <div style="background:#606060"><span style="color:#ffffff">96</span></div>
+                    <div style="background:#707070"><span style="color:#ffffff">112</span></div>
+                    <div style="background:#808080"><span style="color:#ffffff">128</span></div>
+                    <div style="background:#909090"><span style="color:#000000">144</span></div>
+                    <div style="background:#a0a0a0"><span style="color:#000000">160</span></div>
+                    <div style="background:#b0b0b0"><span style="color:#000000">176</span></div>
+                    <div style="background:#c0c0c0"><span style="color:#000000">192</span></div>
+                    <div style="background:#d0d0d0"><span style="color:#000000">208</span></div>
+                    <div style="background:#e0e0e0"><span style="color:#000000">224</span></div>
+                    <div style="background:#f0f0f0"><span style="color:#000000">240</span></div>
+                    <div style="background:#ffffff"><span style="color:#000000">255</span></div>
+                </div>
+
+                <h3>3. Contrast, sharpness, and text</h3>
+                <p>Resolution wedges raise line frequency until the strokes merge. 1-pixel and 2-pixel black/white pairs run horizontally and vertically, in device pixels. Serif and sans samples appear at several sizes on black, white, and mid-gray. ClearType and subpixel rendering are operating-system settings. These patterns only reveal softness, ringing, or misconvergence. They do not change those settings.</p>
+
+                <h3>4. sRGB primaries and a 24-patch reference</h3>
+                <p>Fullscreen primaries and secondaries use the sRGB code values below. The 24-patch chart uses widely published sRGB hex approximations of a ColorChecker-style target. These are reference patches for visual comparison, not a hardware calibration. sRGB is defined by IEC 61966-2-1 and is the default CSS color space in the <a href="https://www.w3.org/TR/css-color-4/" rel="noopener noreferrer">W3C CSS Color Module Level 4</a>. <a href="https://www.itu.int/rec/R-REC-BT.709" rel="noopener noreferrer">ITU-R BT.709</a> defines the primaries used for HD video. The rest of the solid-color library is on the <a href="/colors.html">colors page</a>.</p>
+                <div class="mt-table-wrap">
+                    <table class="mt-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Patch</th>
+                                <th scope="col">Hex</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="mt-swatch-dot" style="background:#FF0000"></span>Red</td><td>#FF0000</td></tr>
+                            <tr><td><span class="mt-swatch-dot" style="background:#00FF00"></span>Green</td><td>#00FF00</td></tr>
+                            <tr><td><span class="mt-swatch-dot" style="background:#0000FF"></span>Blue</td><td>#0000FF</td></tr>
+                            <tr><td><span class="mt-swatch-dot" style="background:#FFFF00"></span>Yellow</td><td>#FFFF00</td></tr>
+                            <tr><td><span class="mt-swatch-dot" style="background:#00FFFF"></span>Cyan</td><td>#00FFFF</td></tr>
+                            <tr><td><span class="mt-swatch-dot" style="background:#FF00FF"></span>Magenta</td><td>#FF00FF</td></tr>
+                            <tr><td><span class="mt-swatch-dot" style="background:#FFFFFF"></span>White</td><td>#FFFFFF</td></tr>
+                            <tr><td><span class="mt-swatch-dot" style="background:#000000"></span>Black</td><td>#000000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-chart mt-chart-static" id="mt-chart-source">
+                    <div class="mt-patch" data-name="Dark Skin" data-hex="#735244"><div class="mt-swatch" style="background:#735244"></div><span>Dark Skin</span><code>#735244</code></div>
+                    <div class="mt-patch" data-name="Light Skin" data-hex="#C29682"><div class="mt-swatch" style="background:#C29682"></div><span>Light Skin</span><code>#C29682</code></div>
+                    <div class="mt-patch" data-name="Blue Sky" data-hex="#627A9D"><div class="mt-swatch" style="background:#627A9D"></div><span>Blue Sky</span><code>#627A9D</code></div>
+                    <div class="mt-patch" data-name="Foliage" data-hex="#576C43"><div class="mt-swatch" style="background:#576C43"></div><span>Foliage</span><code>#576C43</code></div>
+                    <div class="mt-patch" data-name="Blue Flower" data-hex="#8580B1"><div class="mt-swatch" style="background:#8580B1"></div><span>Blue Flower</span><code>#8580B1</code></div>
+                    <div class="mt-patch" data-name="Bluish Green" data-hex="#67BDAA"><div class="mt-swatch" style="background:#67BDAA"></div><span>Bluish Green</span><code>#67BDAA</code></div>
+                    <div class="mt-patch" data-name="Orange" data-hex="#D67E2C"><div class="mt-swatch" style="background:#D67E2C"></div><span>Orange</span><code>#D67E2C</code></div>
+                    <div class="mt-patch" data-name="Purplish Blue" data-hex="#505BA6"><div class="mt-swatch" style="background:#505BA6"></div><span>Purplish Blue</span><code>#505BA6</code></div>
+                    <div class="mt-patch" data-name="Moderate Red" data-hex="#C15A63"><div class="mt-swatch" style="background:#C15A63"></div><span>Moderate Red</span><code>#C15A63</code></div>
+                    <div class="mt-patch" data-name="Purple" data-hex="#5E3C6C"><div class="mt-swatch" style="background:#5E3C6C"></div><span>Purple</span><code>#5E3C6C</code></div>
+                    <div class="mt-patch" data-name="Yellow Green" data-hex="#9DBC40"><div class="mt-swatch" style="background:#9DBC40"></div><span>Yellow Green</span><code>#9DBC40</code></div>
+                    <div class="mt-patch" data-name="Orange Yellow" data-hex="#E0A32E"><div class="mt-swatch" style="background:#E0A32E"></div><span>Orange Yellow</span><code>#E0A32E</code></div>
+                    <div class="mt-patch" data-name="Blue" data-hex="#383D96"><div class="mt-swatch" style="background:#383D96"></div><span>Blue</span><code>#383D96</code></div>
+                    <div class="mt-patch" data-name="Green" data-hex="#469449"><div class="mt-swatch" style="background:#469449"></div><span>Green</span><code>#469449</code></div>
+                    <div class="mt-patch" data-name="Red" data-hex="#AF363C"><div class="mt-swatch" style="background:#AF363C"></div><span>Red</span><code>#AF363C</code></div>
+                    <div class="mt-patch" data-name="Yellow" data-hex="#E7C71F"><div class="mt-swatch" style="background:#E7C71F"></div><span>Yellow</span><code>#E7C71F</code></div>
+                    <div class="mt-patch" data-name="Magenta" data-hex="#BB5695"><div class="mt-swatch" style="background:#BB5695"></div><span>Magenta</span><code>#BB5695</code></div>
+                    <div class="mt-patch" data-name="Cyan" data-hex="#0885A1"><div class="mt-swatch" style="background:#0885A1"></div><span>Cyan</span><code>#0885A1</code></div>
+                    <div class="mt-patch" data-name="White" data-hex="#F3F3F2"><div class="mt-swatch" style="background:#F3F3F2"></div><span>White</span><code>#F3F3F2</code></div>
+                    <div class="mt-patch" data-name="Neutral 8" data-hex="#C8C8C8"><div class="mt-swatch" style="background:#C8C8C8"></div><span>Neutral 8</span><code>#C8C8C8</code></div>
+                    <div class="mt-patch" data-name="Neutral 6.5" data-hex="#A0A0A0"><div class="mt-swatch" style="background:#A0A0A0"></div><span>Neutral 6.5</span><code>#A0A0A0</code></div>
+                    <div class="mt-patch" data-name="Neutral 5" data-hex="#7A7A79"><div class="mt-swatch" style="background:#7A7A79"></div><span>Neutral 5</span><code>#7A7A79</code></div>
+                    <div class="mt-patch" data-name="Neutral 3.5" data-hex="#555555"><div class="mt-swatch" style="background:#555555"></div><span>Neutral 3.5</span><code>#555555</code></div>
+                    <div class="mt-patch" data-name="Black" data-hex="#343434"><div class="mt-swatch" style="background:#343434"></div><span>Black</span><code>#343434</code></div>
+                </div>
+
+                <h3>5. Backlight bleed and uniformity</h3>
+                <p>Three fullscreen fields: 0% black (#000000), 5% gray (#0D0D0D), and 10% gray (#1A1A1A). Dim the room, sit on-axis at a normal viewing distance, and look along the edges and corners for bleed, clouding, or a dirty-screen effect. A bright corner on an LCD is usually the backlight, not a dead pixel.</p>
+
+                <h3>6. Optional motion / ghosting bar</h3>
+                <p>A high-contrast bar moves at a speed you choose: slow, medium, or fast. Trails behind the bar are smearing or ghosting. The speed is an animation setting in CSS pixels per second. This page does not measure the panel refresh rate or a live frame rate. Leave this module out if you only need the still patterns.</p>
+            </section>
+
+            <section class="mt-section" id="checklist" aria-labelledby="checklist-heading">
+                <h2 id="checklist-heading">New Monitor Inspection Checklist</h2>
+                <p>Bookmark or print this list. Run it before the retailer’s return window closes.</p>
+                <ol>
+                    <li>Clean the panel and disable any dynamic contrast / Eco / auto-brightness modes.</li>
+                    <li>Dim the room; sit on-axis at a normal viewing distance.</li>
+                    <li>Run the <a href="/dead-pixel-test.html">Dead / Stuck Pixel</a> cycle (<a href="/black-screen.html">Black</a> → <a href="/white-screen.html">White</a> → <a href="/red-screen.html">Red</a> → <a href="/green-screen.html">Green</a> → <a href="/blue-screen.html">Blue</a>), checking edges and corners.</li>
+                    <li>Inspect the Gamma 2.2 / <a href="/gray-screen.html">grayscale</a> ramp for banding and black crush.</li>
+                    <li>Check sharpness / text legibility and the sRGB + 24-patch reference chart for obvious hue or tint errors.</li>
+                    <li>View 0%, 5%, and 10% gray for backlight bleed, clouding, or dirty-screen effect.</li>
+                    <li>Optionally run the motion/ghosting bar.</li>
+                    <li>Photograph any defects and finish before the retailer's return window closes. For a warranty-grade pixel-defect definition, see <a href="https://www.iso.org/standard/40102.html" rel="noopener noreferrer">ISO 9241-307</a> and the manufacturer's pixel policy.</li>
+                </ol>
+            </section>
+
+            <section class="mt-section" id="primary-sources" aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Primary sources</h2>
+                <p>These are the official standards. This page does not perform a DisplayHDR certification, an ISO compliance test, or a colorimeter measurement.</p>
+
+                <article class="mt-source">
+                    <h3>VESA DisplayHDR</h3>
+                    <p>VESA’s open HDR performance standard and certified-product program. A browser pattern is not a DisplayHDR test.</p>
+                    <p><a href="https://displayhdr.org/" rel="noopener noreferrer">displayhdr.org</a></p>
+                </article>
+
+                <article class="mt-source">
+                    <h3>VESA standards index</h3>
+                    <p>VESA’s free standards index, including the DisplayHDR compliance test specification download.</p>
+                    <p><a href="https://vesa.org/vesa-standards/" rel="noopener noreferrer">vesa.org/vesa-standards</a></p>
+                </article>
+
+                <article class="mt-source">
+                    <h3>ISO 9241-307:2008</h3>
+                    <p>ISO catalog entry for <cite>Ergonomics of human-system interaction — Part 307: Analysis and compliance test methods for electronic visual displays</cite>. It is the compliance-test standard that includes pixel-fault classification. ISO confirmed this edition in 2024.</p>
+                    <p><a href="https://www.iso.org/standard/40102.html" rel="noopener noreferrer">ISO 9241-307:2008 on iso.org</a></p>
+                </article>
+
+                <article class="mt-source">
+                    <h3>IEC 61966-2-1:1999</h3>
+                    <p><cite>Multimedia systems and equipment — Colour measurement and management — Part 2-1: Colour management — Default RGB colour space — sRGB</cite>. This is the document that defines the sRGB transfer function the gamma ramp approximates.</p>
+                    <p><a href="https://webstore.iec.ch/en/publication/6169" rel="noopener noreferrer">IEC 61966-2-1:1999 on the IEC webstore</a></p>
+                </article>
+
+                <article class="mt-source">
+                    <h3>W3C CSS Color Module Level 4</h3>
+                    <p>The W3C specification that treats sRGB as the default CSS color space and references IEC 61966-2-1.</p>
+                    <p><a href="https://www.w3.org/TR/css-color-4/" rel="noopener noreferrer">CSS Color Module Level 4</a></p>
+                </article>
+
+                <article class="mt-source">
+                    <h3>ITU-R BT.709</h3>
+                    <p>Recommendation ITU-R BT.709, the HD television color primaries. Use it when you are comparing the chart with Rec. 709 / HD video, not as a monitor calibration report.</p>
+                    <p><a href="https://www.itu.int/rec/R-REC-BT.709" rel="noopener noreferrer">ITU-R BT.709</a></p>
+                </article>
+            </section>
+
+            <section class="mt-section mt-faq" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Monitor test FAQ</h2>
+                <details open>
+                    <summary>How do I test a new monitor for dead pixels, uniformity, and color accuracy?</summary>
+                    <p>A new-monitor test starts with a dim room and a fullscreen cycle of black, white, red, green, and blue, then a grayscale/gamma ramp, a sharpness chart, sRGB reference patches, and 0%/5%/10% gray uniformity checks before the return window closes.</p>
+                </details>
+                <details open>
+                    <summary>What is the difference between a monitor test and a dead pixel test?</summary>
+                    <p>A dead pixel test checks only for stuck, dead, or hot pixels on solid colors; a monitor test is a broader suite that also covers uniformity, contrast, sharpness, color patches, and optional motion/ghosting.</p>
+                </details>
+                <details open>
+                    <summary>How do I check for backlight bleed or clouding?</summary>
+                    <p>You check for backlight bleed or clouding by viewing a 0% black, then 5% and 10% gray fullscreen in a dark room and looking for brighter patches at the edges and corners.</p>
+                </details>
+                <details open>
+                    <summary>What does a gamma 2.2 gradient show on my screen?</summary>
+                    <p>A gamma 2.2 / sRGB grayscale gradient shows whether shadow and highlight steps stay distinct or collapse (black crush) and whether you can see banding instead of a smooth ramp.</p>
+                </details>
+                <details open>
+                    <summary>Can I use this monitor test on a TV or laptop?</summary>
+                    <p>Yes, you can use this monitor test on a TV, laptop, tablet, or desktop browser; open the page fullscreen, sit on-axis, and use the keyboard or on-screen controls to move through each pattern.</p>
+                </details>
+                <details open>
+                    <summary>Is this monitor test a substitute for a hardware calibrator?</summary>
+                    <p>No, this monitor test is a visual inspection tool, not a substitute for a hardware colorimeter or a factory DisplayHDR / ISO compliance measurement.</p>
+                </details>
+            </section>
+
+            <section class="related-colors" aria-labelledby="related-heading">
+                <h2 id="related-heading">Solid color screens</h2>
+                <p>Each field also has its own fullscreen page. The full set is on the <a href="/colors.html">colors page</a>.</p>
+                <div class="related-colors-grid">
+                    <a class="related-color-card" href="/black-screen.html">
+                        <div class="color-preview" style="background-color:#000000;"></div>
+                        <span>Black screen</span>
+                    </a>
+                    <a class="related-color-card" href="/white-screen.html">
+                        <div class="color-preview" style="background-color:#ffffff;"></div>
+                        <span>White screen</span>
+                    </a>
+                    <a class="related-color-card" href="/red-screen.html">
+                        <div class="color-preview" style="background-color:#ff0000;"></div>
+                        <span>Red screen</span>
+                    </a>
+                    <a class="related-color-card" href="/green-screen.html">
+                        <div class="color-preview" style="background-color:#00ff00;"></div>
+                        <span>Green screen</span>
+                    </a>
+                    <a class="related-color-card" href="/blue-screen.html">
+                        <div class="color-preview" style="background-color:#0000ff;"></div>
+                        <span>Blue screen</span>
+                    </a>
+                    <a class="related-color-card" href="/gray-screen.html">
+                        <div class="color-preview" style="background-color:#808080;"></div>
+                        <span>Gray screen</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="mt-care" id="monitor-care" aria-labelledby="monitor-care-heading">
+                <h2 id="monitor-care-heading">Monitor Care &amp; Replacement</h2>
+                <p>This area is reserved for monitor care guidance. Nothing here is monetized yet: no ads, no product links, and no affiliate offers. The fullscreen test canvas stays 100% ad-free.</p>
+                <div id="monitor-care-slot" data-slot="monitor-care" data-monetized="false"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-icon">&#9711;</span>
+                        <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+                    </a>
+                    <p class="footer-tagline">The fullscreen canvas is always 100% ad-free.</p>
+                </div>
+                <div class="footer-meta">
+                    <p>&copy; 2026 WhiteScreen.wiki. All rights reserved.</p>
+                    <p class="footer-links">
+                        <a href="/privacy.html">Privacy</a> ·
+                        <a href="/terms.html">Terms</a> ·
+                        <a href="/contact.html">Contact</a> ·
+                        <a href="/sitemap.xml">Sitemap</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="mt-stage" class="mt-stage" hidden tabindex="-1" role="region" aria-label="Fullscreen monitor test" aria-keyshortcuts="1 2 3 4 5 6 ArrowLeft ArrowRight Space Escape">
+        <div id="mt-surface"></div>
+        <div id="mt-motion" hidden>
+            <div id="mt-bar"></div>
+        </div>
+        <div id="mt-hud" class="mt-hud">
+            <p class="mt-hud-name"><span id="mt-name">Dead / Stuck Pixel</span></p>
+            <p id="mt-note"></p>
+            <p id="mt-count">1 / 8 · module 1 / 6</p>
+            <div class="mt-hud-row" role="group" aria-label="Modules">
+                <button type="button" data-module="0" aria-label="Dead and stuck pixels">1</button>
+                <button type="button" data-module="1" aria-label="Grayscale and gamma">2</button>
+                <button type="button" data-module="2" aria-label="Contrast and sharpness">3</button>
+                <button type="button" data-module="3" aria-label="Color accuracy">4</button>
+                <button type="button" data-module="4" aria-label="Backlight bleed and uniformity">5</button>
+                <button type="button" data-module="5" aria-label="Motion and ghosting">6</button>
+            </div>
+            <div class="mt-hud-row">
+                <button type="button" id="mt-prev">Previous</button>
+                <button type="button" id="mt-next">Next</button>
+                <button type="button" id="mt-exit">Exit</button>
+                <button type="button" id="mt-hide">Hide HUD</button>
+                <a href="#checklist" id="mt-checklist">Start inspection checklist</a>
+            </div>
+            <div class="mt-hud-row" id="mt-extra">
+                <a href="/dead-pixel-test.html" id="mt-fixer">Open the dedicated Stuck Pixel Fixer</a>
+            </div>
+            <div class="mt-hud-row" id="mt-speed" hidden>
+                <button type="button" data-speed="0" aria-pressed="false">Slow</button>
+                <button type="button" data-speed="1" aria-pressed="true">Medium</button>
+                <button type="button" data-speed="2" aria-pressed="false">Fast</button>
+                <button type="button" id="mt-invert" aria-pressed="false">Invert</button>
+                <button type="button" id="mt-play" aria-pressed="true">Pause</button>
+            </div>
+            <p class="mt-hud-legend">Keys 1–6 select a module. Space or Right arrow: next. Left arrow: previous. Esc or double-tap: exit. This canvas is 100% ad-free.</p>
+        </div>
+        <p id="mt-live" class="mt-sr" aria-live="polite"></p>
+    </div>
+
+    <script src="/assets/js/monitor-test.js"></script>
+</body>
+</html>

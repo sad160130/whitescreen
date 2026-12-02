@@ -1418,6 +1418,30 @@ strong {
     }
 }
 
+@media (max-width: 1100px) and (min-width: 769px) {
+    body.has-monitor-nav .nav-container {
+        padding: 0 var(--space-md);
+    }
+
+    body.has-monitor-nav .logo {
+        font-size: 1rem;
+    }
+
+    body.has-monitor-nav .nav-links {
+        gap: 0.7rem;
+    }
+}
+
+@media (max-width: 900px) and (min-width: 769px) {
+    body.has-monitor-nav .nav-links {
+        gap: 0.45rem;
+    }
+
+    body.has-monitor-nav .nav-links a {
+        font-size: 0.8125rem;
+    }
+}
+
 @media (max-width: 768px) {
     :root {
         --font-size-4xl: 2rem;
