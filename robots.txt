@@ -4,8 +4,20 @@
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://www.whitescreen.wiki/sitemap.xml
+User-agent: GPTBot
+Allow: /
 
-# Crawl-delay (optional, respectful to server)
-Crawl-delay: 1
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemap location
+Sitemap: https://whitescreen.wiki/sitemap.xml

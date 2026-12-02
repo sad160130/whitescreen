@@ -519,30 +519,35 @@
         if (!form) return;
 
         form.addEventListener('submit', function(e) {
-            // For static site, we'll show success message
-            // In production, this would be handled by form service
-
-            // Check if using formspree or similar
-            const action = form.getAttribute('action');
-            if (action && action.includes('formspree')) {
-                // Let formspree handle it
-                return;
-            }
-
-            // For demo purposes, show success message
             e.preventDefault();
 
-            // Simple validation
             const name = form.querySelector('#name').value.trim();
             const email = form.querySelector('#email').value.trim();
             const message = form.querySelector('#message').value.trim();
+            const subjectField = form.querySelector('#subject');
+            const subjectValue = subjectField ? subjectField.value : '';
+            const subjectLabel = subjectField && subjectField.selectedOptions[0]
+                ? subjectField.selectedOptions[0].text
+                : 'Message';
+            const newsletter = form.querySelector('input[name="newsletter"]');
 
-            if (!name || !email || !message) {
+            if (!name || !email || !message || (subjectField && !subjectValue)) {
                 alert('Please fill in all required fields.');
                 return;
             }
 
-            // Show success message
+            const mailSubject = `WhiteScreen.wiki: ${subjectLabel}`;
+            const body = [
+                `Name: ${name}`,
+                `Email: ${email}`,
+                `Topic: ${subjectLabel}`,
+                `Occasional updates: ${newsletter && newsletter.checked ? 'yes' : 'no'}`,
+                '',
+                message
+            ].join('\n');
+
+            window.location.href = `mailto:support@whitescreen.wiki?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
+
             form.style.display = 'none';
             if (successMessage) {
                 successMessage.hidden = false;
