@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.whitescreen.wiki"
+        }
+      ],
+      "destination": "https://whitescreen.wiki/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
