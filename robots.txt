@@ -5,7 +5,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://www.whitescreen.wiki/sitemap.xml
-
-# Crawl-delay (optional, respectful to server)
-Crawl-delay: 1
+Sitemap: https://whitescreen.wiki/sitemap.xml
