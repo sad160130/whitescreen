@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLED Burn-in Test: Free Screen Burn &amp; Retention Check</title>
+    <meta name="description" content="Free OLED burn-in test: fullscreen gray, RGB and white fields to spot screen burn and image retention on TVs, monitors and phones, plus official fixes.">
+    <meta name="keywords" content="OLED burn-in test, burn-in test, screen burn-in test, OLED grey uniformity test, image retention, pixel refresh">
+    <link rel="canonical" href="https://whitescreen.wiki/oled-burn-in-test.html">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="WhiteScreen.wiki">
+    <meta name="theme-color" content="#808080">
+
+    <meta property="og:title" content="OLED Burn-in Test: Free Screen Burn &amp; Retention Check">
+    <meta property="og:description" content="Free OLED burn-in test: fullscreen gray, RGB and white fields to spot screen burn and image retention on TVs, monitors and phones, plus official fixes.">
+    <meta property="og:image" content="https://whitescreen.wiki/assets/img/og-oled-burn-in-test.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mid-gray field with a faint ghosted taskbar and the title OLED Burn-in Test">
+    <meta property="og:url" content="https://whitescreen.wiki/oled-burn-in-test.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WhiteScreen.wiki">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OLED Burn-in Test: Free Screen Burn &amp; Retention Check">
+    <meta name="twitter:description" content="Free OLED burn-in test: fullscreen gray, RGB and white fields to spot screen burn and image retention on TVs, monitors and phones, plus official fixes.">
+    <meta name="twitter:image" content="https://whitescreen.wiki/assets/img/og-oled-burn-in-test.png">
+    <meta name="twitter:image:alt" content="Mid-gray field with a faint ghosted taskbar and the title OLED Burn-in Test">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/oled-burn-in-test.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "OLED Burn-in Test",
+        "url": "https://whitescreen.wiki/oled-burn-in-test.html",
+        "dateModified": "2026-12-03",
+        "description": "Free fullscreen OLED burn-in and image-retention test. Gray steps, red, green, blue, and white fields, an optional location grid, a black field, and a timed refresher for temporary retention. The fullscreen canvas is always 100% ad-free.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript for the interactive fields. The guide, panel-care table, and questions work without JavaScript. Works in current TV, monitor, laptop, tablet, and phone browsers.",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Fullscreen gray uniformity steps at 5%, 10%, 20%, 30%, and 50% sRGB",
+            "Sub-pixel fields for red, green, blue, white, cyan, magenta, and yellow",
+            "Optional 3 by 3 location grid with zone labels",
+            "True black field",
+            "Timed image-retention refresher for temporary retention, with 10, 20, and 30 minute presets",
+            "Client-side results card",
+            "Screen Wake Lock while the test runs",
+            "Fullscreen canvas is always 100% ad-free"
+        ],
+        "screenshot": "https://whitescreen.wiki/assets/img/og-oled-burn-in-test.png"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I test my OLED TV, monitor, or phone for burn-in?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You test an OLED screen for burn-in by showing fullscreen mid-gray, red, green, blue, and white fields in a dim room and looking for the same faint shape (a logo, taskbar, or HUD) in the same place on several fields."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between image retention and burn-in?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Image retention is a temporary ghost that fades after a few minutes of other content, while burn-in is a longer-lasting mark that stays visible across different content (LG; Apple)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Which test colors show burn-in best?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Uniform mid-gray and single-color red, green, and blue fields show burn-in best, because a worn area looks darker or tinted against an even background."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can this test fix burn-in?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No, this test cannot fix permanent burn-in; the refresher may help temporary image retention fade, and your display's own Pixel Refresh or Pixel Cleaning is the manufacturer-supported step before a warranty claim."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is burn-in covered by warranty?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Burn-in coverage depends on the manufacturer and model; for example, Dell states its QD-OLED panel warranty (up to 3 years) includes burn-in, so check your own warranty terms."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is it safe to run a burn-in test on a new OLED?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, a short burn-in test is safe because the fields are full-screen and change as you step through them; avoid leaving any single static pattern on screen unattended at high brightness."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="has-monitor-nav">
+    <header class="site-header" id="site-header">
+        <nav class="nav-container">
+            <a href="/" class="logo" aria-label="WhiteScreen.wiki Home">
+                <span class="logo-icon">&#9711;</span>
+                <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/colors.html">Colors</a></li>
+                <li><a href="/dead-pixel-test.html">Pixel Test</a></li>
+                <li><a href="/monitor-test.html">Monitor Test</a></li>
+                <li><a href="/oled-burn-in-test.html" class="active">Burn-in Test</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="obit-page" id="obit-main">
+        <div class="container">
+            <p class="obit-kicker">Free online tool</p>
+            <h1>OLED Burn-in Test</h1>
+            <p class="obit-answer" id="direct-answer">An OLED burn-in test shows full-screen gray, red, green, blue and white fields so faint ghost images from logos, taskbars or HUDs stand out. Run it in a dim room at moderate brightness and compare each field edge to edge.</p>
+
+            <div class="obit-actions">
+                <button type="button" class="btn btn-primary btn-large" id="obit-start">Start fullscreen test</button>
+            </div>
+            <p class="obit-adfree">The fullscreen canvas is always 100% ad-free.</p>
+            <p>Works on a TV, monitor, laptop, tablet, or phone. Nothing to install. Keys 1 through 5 open the five modules. Space or the right arrow moves forward. The left arrow moves back. G toggles the location grid. R opens the results card. Esc or a double-tap leaves the test. On a touch screen, swipe, or tap the left and right edges. The on-screen controls hide after about 2 seconds without pointer movement and return when you move, tap, or press a key. While the test runs, the page asks the browser to keep the screen awake and releases that lock when you leave or hide the tab.</p>
+            <noscript>
+                <p>The fullscreen fields need JavaScript. The steps, the retention and burn-in definitions, the panel-care table, the sources, and the questions on this page work without it.</p>
+            </noscript>
+
+            <section class="obit-section" id="how-to" aria-labelledby="howto-heading">
+                <h2 id="howto-heading">How to run the test</h2>
+                <p>Print this list and keep it beside the screen.</p>
+                <ol>
+                    <li>Let the screen warm up for a few minutes and turn off auto-brightness/eco dimming if your device allows it.</li>
+                    <li>Dim the room and sit straight on.</li>
+                    <li>Step through the gray levels (5% → 50%), then red, green, blue, white, cyan, magenta, and yellow.</li>
+                    <li>Look for the same shape in the same place across several fields (logo, taskbar, HUD, status bar).</li>
+                    <li>Photograph any mark with the location grid on.</li>
+                    <li>If marks fade after normal use or the refresher, it was image retention. If they persist, run the manufacturer refresh (table below), then contact warranty support.</li>
+                </ol>
+            </section>
+
+            <section class="obit-section" id="retention-vs-burn-in" aria-labelledby="retention-heading">
+                <h2 id="retention-heading">Image retention vs. burn-in</h2>
+                <p>Image retention is a temporary ghost that fades after a few minutes of other content; burn-in is a longer-lasting mark that stays visible across different content (<a href="https://www.lg.com/us/support/help-library/troubleshooting-image-burn-in-on-an-lg-oled-tv-CT10000018-20152745607830" rel="noopener noreferrer">LG</a>; <a href="https://support.apple.com/en-us/109039" rel="noopener noreferrer">Apple</a>).</p>
+            </section>
+
+            <section class="obit-section" id="modules" aria-labelledby="modules-heading">
+                <h2 id="modules-heading">The five checks</h2>
+
+                <h3>1. Gray uniformity</h3>
+                <p>Fullscreen neutral gray at 5% (#0D0D0D), 10% (#1A1A1A), 20% (#333333), 30% (#4D4D4D), and 50% (#808080). These are sRGB code steps, not a calibrated measurement. Mid-gray is where faint ghosts show most clearly. Look for logos, taskbars, game HUDs, keyboard outlines, or status bars. A single gray field is also on the <a href="/gray-screen.html">gray screen</a>.</p>
+
+                <h3>2. Sub-pixel color fields</h3>
+                <p>Full red (#FF0000), green (#00FF00), blue (#0000FF), white (#FFFFFF), cyan (#00FFFF), magenta (#FF00FF), and yellow (#FFFF00). A shape that looks darker or tinted in one color usually means uneven sub-pixel wear in that area. One field at a time: <a href="/red-screen.html">red screen</a>, <a href="/green-screen.html">green screen</a>, <a href="/blue-screen.html">blue screen</a>, and <a href="/white-screen.html">white screen</a>.</p>
+
+                <h3>3. Location grid</h3>
+                <p>A thin 3×3 grid with zone labels from top-left through bottom-right. It stays off until you press G. Use it to note where a mark sits, then photograph that zone for a warranty claim.</p>
+
+                <h3>4. Black field</h3>
+                <p>True black (#000000), for pixels that stay lit and as a rest screen between fields. Need a <a href="/black-screen.html">black screen for OLED</a>? Open the Black Screen. Stuck-lit pixels? Run the <a href="/dead-pixel-test.html">dead pixel test</a>.</p>
+
+                <h3>5. Image-retention refresher</h3>
+                <p>A slowly drifting full-screen color cycle, with no static elements, for 10, 20, or 30 minutes. It starts only after you click Start. This may help temporary image retention fade. It cannot repair permanent burn-in. For that, run your display's own Pixel Refresh / Pixel Cleaning and check your warranty. When the timer ends, the cycle stops on its own. For a full new-monitor inspection, use the <a href="/monitor-test.html">monitor test</a>.</p>
+            </section>
+
+            <section class="obit-section" id="panel-care" aria-labelledby="panel-care-heading">
+                <h2 id="panel-care-heading">OEM Panel Care</h2>
+                <p>These are the steps the manufacturers publish. Run the display's own refresh before a warranty claim. This page does not run that refresh for you.</p>
+                <div class="obit-table-wrap">
+                    <table class="obit-table">
+                        <caption>Panel care published by LG, Samsung, Apple, and Dell. Sources checked 3 December 2026.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Brand / device</th>
+                                <th scope="col">What the manufacturer says / provides</th>
+                                <th scope="col">Official source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">LG OLED TV</th>
+                                <td>Image retention vs burn-in defined; screen saver after about 2 minutes on a paused or no-signal screen; Pixel Cleaning runs automatically after every 4 hours of cumulative use and after 2,000 hours, and can be run manually.</td>
+                                <td><a href="https://www.lg.com/us/support/help-library/troubleshooting-image-burn-in-on-an-lg-oled-tv-CT10000018-20152745607830" rel="noopener noreferrer">LG US Help Library, “LG TV - Troubleshooting Image Burn-In”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Samsung OLED monitor</th>
+                                <td>Pixel Shift (on by default), Adjust Logo Brightness, Screen Optimization (auto after 4 or more hours of screen time, about 10–15 minutes while off), Pixel Refresh (more than 1 hour, if available).</td>
+                                <td><a href="https://www.samsung.com/us/support/troubleshoot/TSG10003240/" rel="noopener noreferrer">Samsung US, “Prevent burn-in on Samsung OLED Monitor”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Samsung OLED TV</th>
+                                <td>Pixel Refresh at Settings &gt; All Settings &gt; General &amp; Privacy &gt; Panel Care.</td>
+                                <td><a href="https://www.samsung.com/uk/support/tv-audio-video/what-to-do-if-you-have-burn-in-on-your-samsung-oled-tv-screen/" rel="noopener noreferrer">Samsung UK, “What to do if you have burn-in on your Samsung OLED TV screen?”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Apple iPhone (OLED models)</th>
+                                <td>“Image persistence” is temporary and disappears after a few minutes of normal use; burn-in can occur in more extreme cases; Apple recommends auto-brightness and a shorter Auto-Lock.</td>
+                                <td><a href="https://support.apple.com/en-us/109039" rel="noopener noreferrer">Apple Support 109039, “About the Super Retina display and Super Retina XDR display on your iPhone”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Dell Alienware QD-OLED</th>
+                                <td>QD-OLED panel warranty is “limited to a 3-year maximum warranty term, includes burn-in.” On the AW3423DW and AW3423DWF, a pixel-refresh warning appears every 4 hours.</td>
+                                <td>
+                                    <a href="https://www.dell.com/support/contents/en-us/article/warranty/alienware-monitor-support-services" rel="noopener noreferrer">Dell, “Alienware Monitor Support Services”</a><br>
+                                    <a href="https://www.dell.com/support/kbdoc/en-us/000202451/alienware-aw3423dw-monitor-pixel-refresh-automatic-warning-message-appears-every-four-hours" rel="noopener noreferrer">Dell KB 000202451</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="obit-section" id="primary-sources" aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Visible Primary Sources</h2>
+                <p>OEM documents and display standards only. Checked 3 December 2026.</p>
+
+                <article class="obit-source">
+                    <h3>LG</h3>
+                    <p>LG US Help Library article on image burn-in for LG OLED TVs, including image retention, the screen saver, and Pixel Cleaning.</p>
+                    <p class="obit-url"><a href="https://www.lg.com/us/support/help-library/troubleshooting-image-burn-in-on-an-lg-oled-tv-CT10000018-20152745607830" rel="noopener noreferrer">https://www.lg.com/us/support/help-library/troubleshooting-image-burn-in-on-an-lg-oled-tv-CT10000018-20152745607830</a></p>
+                </article>
+
+                <article class="obit-source">
+                    <h3>Samsung US (OLED monitor)</h3>
+                    <p>Samsung’s US troubleshooter for preventing burn-in on a Samsung OLED monitor: Pixel Shift, logo brightness, Screen Optimization, and Pixel Refresh.</p>
+                    <p class="obit-url"><a href="https://www.samsung.com/us/support/troubleshoot/TSG10003240/" rel="noopener noreferrer">https://www.samsung.com/us/support/troubleshoot/TSG10003240/</a></p>
+                </article>
+
+                <article class="obit-source">
+                    <h3>Samsung UK (OLED TV)</h3>
+                    <p>Samsung UK’s steps when an OLED TV screen shows burn-in, including the Panel Care menu path.</p>
+                    <p class="obit-url"><a href="https://www.samsung.com/uk/support/tv-audio-video/what-to-do-if-you-have-burn-in-on-your-samsung-oled-tv-screen/" rel="noopener noreferrer">https://www.samsung.com/uk/support/tv-audio-video/what-to-do-if-you-have-burn-in-on-your-samsung-oled-tv-screen/</a></p>
+                </article>
+
+                <article class="obit-source">
+                    <h3>Apple</h3>
+                    <p>Apple Support 109039 on the Super Retina and Super Retina XDR display, including temporary image persistence.</p>
+                    <p class="obit-url"><a href="https://support.apple.com/en-us/109039" rel="noopener noreferrer">https://support.apple.com/en-us/109039</a></p>
+                </article>
+
+                <article class="obit-source">
+                    <h3>Dell (warranty, including burn-in)</h3>
+                    <p>Alienware Monitor Support Services. Dell states that QD-OLED panel technology is limited to a 3-year maximum warranty term and includes burn-in.</p>
+                    <p class="obit-url"><a href="https://www.dell.com/support/contents/en-us/article/warranty/alienware-monitor-support-services" rel="noopener noreferrer">https://www.dell.com/support/contents/en-us/article/warranty/alienware-monitor-support-services</a></p>
+                </article>
+
+                <article class="obit-source">
+                    <h3>Dell KB 000202451 (pixel refresh every 4 hours)</h3>
+                    <p>Dell’s note that an Alienware AW3423DW or AW3423DWF shows a pixel-refresh warning every four hours.</p>
+                    <p class="obit-url"><a href="https://www.dell.com/support/kbdoc/en-us/000202451/alienware-aw3423dw-monitor-pixel-refresh-automatic-warning-message-appears-every-four-hours" rel="noopener noreferrer">https://www.dell.com/support/kbdoc/en-us/000202451/alienware-aw3423dw-monitor-pixel-refresh-automatic-warning-message-appears-every-four-hours</a></p>
+                </article>
+
+                <article class="obit-source">
+                    <h3>W3C Screen Wake Lock API</h3>
+                    <p>The standard behind <code>navigator.wakeLock.request('screen')</code>, used while the test is running.</p>
+                    <p class="obit-url"><a href="https://www.w3.org/TR/screen-wake-lock/" rel="noopener noreferrer">https://www.w3.org/TR/screen-wake-lock/</a></p>
+                </article>
+
+                <article class="obit-source">
+                    <h3>ISO 9241-307:2008</h3>
+                    <p>ISO catalog entry for analysis and compliance test methods for electronic visual displays. Context for a visual uniformity check. This page is not an ISO compliance test.</p>
+                    <p class="obit-url"><a href="https://www.iso.org/standard/40102.html" rel="noopener noreferrer">https://www.iso.org/standard/40102.html</a></p>
+                </article>
+            </section>
+
+            <section class="obit-section" id="further-reading" aria-labelledby="further-heading">
+                <h2 id="further-heading">Further reading</h2>
+                <p>Not a primary source. RTINGS publishes an independent long-term OLED burn-in test: <a href="https://www.rtings.com/tv/learn/real-life-oled-burn-in-test" rel="noopener noreferrer">https://www.rtings.com/tv/learn/real-life-oled-burn-in-test</a></p>
+            </section>
+
+            <section class="obit-section obit-faq" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">OLED burn-in test FAQ</h2>
+                <details open>
+                    <summary>How do I test my OLED TV, monitor, or phone for burn-in?</summary>
+                    <p>You test an OLED screen for burn-in by showing fullscreen mid-gray, red, green, blue, and white fields in a dim room and looking for the same faint shape (a logo, taskbar, or HUD) in the same place on several fields.</p>
+                </details>
+                <details open>
+                    <summary>What is the difference between image retention and burn-in?</summary>
+                    <p>Image retention is a temporary ghost that fades after a few minutes of other content, while burn-in is a longer-lasting mark that stays visible across different content (LG; Apple).</p>
+                </details>
+                <details open>
+                    <summary>Which test colors show burn-in best?</summary>
+                    <p>Uniform mid-gray and single-color red, green, and blue fields show burn-in best, because a worn area looks darker or tinted against an even background.</p>
+                </details>
+                <details open>
+                    <summary>Can this test fix burn-in?</summary>
+                    <p>No, this test cannot fix permanent burn-in; the refresher may help temporary image retention fade, and your display's own Pixel Refresh or Pixel Cleaning is the manufacturer-supported step before a warranty claim.</p>
+                </details>
+                <details open>
+                    <summary>Is burn-in covered by warranty?</summary>
+                    <p>Burn-in coverage depends on the manufacturer and model; for example, Dell states its QD-OLED panel warranty (up to 3 years) includes burn-in, so check your own warranty terms.</p>
+                </details>
+                <details open>
+                    <summary>Is it safe to run a burn-in test on a new OLED?</summary>
+                    <p>Yes, a short burn-in test is safe because the fields are full-screen and change as you step through them; avoid leaving any single static pattern on screen unattended at high brightness.</p>
+                </details>
+            </section>
+
+            <section class="obit-section obit-care" id="oled-care" aria-labelledby="oled-care-heading">
+                <h2 id="oled-care-heading">OLED care</h2>
+                <p>This section is reserved for OLED care guidance. It is not monetized: no ads, no product links, and no affiliate offers.</p>
+                <div id="oled-care-slot" data-slot="oled-care" data-monetized="false"></div>
+            </section>
+
+            <div id="content-ad-slot" class="obit-ad-slot" data-ad-slot="content-below-fold" data-monetized="false"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-icon">&#9711;</span>
+                        <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+                    </a>
+                    <p class="footer-tagline">The fullscreen canvas is always 100% ad-free.</p>
+                </div>
+                <div class="footer-meta">
+                    <p>&copy; 2026 WhiteScreen.wiki. All rights reserved.</p>
+                    <p class="footer-links">
+                        <a href="/privacy.html">Privacy</a> ·
+                        <a href="/terms.html">Terms</a> ·
+                        <a href="/contact.html">Contact</a> ·
+                        <a href="/sitemap.xml">Sitemap</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="obit-stage" class="obit-stage" hidden tabindex="-1" role="region" aria-label="Fullscreen OLED burn-in test">
+        <div id="obit-canvas" data-hex="#0D0D0D"></div>
+        <div id="obit-drift" hidden></div>
+        <div id="obit-grid" hidden>
+            <span>top-left</span>
+            <span>top-center</span>
+            <span>top-right</span>
+            <span>middle-left</span>
+            <span>center</span>
+            <span>middle-right</span>
+            <span>bottom-left</span>
+            <span>bottom-center</span>
+            <span>bottom-right</span>
+        </div>
+        <div id="obit-hud" class="obit-hud">
+            <p class="obit-hud-name"><span id="obit-module">Gray uniformity</span> · <span id="obit-level">5% gray</span></p>
+            <p id="obit-prompt">Look for faint shapes: logos, taskbars, game HUDs, keyboard outlines, or status bars.</p>
+            <p id="obit-wake">Wake Lock off</p>
+            <p id="obit-black-link" class="obit-black-link" hidden>Need a black screen for OLED? <a href="/black-screen.html">Open the Black Screen.</a></p>
+            <div id="obit-refresh-panel" hidden>
+                <p>This may help temporary image retention fade. It cannot repair permanent burn-in. For that, run your display's own Pixel Refresh / Pixel Cleaning and check your warranty.</p>
+                <div id="obit-presets" class="obit-presets" role="group" aria-label="Refresher length">
+                    <button type="button" data-minutes="10" aria-pressed="false">10 min</button>
+                    <button type="button" data-minutes="20" aria-pressed="true">20 min</button>
+                    <button type="button" data-minutes="30" aria-pressed="false">30 min</button>
+                    <button type="button" id="obit-start-refresh">Start refresher</button>
+                </div>
+                <p>Countdown <span id="obit-countdown">20:00</span></p>
+            </div>
+            <div class="obit-hud-row">
+                <button type="button" id="obit-prev">Previous</button>
+                <button type="button" id="obit-next">Next</button>
+                <button type="button" id="obit-grid-btn" aria-pressed="false">Grid</button>
+                <button type="button" id="obit-results-btn">Results</button>
+                <button type="button" id="obit-exit">Exit</button>
+            </div>
+            <p class="obit-hud-help">1–5 modules. Space or right arrow: next. Left arrow: previous. G: grid. R: results. Esc or double-tap: exit.</p>
+            <p><a href="#how-to" id="obit-back" class="obit-hud-link">Back to the guide</a></p>
+        </div>
+        <div id="obit-results" class="obit-results" hidden role="dialog" aria-modal="true" aria-labelledby="obit-results-title">
+            <div class="obit-results-card">
+                <h2 id="obit-results-title">What did you see?</h2>
+                <p id="obit-results-note" hidden>The refresher has stopped.</p>
+                <div class="obit-actions" role="group" aria-label="Results">
+                    <button type="button" class="btn btn-outline obit-choice" data-result="none">No marks seen</button>
+                    <button type="button" class="btn btn-outline obit-choice" data-result="faded">Faint marks that faded</button>
+                    <button type="button" class="btn btn-outline obit-choice" data-result="visible">Marks still visible</button>
+                </div>
+                <p id="obit-guidance" class="obit-guidance" hidden></p>
+                <div class="obit-actions">
+                    <button type="button" class="btn btn-primary" id="obit-results-close">Close</button>
+                    <a href="#how-to" class="btn btn-outline" id="obit-results-guide">Back to the guide</a>
+                </div>
+            </div>
+        </div>
+        <p id="obit-live" class="obit-sr" aria-live="polite"></p>
+    </div>
+
+    <script src="/assets/js/oled-burn-in-test.js"></script>
+</body>
+</html>

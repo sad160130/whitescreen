@@ -9,6 +9,7 @@ WhiteScreen.wiki turns a browser window into a solid color screen. Pick a color,
 - [Home](https://whitescreen.wiki/): Featured color screens and the main focus tool.
 - [Dead pixel test](https://whitescreen.wiki/dead-pixel-test.html): Fullscreen dead pixel test and stuck pixel fixer for dead, stuck, and hot pixels. The fullscreen canvas is always 100% ad-free.
 - [Monitor test](https://whitescreen.wiki/monitor-test.html): All-in-one fullscreen monitor test for dead pixels, grayscale and gamma, contrast, sRGB color patches, backlight uniformity, and optional ghosting. The fullscreen canvas is always 100% ad-free.
+- [OLED burn-in test](https://whitescreen.wiki/oled-burn-in-test.html): Fullscreen OLED burn-in and image-retention test with gray steps, sub-pixel color fields, an optional location grid, a black field, and a timed refresher for temporary retention. The fullscreen canvas is always 100% ad-free.
 - [Green screen and chroma key studio](https://whitescreen.wiki/green-screen.html): Fullscreen video green screen with Broadcast Chroma Green #00B140, Pure Digital Green #00FF00, chroma blue, optional 3×3 tracking markers, and a Screen Wake Lock. The fullscreen canvas is always 100% ad-free. Lime #32CD32 remains as a secondary eye-comfort preset.
 - [All colors](https://whitescreen.wiki/colors.html): Directory of all 100 color screens, with hex, RGB, HSL, and CMYK notes on each color page.
 - [About](https://whitescreen.wiki/about.html): What the site is for, and how solid colors are used for focus and calm.
