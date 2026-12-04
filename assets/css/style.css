@@ -1418,6 +1418,14 @@ strong {
     }
 }
 
+body.has-bleed-nav .nav-links {
+    gap: 0.65rem;
+}
+
+body.has-bleed-nav .nav-links a {
+    font-size: 0.9rem;
+}
+
 @media (max-width: 1100px) and (min-width: 769px) {
     body.has-monitor-nav .nav-container {
         padding: 0 var(--space-md);
@@ -3245,6 +3253,17 @@ strong {
 }
 
 /* Specifications Table */
+.clean-steps {
+    list-style: decimal;
+    padding-left: 1.4rem;
+    margin: 0 0 var(--space-md);
+}
+
+.clean-steps li {
+    display: list-item;
+    margin: 0.55rem 0;
+}
+
 .specs-table {
     width: 100%;
     border-collapse: collapse;

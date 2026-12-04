@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backlight Bleed Test: Free Dark-Room Screen Check</title>
+    <meta name="description" content="Free backlight bleed test: fullscreen black and dark gray fields to spot edge light and IPS glow on monitors and TVs, plus what each maker says is normal.">
+    <meta name="keywords" content="backlight bleed test, IPS glow, LCD screen bleed, clouding, black uniformity, screen bleed test">
+    <link rel="canonical" href="https://whitescreen.wiki/backlight-bleed-test.html">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="WhiteScreen.wiki">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:title" content="Backlight Bleed Test: Free Dark-Room Screen Check">
+    <meta property="og:description" content="Free backlight bleed test: fullscreen black and dark gray fields to spot edge light and IPS glow on monitors and TVs, plus what each maker says is normal.">
+    <meta property="og:image" content="https://whitescreen.wiki/assets/img/og-backlight-bleed-test.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dark field with soft light at two corners and the title Backlight Bleed Test">
+    <meta property="og:url" content="https://whitescreen.wiki/backlight-bleed-test.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WhiteScreen.wiki">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Backlight Bleed Test: Free Dark-Room Screen Check">
+    <meta name="twitter:description" content="Free backlight bleed test: fullscreen black and dark gray fields to spot edge light and IPS glow on monitors and TVs, plus what each maker says is normal.">
+    <meta name="twitter:image" content="https://whitescreen.wiki/assets/img/og-backlight-bleed-test.png">
+    <meta name="twitter:image:alt" content="Dark field with soft light at two corners and the title Backlight Bleed Test">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/backlight-bleed-test.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Backlight Bleed Test",
+        "url": "https://whitescreen.wiki/backlight-bleed-test.html",
+        "dateModified": "2026-12-04",
+        "description": "Free fullscreen backlight bleed test for LCD monitors and TVs. Black, 5%, 10%, and 20% gray fields, an optional edge-marker overlay, and a viewing-angle check for IPS glow. The fullscreen field is always 100% ad-free.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript for the interactive fields. The guide, manufacturer table, and questions work without JavaScript. Works in current TV, monitor, laptop, tablet, and phone browsers.",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Fullscreen pure black field",
+            "Dark gray fields at about 5%, 10%, and 20% sRGB, labeled as code steps and not a calibration",
+            "Optional edge and corner marker overlay with zone labels",
+            "Guided viewing-angle check for IPS glow versus backlight bleed",
+            "Client-side results card",
+            "Screen Wake Lock while a field is shown",
+            "Fullscreen field is always 100% ad-free"
+        ],
+        "screenshot": "https://whitescreen.wiki/assets/img/og-backlight-bleed-test.png"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is backlight bleed?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Backlight bleed is light from an LCD backlight that shows along the edges or corners on a dark image and stays in the same place when you change your viewing angle (LG Canada; ASUS)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is backlight bleed normal, and will a manufacturer replace my monitor?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Some backlight bleed is treated as normal, and a manufacturer may or may not replace the monitor. BenQ allows some edge light, especially on slim, frameless, or curved designs, and says to contact support if it bothers you. LG Canada calls bleed that does not change with angle, or that is visible in a well-lit room, a defect and offers in-warranty or out-of-warranty repair. ASUS, in a 2016 post, limited a one-time exchange to specific ROG Swift PG279Q serial ranges. Policies differ by brand and region. A page like this cannot tell you your warranty rights. Check your seller's return window and your manufacturer's terms."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I tell backlight bleed from IPS glow?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You tell backlight bleed from IPS glow by moving your head or the screen. Glow fades or shifts as the angle changes. Bright spots that stay put are backlight bleed (LG Canada; ASUS; RTINGS)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why is bleed only visible on a dark screen in a dark room?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Bleed is often only visible on a dark screen in a dark room because BenQ says it usually appears when the screen is completely black, or on dark images in a dark room, and that a brighter backlight makes it easier to notice."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can OLED screens have backlight bleed?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "OLED screens cannot have backlight bleed, because each pixel emits its own light and there is no backlight to leak (RTINGS). A ghosted logo or taskbar is image retention, not bleed."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I fix backlight bleed myself?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No, you cannot fix backlight bleed yourself. BenQ says there is nothing you can do to eliminate it. Try a lower brightness or gamma, then contact support if it still bothers you. Do not loosen bezel screws, press on the panel, or tape the edges. No vendor page checked for this guide endorses those steps."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="has-monitor-nav has-bleed-nav">
+    <header class="site-header" id="site-header">
+        <nav class="nav-container">
+            <a href="/" class="logo" aria-label="WhiteScreen.wiki Home">
+                <span class="logo-icon">&#9711;</span>
+                <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/colors.html">Colors</a></li>
+                <li><a href="/dead-pixel-test.html">Pixel Test</a></li>
+                <li><a href="/monitor-test.html">Monitor Test</a></li>
+                <li><a href="/oled-burn-in-test.html">Burn-in Test</a></li>
+                <li><a href="/backlight-bleed-test.html" class="active">Bleed Test</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="bbt-page" id="bbt-main">
+        <div class="container">
+            <p class="bbt-kicker">Free online tool</p>
+            <h1>Backlight Bleed Test</h1>
+            <p class="bbt-answer" id="direct-answer">A backlight bleed test shows a full-screen black or very dark gray in a dim room so light leaking at the edges or corners stands out. Light that fades when you move your head is usually IPS glow; fixed bright patches are bleed.</p>
+
+            <div class="bbt-actions">
+                <button type="button" class="btn btn-primary btn-large" id="bbt-start">Start fullscreen test</button>
+            </div>
+            <p class="bbt-adfree">The fullscreen field is always 100% ad-free.</p>
+            <p>Works on a monitor, TV, laptop, tablet, or phone. Nothing to install. Keys 1 through 5 open the five modules. Space or the right arrow moves forward. The left arrow moves back. G toggles the edge markers. R opens the results card. Esc or a double-tap leaves the test. On a touch screen, swipe, or tap the left and right edges. The on-screen controls hide after about 2 seconds without pointer movement and return when you move, tap, or press a key. While a field is showing, the page asks the browser to keep the screen awake and releases that lock when you leave or hide the tab. The gray levels are sRGB code steps, not a calibrated measurement.</p>
+            <noscript>
+                <p>The fullscreen fields need JavaScript. The steps, the bleed and glow definitions, the manufacturer table, the sources, and the questions on this page work without it.</p>
+            </noscript>
+
+            <section class="bbt-section" id="how-to" aria-labelledby="howto-heading">
+                <h2 id="howto-heading">How to run the test</h2>
+                <p>Print this list and keep it beside the screen.</p>
+                <ol>
+                    <li>Let the monitor warm up 10-15 minutes and turn off auto-brightness, HDR and local dimming if you can.</li>
+                    <li>Set brightness to the level you actually use, then dim the room.</li>
+                    <li>Sit centered, then step through black, 5%, 10% and 20% gray.</li>
+                    <li>Look at edges and corners. Then move your head up, down, left and right.</li>
+                    <li>Light that changes with angle = IPS glow. Spots that stay in place = backlight bleed.</li>
+                    <li>Photograph fixed spots with the marker overlay on (manual exposure, no brightness boost), then check your seller return window and the manufacturer table below.</li>
+                </ol>
+            </section>
+
+            <section class="bbt-section" id="bleed-vs-glow" aria-labelledby="bleed-vs-glow-heading">
+                <h2 id="bleed-vs-glow-heading">Backlight bleed vs IPS glow</h2>
+                <p>Backlight bleed is a bright edge spot that stays put when you move your head. IPS glow fades or shifts with the angle, and LG Canada treats that glow as normal for an IPS panel. (<a href="https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT52001646-20153186527203/" rel="noopener noreferrer">LG Canada</a>; <a href="https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/" rel="noopener noreferrer">ASUS, 2016</a>.)</p>
+            </section>
+
+            <section class="bbt-section" id="is-it-normal" aria-labelledby="normal-heading">
+                <h2 id="normal-heading">Is backlight bleed normal?</h2>
+                <p>Some edge light is allowed in manufacturing specs, especially on slim, frameless, or curved LCDs, and it shows more at higher brightness in a dark room. (<a href="https://www.benq.com/en-us/support/faq/0122012.html" rel="noopener noreferrer">BenQ US</a>.)</p>
+            </section>
+
+            <section class="bbt-section" id="angle-decision" aria-labelledby="angle-heading">
+                <h2 id="angle-heading">What the angle test decides</h2>
+                <p>If the light changes as you move your head, it is IPS glow, which LG Canada and ASUS call normal. Spots that stay put are bleed: photograph them and contact the seller or maker. (<a href="https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT52001646-20153186527203/" rel="noopener noreferrer">LG Canada</a>; <a href="https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/" rel="noopener noreferrer">ASUS</a>.)</p>
+            </section>
+
+            <section class="bbt-section" id="clouding" aria-labelledby="clouding-heading">
+                <h2 id="clouding-heading">Clouding and vignette</h2>
+                <p>Clouding and backlight bleed are uneven dark-scene problems on LED-backlit LCDs. A vignette, with edges darker than the center, is normal because the light guide is brightest in the middle. (<a href="https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT52001646-20153186527203/" rel="noopener noreferrer">LG Canada</a>; <a href="https://www.rtings.com/monitor/tests/picture-quality/black-uniformity" rel="noopener noreferrer">RTINGS</a>.)</p>
+            </section>
+
+            <section class="bbt-section" id="oled" aria-labelledby="oled-heading">
+                <h2 id="oled-heading">OLED screens can't bleed</h2>
+                <p>OLED screens have no backlight to leak. RTINGS reports perfect black uniformity and no blooming, because each pixel emits its own light. (<a href="https://www.rtings.com/monitor/tests/picture-quality/black-uniformity" rel="noopener noreferrer">RTINGS</a>.) Run the <a href="/oled-burn-in-test.html">OLED burn-in test</a>.</p>
+            </section>
+
+            <section class="bbt-section" id="modules" aria-labelledby="modules-heading">
+                <h2 id="modules-heading">The five checks</h2>
+
+                <h3>1. Pure black</h3>
+                <p>Fullscreen #000000. Dim the room, set the brightness you actually use, and look at the edges and corners. Need a plain black screen for something else? Open the <a href="/black-screen.html">black screen</a>.</p>
+
+                <h3>2. Dark gray 5%</h3>
+                <p>About #0D0D0D. This is an sRGB code step, not a calibrated measurement. It can show clouding that pure black hides on some panels.</p>
+
+                <h3>3. Dark gray 10% and 20%</h3>
+                <p>About #1A1A1A and #333333, shown one level at a time in the on-screen label. These are typical dark-scene levels, not a calibration. A single gray field is on the <a href="/gray-screen.html">gray screen</a>.</p>
+
+                <h3>4. Edge and corner markers</h3>
+                <p>Thin L-shaped corner brackets and ticks at the middle of each edge, with zone labels from top-left through bottom-right. The overlay stays off until you press G or 4. Use it to say where the light is, then photograph that zone.</p>
+
+                <h3>5. Angle check</h3>
+                <p>The black field stays up. Sit centered, then move your head up, down, left, and right. Glow that moves or fades is IPS glow. Bright spots that stay put are backlight bleed. The angle check follows LG Canada, ASUS, and RTINGS. A colored dot that stays on every field is a different defect: run the <a href="/dead-pixel-test.html">dead pixel test</a>. For the full new-monitor suite, use the <a href="/monitor-test.html">monitor test</a>.</p>
+            </section>
+
+            <section class="bbt-section" id="photo-checklist" aria-labelledby="photo-heading">
+                <h2 id="photo-heading">Photo and evidence checklist</h2>
+                <p>Photograph fixed spots with the marker overlay on, at manual exposure, with no brightness boost. Cameras exaggerate bleed, especially in a dark room, so the photo can look worse than the screen. (<a href="https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/" rel="noopener noreferrer">ASUS, 2016</a>.)</p>
+            </section>
+
+            <section class="bbt-section" id="maker-positions" aria-labelledby="makers-heading">
+                <h2 id="makers-heading">Manufacturer Positions on Bleed</h2>
+                <p>Policies differ by brand and region. A page like this can't tell you your warranty rights. Check your seller's return window and your manufacturer's terms.</p>
+                <div class="bbt-table-wrap">
+                    <table class="bbt-table">
+                        <caption>What BenQ, LG Canada, ASUS, and RTINGS publish about edge light. Sources opened 4 December 2026.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Source</th>
+                                <th scope="col">What it says</th>
+                                <th scope="col">Official page</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">BenQ US</th>
+                                <td>Manufacturing specs allow some bleed around the edges, especially on ultra-slim, frameless, or curved designs. It is easier to see when the backlight is stronger, and usually only on a black screen or on dark images in a dark room. BenQ says nothing you can do will eliminate it. Try a lower brightness or gamma. BenQ does not validate monitors in a darkened room. Contact BenQ Support if it bothers you. The page is dated 05-20-2022.</td>
+                                <td><a href="https://www.benq.com/en-us/support/faq/0122012.html" rel="noopener noreferrer">BenQ US FAQ, “How to fix monitor backlight leakage?”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">LG Canada</th>
+                                <td>IPS glow comes from the IPS panel, changes with viewing angle, is not repairable, and will not worsen. At a visual angle of 40 degrees or more, some edge light can be normal. Backlight bleeding is light from the edges that does not change with angle, and LG calls it a defect. A leak that stays constant between angles, or that is visible in a well-lit room, may be that defect. Edges darker than the center are a normal vignette. Contact LG for in-warranty or out-of-warranty repair. Article dated 07/11/2023. LG says the guide was created for all display monitor model types.</td>
+                                <td><a href="https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT52001646-20153186527203/" rel="noopener noreferrer">LG Canada Help Library, “Light Leaking [monitor]”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">ASUS (ROG Edge Up, 2016)</th>
+                                <td>IPS glow is normal and angle-dependent. It changes with your view and is usually seen in the far corners. Bleed is uneven spots on the perimeter that stay put. Room light and brightness change how obvious it is: effects that show at maximum brightness can be hard to see around 40 to 50 percent brightness. Cameras exaggerate it, especially in a dark room. The exchange program covered only specific North American ROG Swift PG279Q serial ranges from the initial batches, not a general policy. Post dated March 17, 2016.</td>
+                                <td><a href="https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/" rel="noopener noreferrer">ASUS Edge Up, “On backlight bleed with the ROG Swift PG279Q gaming monitor”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">RTINGS (independent, not a manufacturer)</th>
+                                <td>Black-uniformity test. Without local dimming, the common problems named are backlight bleed and clouding. With local dimming, the common problem named is blooming. OLED pixels emit their own light, and RTINGS reports perfect black uniformity with no blooming. IPS glow shows only from an angle. Move the screen, or look from other angles: glow changes, and bleed does not.</td>
+                                <td><a href="https://www.rtings.com/monitor/tests/picture-quality/black-uniformity" rel="noopener noreferrer">RTINGS, “Black Uniformity”</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="bbt-section" id="primary-sources" aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Visible Primary Sources</h2>
+                <p>Vendor pages and the standards below. Each link was opened on 4 December 2026.</p>
+
+                <article class="bbt-source">
+                    <h3>BenQ US</h3>
+                    <p>BenQ US FAQ on monitor backlight leakage, dated 05-20-2022 on the page.</p>
+                    <p class="bbt-url"><a href="https://www.benq.com/en-us/support/faq/0122012.html" rel="noopener noreferrer">https://www.benq.com/en-us/support/faq/0122012.html</a></p>
+                </article>
+
+                <article class="bbt-source">
+                    <h3>LG Canada</h3>
+                    <p>LG Canada Help Library, “Light Leaking [monitor],” dated 07/11/2023, covering IPS glow, backlight bleeding, and vignette.</p>
+                    <p class="bbt-url"><a href="https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT52001646-20153186527203/" rel="noopener noreferrer">https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT52001646-20153186527203/</a></p>
+                </article>
+
+                <article class="bbt-source">
+                    <h3>ASUS Edge Up (2016)</h3>
+                    <p>ASUS post from March 17, 2016, on IPS glow and backlight bleed for the ROG Swift PG279Q. It is a dated post, not a current general warranty policy.</p>
+                    <p class="bbt-url"><a href="https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/" rel="noopener noreferrer">https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/</a></p>
+                </article>
+
+                <article class="bbt-source">
+                    <h3>W3C Screen Wake Lock API</h3>
+                    <p>The standard behind <code>navigator.wakeLock.request('screen')</code>, used while a test field is showing.</p>
+                    <p class="bbt-url"><a href="https://www.w3.org/TR/screen-wake-lock/" rel="noopener noreferrer">https://www.w3.org/TR/screen-wake-lock/</a></p>
+                </article>
+
+                <article class="bbt-source">
+                    <h3>ISO 9241-307:2008</h3>
+                    <p>ISO catalog entry for analysis and compliance test methods for electronic visual displays. The catalog page describes test methods for display technologies, tasks, and environments. It does not state a backlight-bleed tolerance. This page is a visual check in a browser. It is not an ISO compliance test.</p>
+                    <p class="bbt-url"><a href="https://www.iso.org/standard/40102.html" rel="noopener noreferrer">https://www.iso.org/standard/40102.html</a></p>
+                </article>
+            </section>
+
+            <section class="bbt-section" id="further-reading" aria-labelledby="further-heading">
+                <h2 id="further-heading">Further reading</h2>
+                <p>Not a manufacturer source. RTINGS publishes an independent black-uniformity test method: <a href="https://www.rtings.com/monitor/tests/picture-quality/black-uniformity" rel="noopener noreferrer">https://www.rtings.com/monitor/tests/picture-quality/black-uniformity</a></p>
+            </section>
+
+            <section class="bbt-section bbt-faq" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Backlight bleed test FAQ</h2>
+                <details open>
+                    <summary>What is backlight bleed?</summary>
+                    <p>Backlight bleed is light from an LCD backlight that shows along the edges or corners on a dark image and stays in the same place when you change your viewing angle (LG Canada; ASUS).</p>
+                </details>
+                <details open>
+                    <summary>Is backlight bleed normal, and will a manufacturer replace my monitor?</summary>
+                    <p>Some backlight bleed is treated as normal, and a manufacturer may or may not replace the monitor. BenQ allows some edge light, especially on slim, frameless, or curved designs, and says to contact support if it bothers you. LG Canada calls bleed that does not change with angle, or that is visible in a well-lit room, a defect and offers in-warranty or out-of-warranty repair. ASUS, in a 2016 post, limited a one-time exchange to specific ROG Swift PG279Q serial ranges. Policies differ by brand and region. A page like this cannot tell you your warranty rights. Check your seller's return window and your manufacturer's terms.</p>
+                </details>
+                <details open>
+                    <summary>How do I tell backlight bleed from IPS glow?</summary>
+                    <p>You tell backlight bleed from IPS glow by moving your head or the screen. Glow fades or shifts as the angle changes. Bright spots that stay put are backlight bleed (LG Canada; ASUS; RTINGS).</p>
+                </details>
+                <details open>
+                    <summary>Why is bleed only visible on a dark screen in a dark room?</summary>
+                    <p>Bleed is often only visible on a dark screen in a dark room because BenQ says it usually appears when the screen is completely black, or on dark images in a dark room, and that a brighter backlight makes it easier to notice.</p>
+                </details>
+                <details open>
+                    <summary>Can OLED screens have backlight bleed?</summary>
+                    <p>OLED screens cannot have backlight bleed, because each pixel emits its own light and there is no backlight to leak (RTINGS). A ghosted logo or taskbar is image retention, not bleed.</p>
+                </details>
+                <details open>
+                    <summary>Can I fix backlight bleed myself?</summary>
+                    <p>No, you cannot fix backlight bleed yourself. BenQ says there is nothing you can do to eliminate it. Try a lower brightness or gamma, then contact support if it still bothers you. Do not loosen bezel screws, press on the panel, or tape the edges. No vendor page checked for this guide endorses those steps.</p>
+                </details>
+            </section>
+
+            <section class="bbt-section bbt-buying" id="monitor-buying" aria-labelledby="buying-heading">
+                <h2 id="buying-heading">Monitor buying</h2>
+                <p>This section is reserved for monitor buying guidance. It is not monetized: no ads, no product links, and no affiliate offers.</p>
+                <div id="monitor-buying-slot" data-slot="monitor-buying" data-monetized="false"></div>
+            </section>
+
+            <div id="content-ad-slot" class="bbt-ad-slot" data-ad-slot="content-below-fold" data-monetized="false"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-icon">&#9711;</span>
+                        <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+                    </a>
+                    <p class="footer-tagline">The fullscreen field is always 100% ad-free.</p>
+                </div>
+                <div class="footer-meta">
+                    <p>&copy; 2026 WhiteScreen.wiki. All rights reserved.</p>
+                    <p class="footer-links">
+                        <a href="/privacy.html">Privacy</a> ·
+                        <a href="/terms.html">Terms</a> ·
+                        <a href="/contact.html">Contact</a> ·
+                        <a href="/sitemap.xml">Sitemap</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="bbt-stage" class="bbt-stage" hidden tabindex="-1" role="region" aria-label="Fullscreen backlight bleed test">
+        <div id="bbt-canvas" data-hex="#000000"></div>
+        <div id="bbt-markers" hidden>
+            <span class="tl">top-left</span>
+            <span class="tm">top-center</span>
+            <span class="tr">top-right</span>
+            <span class="ml">middle-left</span>
+            <span>center</span>
+            <span class="mr">middle-right</span>
+            <span class="bl">bottom-left</span>
+            <span class="bm">bottom-center</span>
+            <span class="br">bottom-right</span>
+        </div>
+        <div id="bbt-hud" class="bbt-hud">
+            <p class="bbt-hud-name"><span id="bbt-module">Pure black</span> · <span id="bbt-level">Pure black</span></p>
+            <p id="bbt-prompt">Dim the room. Set brightness to your normal level, then look at the edges and corners.</p>
+            <p id="bbt-wake">Wake Lock off</p>
+            <p>OLED has no backlight. <a href="/oled-burn-in-test.html">Try the OLED Burn-in Test.</a></p>
+            <div class="bbt-hud-row">
+                <button type="button" id="bbt-prev">Previous</button>
+                <button type="button" id="bbt-next">Next</button>
+                <button type="button" id="bbt-marker-btn" aria-pressed="false">Markers</button>
+                <button type="button" id="bbt-results-btn">Results</button>
+                <button type="button" id="bbt-exit">Exit</button>
+            </div>
+            <p class="bbt-hud-help">1–5 modules. Space or right arrow: next. Left arrow: previous. G: markers. R: results. Esc or double-tap: exit.</p>
+            <p><a href="#how-to" id="bbt-back" class="bbt-hud-link">Back to the guide</a></p>
+        </div>
+        <div id="bbt-results" class="bbt-results" hidden role="dialog" aria-modal="true" aria-labelledby="bbt-results-title">
+            <div class="bbt-results-card">
+                <h2 id="bbt-results-title">What did you see?</h2>
+                <div class="bbt-actions" role="group" aria-label="Results">
+                    <button type="button" class="btn btn-outline bbt-choice" data-result="none">Nothing visible</button>
+                    <button type="button" class="btn btn-outline bbt-choice" data-result="glow">Glow that changes with angle</button>
+                    <button type="button" class="btn btn-outline bbt-choice" data-result="fixed">Fixed bright spots or patches</button>
+                </div>
+                <p id="bbt-guidance" class="bbt-guidance" hidden></p>
+                <div class="bbt-actions">
+                    <button type="button" class="btn btn-primary" id="bbt-results-close">Close</button>
+                    <a href="#how-to" class="btn btn-outline" id="bbt-results-guide">Back to the guide</a>
+                </div>
+            </div>
+        </div>
+        <p id="bbt-live" class="bbt-sr" aria-live="polite"></p>
+    </div>
+
+    <script src="/assets/js/backlight-bleed-test.js"></script>
+</body>
+</html>
