@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refresh Rate Test: Check Your Screen Hz, FPS &amp; Ghosting</title>
+    <meta name="description" content="Free refresh rate test: see the Hz and FPS your browser is drawing, check frame drops, and run a moving-bar ghosting test. Plus how to fix a stuck 60 Hz.">
+    <meta name="keywords" content="refresh rate test, hz test, fps test, frame rate test, display ghosting, motion blur test">
+    <link rel="canonical" href="https://whitescreen.wiki/refresh-rate-test.html">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="WhiteScreen.wiki">
+    <meta name="theme-color" content="#3c3c3c">
+
+    <meta property="og:title" content="Refresh Rate Test: Check Your Screen Hz, FPS &amp; Ghosting">
+    <meta property="og:description" content="Free refresh rate test: see the Hz and FPS your browser is drawing, check frame drops, and run a moving-bar ghosting test. Plus how to fix a stuck 60 Hz.">
+    <meta property="og:image" content="https://whitescreen.wiki/assets/img/og-refresh-rate-test.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Original moving-bar artwork with a short trail and an approximate hertz label for the refresh rate test">
+    <meta property="og:url" content="https://whitescreen.wiki/refresh-rate-test.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WhiteScreen.wiki">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Refresh Rate Test: Check Your Screen Hz, FPS &amp; Ghosting">
+    <meta name="twitter:description" content="Free refresh rate test: see the Hz and FPS your browser is drawing, check frame drops, and run a moving-bar ghosting test. Plus how to fix a stuck 60 Hz.">
+    <meta name="twitter:image" content="https://whitescreen.wiki/assets/img/og-refresh-rate-test.png">
+    <meta name="twitter:image:alt" content="Original moving-bar artwork with a short trail and an approximate hertz label for the refresh rate test">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/refresh-rate-test.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Refresh Rate Test",
+        "url": "https://whitescreen.wiki/refresh-rate-test.html",
+        "dateModified": "2026-12-07",
+        "description": "Free refresh rate test that estimates the hertz your browser is drawing from requestAnimationFrame, with frame-time jitter and dropped frames, plus a moving-bar ghosting check. The fullscreen canvas is always 100% ad-free.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript for the live estimate and moving bars. The guide, fix table, sources, and questions work without JavaScript.",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Live hertz estimate from requestAnimationFrame timestamps",
+            "Frame-time jitter and dropped-frame count",
+            "Moving-bar ghosting visual check at 480, 960, and 1920 CSS pixels per second",
+            "Frame-step comparison",
+            "Still pursuit-photo guide",
+            "Photosensitivity warning before motion and a reduced-motion confirmation",
+            "Screen Wake Lock while the test runs",
+            "Fullscreen canvas is always 100% ad-free"
+        ],
+        "screenshot": "https://whitescreen.wiki/assets/img/og-refresh-rate-test.png"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I check my monitor's refresh rate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You check your monitor's refresh rate in your display settings, then compare that setting with the estimate on this page. On Windows 11, open Start, Settings, System, Display, Advanced display, and read the number next to Choose a refresh rate. On a 14-inch or 16-inch MacBook Pro, a Pro Display XDR, or a Studio Display XDR, open the Apple menu, System Settings, Displays, and use the Refresh Rate menu. This page estimates the frames your browser is drawing."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why does my 144 Hz monitor only show 60 Hz?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your 144 Hz monitor can show only about 60 Hz when the system is set to 60, power saving is on, this tab is in the background, or variable refresh is changing the rate. In Windows, an asterisk next to a rate means that rate needs a resolution change, and Dynamic Refresh Rate needs variable refresh rate and a refresh rate of at least 120 Hz. On those Macs, choose the rate under Displays. A rate that is too low can flicker, and a rate the display does not support can leave the screen black. Also check that the cable and port support the rate on the monitor's spec sheet, and keep this tab in front."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is FPS the same as refresh rate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "FPS is not the same thing as refresh rate. FPS is how many frames the browser draws each second, and refresh rate, in hertz, is how often the display updates. They often match. MDN says requestAnimationFrame calls generally match the display refresh rate and pause in background tabs. Power saving, variable refresh, or the browser can cap the estimate below the display's maximum."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is this refresh rate test accurate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "This refresh rate test is an estimate of what your browser is drawing, not a certified accuracy score for the panel. It uses the spacing of requestAnimationFrame timestamps. The estimate often matches the display rate, and it can read lower if the tab is hidden, power saving is on, variable refresh is active, or the browser caps the rate. MDN says those callbacks generally match the display refresh rate and pause in background tabs."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is monitor ghosting, and how do I reduce it?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Monitor ghosting is a trail or a dark or bright shadow behind a moving object, and you can reduce it by trying the monitor's overdrive or response-time setting and watching the bar again. A soft smear is motion blur. The moving bar is a visual check only. It does not time gray-to-gray response, and it does not award a ClearMR, G-SYNC, or FreeSync certification."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What do G-SYNC, FreeSync and AdaptiveSync mean?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "G-SYNC, FreeSync, and AdaptiveSync mean variable refresh rate, which lets a display change how often it updates as frames arrive. NVIDIA describes G-SYNC as a variable refresh rate experience and G-SYNC Compatible as a basic variable refresh rate experience that NVIDIA validates. AMD describes FreeSync as tear-free and flicker-free with AMD Radeon graphics, and says each FreeSync display goes through a certification process. VESA's Adaptive-Sync Display logo means a display passed compliance tests that include refresh rate, flicker, and gray-to-gray response time. This page defines those names and does not certify your screen."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is the motion test safe if I'm sensitive to flashing?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "If you are sensitive to flashing, skip the motion test, because comfort matters more than a pattern. The test does not flash the full screen. Nothing moves until you press Start. If your device prefers reduced motion, the moving bars stay off until you confirm them. Space pauses the motion. The bar is a small object on a steady background. WCAG 2.3.1 covers flashes more than three times in one second, and WCAG 2.2.2 asks for a way to pause, stop, or hide moving content."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="has-monitor-nav has-hz-nav">
+    <header class="site-header" id="site-header">
+        <nav class="nav-container">
+            <a href="/" class="logo" aria-label="WhiteScreen.wiki Home">
+                <span class="logo-icon">&#9711;</span>
+                <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/colors.html">Colors</a></li>
+                <li><a href="/dead-pixel-test.html">Pixel Test</a></li>
+                <li><a href="/monitor-test.html">Monitor Test</a></li>
+                <li><a href="/oled-burn-in-test.html">Burn-in Test</a></li>
+                <li><a href="/backlight-bleed-test.html">Bleed Test</a></li>
+                <li><a href="/refresh-rate-test.html" class="active">Hz Test</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="rrt-page" id="rrt-main">
+        <div class="container">
+            <p class="rrt-kicker">Free online tool</p>
+            <h1>Refresh Rate Test</h1>
+            <p class="rrt-answer" id="direct-answer">A refresh rate test shows how many frames per second your browser is drawing, which usually matches your display's refresh rate in hertz. If a 144 Hz monitor reads near 60, check your display settings, cable, and power mode. The number is an estimate from the browser, not a certification of the panel.</p>
+            <p class="rrt-honesty" id="honesty">The readout is your browser's requestAnimationFrame rate, an estimate of display Hz that power saving, background tabs, VRR, or the browser itself can cap.</p>
+            <p class="rrt-byline">By Snket Desai</p>
+
+            <aside class="rrt-warning-banner" role="note">
+                <p><strong>Photosensitivity warning.</strong> This test shows moving high-contrast patterns. If you are sensitive to motion or flashing, skip it. Nothing moves until you press Start. The bar is a small object on a steady background, and the screen does not flash.</p>
+            </aside>
+            <p class="rrt-reduced">If your device prefers reduced motion, the page stays on the still hertz estimate until you confirm the moving bars in a second step. You can leave the bars off. Space pauses motion after it starts. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" rel="noopener noreferrer">MDN prefers-reduced-motion</a>.)</p>
+
+            <div class="rrt-actions">
+                <button type="button" class="btn btn-primary btn-large" id="rrt-start">Start fullscreen test</button>
+            </div>
+            <p class="rrt-adfree">The fullscreen canvas is always 100% ad-free.</p>
+            <noscript>
+                <p>The live estimate and the moving bars need JavaScript. The answer, the steps, the fix table, the standards notes, the sources, and the questions on this page work without it.</p>
+            </noscript>
+
+            <section class="rrt-section" id="how-to" aria-labelledby="howto-heading">
+                <h2 id="howto-heading">How to run the test</h2>
+                <p>Print this list and keep it beside the screen.</p>
+                <ol>
+                    <li>Close heavy apps and games, and plug in a laptop. Power saving can lower the rate.</li>
+                    <li>Move this window to the monitor you want to test and go fullscreen.</li>
+                    <li>Wait 3 seconds for the reading to settle, then note the hertz, jitter, and dropped frames.</li>
+                    <li>If the estimate is lower than your monitor's spec, follow the fix table below, then run it again.</li>
+                    <li>Run the moving-bar test at 960 px/s and follow the bar with your eyes.</li>
+                    <li>Trails or halos behind the bar are ghosting or overshoot. Try the monitor's overdrive or response-time setting. The bar is a visual check only.</li>
+                </ol>
+                <p>After you press Start, keys 1 through 4 open the estimate, the moving bar, the frame-step comparison, and the still photo guide. Space pauses. The arrow keys change the bar among 480, 960, and 1920 CSS pixels per second. R opens the results card. Esc or a double-tap leaves. On a touch screen, use the on-screen buttons. The controls hide after about 2 seconds without pointer movement and come back when you move, tap, or press a key. While the test runs, the page asks for a screen wake lock and releases it when you leave or hide the tab.</p>
+            </section>
+
+            <figure class="rrt-figure">
+                <img src="/assets/img/refresh-rate-test-static-readout.png" width="1280" height="800" alt="Still view of the refresh rate test on a steady gray field. It reads about 60 Hz, with 0.0 ms of frame-time jitter and 0 dropped frames, and no moving bar.">
+                <figcaption>A still of the hertz estimate before any moving-bar test. Nothing in this picture is flashing or in motion.</figcaption>
+            </figure>
+
+            <section class="rrt-section" id="what-is-refresh-rate" aria-labelledby="refresh-heading">
+                <h2 id="refresh-heading">What is refresh rate?</h2>
+                <p>Refresh rate is the number of times per second the image on the screen updates. A 60 Hz display updates the screen 60 times per second. (<a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows" rel="noopener noreferrer">Microsoft Support</a>.)</p>
+            </section>
+
+            <section class="rrt-section" id="fps-vs-hz" aria-labelledby="fps-heading">
+                <h2 id="fps-heading">FPS vs Hz</h2>
+                <p>FPS is frames the browser draws per second, and Hz is how often the display refreshes. They often match. Power saving, a background tab, variable refresh, or the browser can cap the frames. (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" rel="noopener noreferrer">MDN</a>.)</p>
+            </section>
+
+            <section class="rrt-section" id="why-60" aria-labelledby="why-heading">
+                <h2 id="why-heading">Why does my 144 Hz monitor show 60 Hz?</h2>
+                <p>A 144 Hz monitor can read near 60 Hz when the system rate is 60, power saving is on, this tab is hidden, or variable refresh is active. Check the table, then estimate again. (<a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows" rel="noopener noreferrer">Microsoft</a>; <a href="https://support.apple.com/en-us/102297" rel="noopener noreferrer">Apple</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" rel="noopener noreferrer">MDN</a>.)</p>
+                <div class="rrt-table-wrap">
+                    <table class="rrt-table">
+                        <caption>Where to check a stuck rate. Facts are from the linked vendor pages, opened 7 December 2026. Also check that your cable and port support the rate, for example on the monitor's spec sheet.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Platform</th>
+                                <th scope="col">Where to check / change</th>
+                                <th scope="col">Vendor notes</th>
+                                <th scope="col">Official page</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Windows 11</th>
+                                <td>Start, Settings, System, Display, Advanced display, then Choose a refresh rate.</td>
+                                <td>The rates shown depend on the display. An asterisk (*) means that rate needs a resolution change. Dynamic Refresh Rate needs variable refresh rate and a refresh rate of at least 120 Hz, and it can change the rate on its own.</td>
+                                <td><a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows" rel="noopener noreferrer">Microsoft Support, “Change the refresh rate on your monitor in Windows”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">MacBook Pro, Pro Display XDR, Studio Display XDR</th>
+                                <td>Apple menu, System Settings (or System Preferences), Displays, Refresh Rate.</td>
+                                <td>Listed rates, depending on the device, are 120, 60, 59.94, 50, 48, and 47.95 Hz. An adaptive rate up to 120 Hz is available on certain devices. On 14-inch and 16-inch MacBook Pro models with Apple silicon, select ProMotion. On Studio Display XDR, select Adaptive (47–120 Hz).</td>
+                                <td><a href="https://support.apple.com/en-us/102297" rel="noopener noreferrer">Apple Support 102297</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Mac with an external display</th>
+                                <td>System Settings, Displays, Refresh rate. Adaptive Sync is listed on supported displays.</td>
+                                <td>If the rate is too low, the screen may flicker. If the rate is too high for the display, the screen may be black. Apple says to check the display's own documentation for the best rate.</td>
+                                <td><a href="https://support.apple.com/guide/mac-help/displays-settings-on-mac-mh40768/mac" rel="noopener noreferrer">Apple Mac User Guide, “Displays settings on Mac”</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">iPhone and iPad Pro</th>
+                                <td>There is no website control for this. The estimate is still the browser's frame rate.</td>
+                                <td>Apple's developer guide says a ProMotion display can present 120 Hz on iPhone and iPad Pro, plus lower rates, and that the system does not let an app force one rate. Low Power Mode or heat can turn faster rates off. On iPhone, Core Animation stays at or below 60 Hz unless the app enables higher rates. iPad Pro does not need that extra switch.</td>
+                                <td><a href="https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays" rel="noopener noreferrer">Apple Developer, ProMotion displays</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Any browser</th>
+                                <td>Keep this tab in front. A hidden tab pauses drawing.</td>
+                                <td>MDN says requestAnimationFrame calls generally match the display refresh rate, and that most browsers pause those calls in background tabs. The HTML standard runs animation frame callbacks when it updates the rendering.</td>
+                                <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" rel="noopener noreferrer">MDN requestAnimationFrame</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="rrt-section" id="ghosting" aria-labelledby="ghosting-heading">
+                <h2 id="ghosting-heading">What is monitor ghosting?</h2>
+                <p>Monitor ghosting is a trail or a dark or bright shadow behind a moving object. A soft smear is motion blur. This page's bar is a visual check only, not a ClearMR grade. (<a href="https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/" rel="noopener noreferrer">VESA</a>.)</p>
+            </section>
+
+            <section class="rrt-section" id="variable-refresh" aria-labelledby="vrr-heading">
+                <h2 id="vrr-heading">Variable refresh: G-SYNC, FreeSync, AdaptiveSync</h2>
+                <p>Variable refresh rate lets the display change how often it updates as frames arrive. G-SYNC, FreeSync, and Adaptive-Sync are names for that behavior. This test does not certify a logo. (<a href="https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/" rel="noopener noreferrer">NVIDIA</a>; <a href="https://www.amd.com/en/products/graphics/technologies/freesync.html" rel="noopener noreferrer">AMD</a>; <a href="https://www.adaptivesync.org/" rel="noopener noreferrer">VESA</a>.)</p>
+            </section>
+
+            <section class="rrt-section" id="clearmr" aria-labelledby="clearmr-heading">
+                <h2 id="clearmr-heading">What is VESA ClearMR?</h2>
+                <p>VESA ClearMR grades motion blur with Clear Motion Ratio, clear pixels compared with blurry pixels. The 2022 announcement listed tiers from ClearMR 3000 to 9000, and CMR replaces MPRT. This bar is not that test. (<a href="https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/" rel="noopener noreferrer">VESA</a>.)</p>
+            </section>
+
+            <section class="rrt-section" id="standards" aria-labelledby="standards-heading">
+                <h2 id="standards-heading">What the logos mean</h2>
+                <p>These are definitions from the vendors. This page does not run their tests and does not award ClearMR, G-SYNC, FreeSync, or Adaptive-Sync.</p>
+                <p>Clear Motion Ratio is the ratio of clear pixels to blurry pixels. VESA's 2022 announcement describes tiers from ClearMR 3000 to ClearMR 9000 and says CMR replaces motion picture response time. The current ClearMR site lists tiers from ClearMR 3000 up to ClearMR 21000. (<a href="https://www.clearmr.org/" rel="noopener noreferrer">clearmr.org</a>; <a href="https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/" rel="noopener noreferrer">VESA announcement</a>.)</p>
+                <p>VESA Adaptive-Sync Display certification uses more than 50 test criteria, including refresh rate, flicker, gray-to-gray response time, video frame drop, and video frame rate jitter. MediaSync Display is the logo VESA describes for jitter-free media playback. (<a href="https://www.adaptivesync.org/" rel="noopener noreferrer">adaptivesync.org</a>.)</p>
+                <p>NVIDIA describes G-SYNC as a variable refresh rate experience and G-SYNC Compatible as a basic variable refresh rate experience that NVIDIA validates for tear-free, stutter-free gaming. (<a href="https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/" rel="noopener noreferrer">NVIDIA</a>.)</p>
+                <p>AMD says FreeSync provides a tear-free, flicker-free picture with AMD Radeon graphics, and that each FreeSync display goes through a certification process. (<a href="https://www.amd.com/en/products/graphics/technologies/freesync.html" rel="noopener noreferrer">AMD</a>.)</p>
+            </section>
+
+            <section class="rrt-section" id="other-tests" aria-labelledby="other-heading">
+                <h2 id="other-heading">Other screen checks</h2>
+                <p>Checking a new monitor? Run the full <a href="/monitor-test.html">Monitor Test</a>.</p>
+                <p>A dot that stays one color is a different problem. Run the <a href="/dead-pixel-test.html">dead pixel test</a>.</p>
+                <p>Edge light on a dark LCD is not ghosting. Run the <a href="/backlight-bleed-test.html">backlight bleed test</a>.</p>
+                <p>A ghosted logo on an OLED screen is image retention. Run the <a href="/oled-burn-in-test.html">OLED burn-in test</a>.</p>
+            </section>
+
+            <section class="rrt-section" id="primary-sources" aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Sources</h2>
+                <p>Official pages only. Each address below returned HTTP 200 when this page was written on 7 December 2026.</p>
+
+                <article class="rrt-source">
+                    <h3>MDN, Window: requestAnimationFrame()</h3>
+                    <p>The callback frequency generally matches the display refresh rate. Calls are paused in background tabs. The timestamp is the end time of the previous frame's rendering.</p>
+                    <p class="rrt-url"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>WHATWG HTML, animation frames</h3>
+                    <p>Defines requestAnimationFrame and the step “run the animation frame callbacks.”</p>
+                    <p class="rrt-url"><a href="https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames" rel="noopener noreferrer">https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>WHATWG HTML, event loop</h3>
+                    <p>The event loop processing model includes “update the rendering,” which is when animation frame callbacks run for a window.</p>
+                    <p class="rrt-url"><a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model" rel="noopener noreferrer">https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>Microsoft Support</h3>
+                    <p>Defines refresh rate, the Advanced display path, the asterisk rule, and Dynamic Refresh Rate. Dynamic Refresh Rate needs variable refresh rate and at least 120 Hz.</p>
+                    <p class="rrt-url"><a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows" rel="noopener noreferrer">https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>Apple Support 102297</h3>
+                    <p>Refresh rates for 14-inch and 16-inch MacBook Pro, Studio Display XDR, and Pro Display XDR. Published date on the page: March 10, 2026. On 14-inch and 16-inch MacBook Pro models with Apple silicon, the adaptive choice is labeled ProMotion.</p>
+                    <p class="rrt-url"><a href="https://support.apple.com/en-us/102297" rel="noopener noreferrer">https://support.apple.com/en-us/102297</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>Apple Mac User Guide</h3>
+                    <p>Displays settings: a too-low rate can flicker, an unsupported high rate can show black, and Adaptive Sync is available on supported displays.</p>
+                    <p class="rrt-url"><a href="https://support.apple.com/guide/mac-help/displays-settings-on-mac-mh40768/mac" rel="noopener noreferrer">https://support.apple.com/guide/mac-help/displays-settings-on-mac-mh40768/mac</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>Apple Developer, ProMotion displays</h3>
+                    <p>Opened in a browser. ProMotion displays on iPhone and iPad Pro can present 120 Hz and lower rates. The system does not let an app force a rate. Low Power Mode or heat can disable faster rates. Without the iPhone frame-rate switch, Core Animation stays at or below 60 Hz. iPad Pro does not need that switch.</p>
+                    <p class="rrt-url"><a href="https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays" rel="noopener noreferrer">https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>VESA ClearMR</h3>
+                    <p>Clear Motion Ratio compares clear pixels with blurry pixels. The current site lists tiers from ClearMR 3000 up to ClearMR 21000.</p>
+                    <p class="rrt-url"><a href="https://www.clearmr.org/" rel="noopener noreferrer">https://www.clearmr.org/</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>VESA ClearMR announcement</h3>
+                    <p>The 2022 announcement lists tiers from ClearMR 3000 to ClearMR 9000 and says CMR replaces MPRT.</p>
+                    <p class="rrt-url"><a href="https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/" rel="noopener noreferrer">https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>VESA Adaptive-Sync</h3>
+                    <p>Adaptive-Sync Display and MediaSync Display logos, and the compliance tests that include refresh rate, flicker, and gray-to-gray response time.</p>
+                    <p class="rrt-url"><a href="https://www.adaptivesync.org/" rel="noopener noreferrer">https://www.adaptivesync.org/</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>NVIDIA G-SYNC</h3>
+                    <p>NVIDIA's own wording for G-SYNC and G-SYNC Compatible variable refresh rate.</p>
+                    <p class="rrt-url"><a href="https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/" rel="noopener noreferrer">https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>AMD FreeSync</h3>
+                    <p>AMD's own wording for tear-free FreeSync and its certification process.</p>
+                    <p class="rrt-url"><a href="https://www.amd.com/en/products/graphics/technologies/freesync.html" rel="noopener noreferrer">https://www.amd.com/en/products/graphics/technologies/freesync.html</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>W3C Screen Wake Lock API</h3>
+                    <p>The screen wake lock asks the system not to turn the screen off while the test is running.</p>
+                    <p class="rrt-url"><a href="https://www.w3.org/TR/screen-wake-lock/" rel="noopener noreferrer">https://www.w3.org/TR/screen-wake-lock/</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>WCAG 2.2, Success Criterion 2.3.1</h3>
+                    <p>Three Flashes or Below Threshold. Content should not flash more than three times in one second above the flash thresholds.</p>
+                    <p class="rrt-url"><a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>WCAG 2.2, Success Criterion 2.2.2</h3>
+                    <p>Pause, Stop, Hide. Moving content needs a way to pause, stop, or hide it. Space does that here.</p>
+                    <p class="rrt-url"><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" rel="noopener noreferrer">https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>MDN, prefers-reduced-motion</h3>
+                    <p>The media feature that reports when a person has asked the device to reduce non-essential motion.</p>
+                    <p class="rrt-url"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion</a></p>
+                </article>
+            </section>
+
+            <section class="rrt-section" id="further-reading" aria-labelledby="further-heading">
+                <h2 id="further-heading">Further reading</h2>
+                <p>Not a standards body. The classic browser motion tests are at <a href="https://testufo.com/" rel="noopener noreferrer">https://testufo.com/</a> and <a href="https://testufo.com/ghosting" rel="noopener noreferrer">https://testufo.com/ghosting</a>. The bar on this page is our own drawing.</p>
+            </section>
+
+            <section class="rrt-section rrt-faq" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Refresh rate test FAQ</h2>
+                <details open>
+                    <summary>How do I check my monitor's refresh rate?</summary>
+                    <p>You check your monitor's refresh rate in your display settings, then compare that setting with the estimate on this page. On Windows 11, open Start, Settings, System, Display, Advanced display, and read the number next to Choose a refresh rate. On a 14-inch or 16-inch MacBook Pro, a Pro Display XDR, or a Studio Display XDR, open the Apple menu, System Settings, Displays, and use the Refresh Rate menu. This page estimates the frames your browser is drawing.</p>
+                </details>
+                <details open>
+                    <summary>Why does my 144 Hz monitor only show 60 Hz?</summary>
+                    <p>Your 144 Hz monitor can show only about 60 Hz when the system is set to 60, power saving is on, this tab is in the background, or variable refresh is changing the rate. In Windows, an asterisk next to a rate means that rate needs a resolution change, and Dynamic Refresh Rate needs variable refresh rate and a refresh rate of at least 120 Hz. On those Macs, choose the rate under Displays. A rate that is too low can flicker, and a rate the display does not support can leave the screen black. Also check that the cable and port support the rate on the monitor's spec sheet, and keep this tab in front.</p>
+                </details>
+                <details open>
+                    <summary>Is FPS the same as refresh rate?</summary>
+                    <p>FPS is not the same thing as refresh rate. FPS is how many frames the browser draws each second, and refresh rate, in hertz, is how often the display updates. They often match. MDN says requestAnimationFrame calls generally match the display refresh rate and pause in background tabs. Power saving, variable refresh, or the browser can cap the estimate below the display's maximum.</p>
+                </details>
+                <details open>
+                    <summary>Is this refresh rate test accurate?</summary>
+                    <p>This refresh rate test is an estimate of what your browser is drawing, not a certified accuracy score for the panel. It uses the spacing of requestAnimationFrame timestamps. The estimate often matches the display rate, and it can read lower if the tab is hidden, power saving is on, variable refresh is active, or the browser caps the rate. MDN says those callbacks generally match the display refresh rate and pause in background tabs.</p>
+                </details>
+                <details open>
+                    <summary>What is monitor ghosting, and how do I reduce it?</summary>
+                    <p>Monitor ghosting is a trail or a dark or bright shadow behind a moving object, and you can reduce it by trying the monitor's overdrive or response-time setting and watching the bar again. A soft smear is motion blur. The moving bar is a visual check only. It does not time gray-to-gray response, and it does not award a ClearMR, G-SYNC, or FreeSync certification.</p>
+                </details>
+                <details open>
+                    <summary>What do G-SYNC, FreeSync and AdaptiveSync mean?</summary>
+                    <p>G-SYNC, FreeSync, and AdaptiveSync mean variable refresh rate, which lets a display change how often it updates as frames arrive. NVIDIA describes G-SYNC as a variable refresh rate experience and G-SYNC Compatible as a basic variable refresh rate experience that NVIDIA validates. AMD describes FreeSync as tear-free and flicker-free with AMD Radeon graphics, and says each FreeSync display goes through a certification process. VESA's Adaptive-Sync Display logo means a display passed compliance tests that include refresh rate, flicker, and gray-to-gray response time. This page defines those names and does not certify your screen.</p>
+                </details>
+                <details open>
+                    <summary>Is the motion test safe if I'm sensitive to flashing?</summary>
+                    <p>If you are sensitive to flashing, skip the motion test, because comfort matters more than a pattern. The test does not flash the full screen. Nothing moves until you press Start. If your device prefers reduced motion, the moving bars stay off until you confirm them. Space pauses the motion. The bar is a small object on a steady background. WCAG 2.3.1 covers flashes more than three times in one second, and WCAG 2.2.2 asks for a way to pause, stop, or hide moving content.</p>
+                </details>
+            </section>
+
+            <section class="rrt-section rrt-buying" id="monitor-buying" aria-labelledby="buying-heading">
+                <h2 id="buying-heading">Gaming monitor buying</h2>
+                <p>This section is reserved for gaming monitor buying guidance. It is not monetized: no ads, no product links, and no affiliate offers.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-icon">&#9711;</span>
+                        <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+                    </a>
+                    <p class="footer-tagline">The fullscreen canvas is always 100% ad-free.</p>
+                </div>
+                <div class="footer-meta">
+                    <p>&copy; 2026 WhiteScreen.wiki. All rights reserved.</p>
+                    <p class="footer-links">
+                        <a href="/privacy.html">Privacy</a> ·
+                        <a href="/terms.html">Terms</a> ·
+                        <a href="/contact.html">Contact</a> ·
+                        <a href="/sitemap.xml">Sitemap</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="rrt-stage" class="rrt-stage" hidden tabindex="-1" role="region" aria-label="Refresh rate test canvas">
+        <canvas id="rrt-canvas" width="1280" height="720">A steady field for the hertz estimate. The moving bar stays off until you start it.</canvas>
+        <div id="rrt-hud" class="rrt-hud">
+            <p id="rrt-module" class="rrt-hud-name">1. Live hertz estimate</p>
+            <p id="rrt-rate">Settling…</p>
+            <p id="rrt-stats">Frame-time jitter — · Dropped frames —</p>
+            <p id="rrt-speed">Speed 960 px/s</p>
+            <p id="rrt-prompt">Move this window to the screen you want to test.</p>
+            <p id="rrt-wake">Wake Lock off</p>
+            <div class="rrt-hud-row">
+                <button type="button" data-mod="1" aria-pressed="true">1 Estimate</button>
+                <button type="button" data-mod="2" aria-pressed="false">2 Moving bar</button>
+                <button type="button" data-mod="3" aria-pressed="false">3 Frame step</button>
+                <button type="button" data-mod="4" aria-pressed="false">4 Photo guide</button>
+            </div>
+            <div class="rrt-hud-row" role="group" aria-label="Bar speed in CSS pixels per second">
+                <button type="button" data-speed="480" aria-pressed="false">480</button>
+                <button type="button" data-speed="960" aria-pressed="true">960</button>
+                <button type="button" data-speed="1920" aria-pressed="false">1920</button>
+                <button type="button" id="rrt-pause">Pause</button>
+            </div>
+            <div class="rrt-hud-row">
+                <button type="button" id="rrt-results-btn">Results</button>
+                <button type="button" id="rrt-exit">Exit</button>
+                <a href="#how-to" id="rrt-back" class="rrt-hud-link">Back to the guide</a>
+            </div>
+            <p class="rrt-hud-help">Keys 1–4, Space, arrows, R, Esc. This canvas is 100% ad-free.</p>
+        </div>
+        <div id="rrt-results" class="rrt-results" hidden>
+            <div class="rrt-results-card" role="dialog" aria-modal="true" aria-labelledby="rrt-results-title">
+                <h2 id="rrt-results-title">Matches your monitor spec?</h2>
+                <p id="rrt-results-rate"></p>
+                <p>Compare the estimate with the refresh rate in your display settings. This is not a certification.</p>
+                <div class="rrt-actions">
+                    <button type="button" class="btn btn-primary" data-result="match">It matches what I expected</button>
+                    <button type="button" class="btn btn-outline" data-result="low">It's lower than I expected</button>
+                </div>
+                <p id="rrt-guidance" class="rrt-guidance" hidden></p>
+                <div class="rrt-actions">
+                    <a href="#why-60" id="rrt-results-guide" class="btn btn-outline">Back to the guide</a>
+                    <button type="button" class="btn btn-outline" id="rrt-results-close">Close</button>
+                </div>
+            </div>
+        </div>
+        <div id="rrt-motion-confirm" class="rrt-modal" hidden>
+            <div class="rrt-modal-card" role="dialog" aria-modal="true" aria-labelledby="rrt-motion-title" aria-describedby="rrt-motion-desc">
+                <h2 id="rrt-motion-title">Moving bars stay off until you confirm</h2>
+                <p id="rrt-motion-desc">Your device is set to reduce motion. This test shows moving high-contrast patterns. If you are sensitive to motion or flashing, keep the bars off. The hertz estimate can keep running without them. Space pauses the bars after they start.</p>
+                <label class="rrt-confirm">
+                    <input type="checkbox" id="rrt-motion-ok">
+                    I want the moving bars, and I can pause them with Space.
+                </label>
+                <div class="rrt-actions">
+                    <button type="button" class="btn btn-primary" id="rrt-motion-start" disabled>Start moving bars</button>
+                    <button type="button" class="btn btn-outline" id="rrt-motion-cancel">Keep the bars off</button>
+                </div>
+            </div>
+        </div>
+        <p id="rrt-live" class="rrt-sr" aria-live="polite"></p>
+    </div>
+
+    <script src="/assets/js/refresh-rate-test.js"></script>
+</body>
+</html>
