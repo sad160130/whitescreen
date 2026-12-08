@@ -214,6 +214,42 @@ body.zl-on {
     font-size: var(--font-size-sm);
 }
 
+.zl-infographic,
+.zl-embed {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.zl-infographic-sources {
+    overflow-wrap: anywhere;
+}
+
+.zl-embed {
+    margin-top: 0.75rem;
+}
+
+.zl-embed summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.zl-embed label {
+    display: block;
+    margin: 0.6rem 0 0.35rem;
+}
+
+.zl-embed textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .zl-table-wrap {
     overflow-x: auto;
     margin-top: var(--space-md);
