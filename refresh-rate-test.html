@@ -44,7 +44,7 @@
         "@type": "WebApplication",
         "name": "Refresh Rate Test",
         "url": "https://whitescreen.wiki/refresh-rate-test.html",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-08",
         "description": "Free refresh rate test that estimates the hertz your browser is drawing from requestAnimationFrame, with frame-time jitter and dropped frames, plus a moving-bar ghosting check. The fullscreen canvas is always 100% ad-free.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
@@ -203,6 +203,19 @@
             <section class="rrt-section" id="what-is-refresh-rate" aria-labelledby="refresh-heading">
                 <h2 id="refresh-heading">What is refresh rate?</h2>
                 <p>Refresh rate is the number of times per second the image on the screen updates. A 60 Hz display updates the screen 60 times per second. (<a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows" rel="noopener noreferrer">Microsoft Support</a>.)</p>
+                <figure class="rrt-figure rrt-infographic" id="refresh-rates-explained">
+                    <img src="/assets/img/refresh-rates-explained-60-120-144-240hz.png" width="1600" height="1537" loading="lazy" decoding="async"
+                         alt="Infographic titled Refresh rates explained, 60, 120, 144 and 240 Hz. Four columns show frame time, 1000 divided by Hz: 16.67 ms at 60 Hz, 8.33 ms at 120 Hz, 6.94 ms at 144 Hz and 4.17 ms at 240 Hz, with bars drawn in proportion to frame time. Typical-use notes: MDN calls 60 Hz the most common rate and lists 120 Hz and 144 Hz as widely used; Apple lists 120 Hz (8 ms) for ProMotion displays; NVIDIA says animation steps are much smaller at 240 FPS/Hz than at 60. A note says the browser test estimates refresh rate and is not a panel measurement.">
+                    <figcaption>
+                        <p>Refresh rate is how many times per second a screen updates, so each refresh lasts 1000 ÷ Hz milliseconds: 16.67 ms at 60 Hz, 8.33 ms at 120 Hz, 6.94 ms at 144 Hz and 4.17 ms at 240 Hz. MDN calls 60 Hz the most common refresh rate and lists 120 Hz and 144 Hz as widely used, and Apple lists 120 Hz (8 ms) for ProMotion displays on iPhone and iPad Pro. NVIDIA notes that animation can look choppy at 60 FPS/Hz, while at 240 FPS/Hz the steps are much smaller. The refresh rate test on this page estimates the rate at which your browser draws frames; it does not measure the panel and is not a certification.</p>
+                        <p class="rrt-infographic-sources"><strong>Sources:</strong> <a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows" rel="noopener noreferrer">Microsoft Support, Change the refresh rate on your monitor in Windows</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" rel="noopener noreferrer">MDN, Window: requestAnimationFrame()</a>; <a href="https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays" rel="noopener noreferrer">Apple Developer, Optimizing iPhone and iPad apps to support ProMotion displays</a>; <a href="https://www.nvidia.com/en-us/geforce/news/what-is-fps-and-how-it-helps-you-win-games/" rel="noopener noreferrer">NVIDIA GeForce, Why Does High FPS Matter For Esports?</a></p>
+                        <details class="rrt-embed">
+                            <summary>Embed this graphic</summary>
+                            <label for="rrt-embed-code">Copy this code to show the graphic with a credit link:</label>
+                            <textarea id="rrt-embed-code" rows="4" readonly>&lt;a href="https://whitescreen.wiki/refresh-rate-test.html"&gt;&lt;img src="https://whitescreen.wiki/assets/img/refresh-rates-explained-60-120-144-240hz.png" width="1600" height="1537" alt="Refresh rates explained: 60, 120, 144 and 240 Hz, with frame time in milliseconds"&gt;&lt;/a&gt;&lt;p&gt;Graphic by &lt;a href="https://whitescreen.wiki/refresh-rate-test.html"&gt;WhiteScreen.wiki Refresh Rate Test&lt;/a&gt;&lt;/p&gt;</textarea>
+                        </details>
+                    </figcaption>
+                </figure>
             </section>
 
             <section class="rrt-section" id="fps-vs-hz" aria-labelledby="fps-heading">
@@ -294,7 +307,7 @@
 
             <section class="rrt-section" id="primary-sources" aria-labelledby="sources-heading">
                 <h2 id="sources-heading">Sources</h2>
-                <p>Official pages only. Each address below returned HTTP 200 when this page was written on 7 December 2026.</p>
+                <p>Official pages only. Each address below returned HTTP 200 when checked on 7 December 2026, except the NVIDIA GeForce page, which was checked on 8 December 2026.</p>
 
                 <article class="rrt-source">
                     <h3>MDN, Window: requestAnimationFrame()</h3>
@@ -354,6 +367,12 @@
                     <h3>VESA Adaptive-Sync</h3>
                     <p>Adaptive-Sync Display and MediaSync Display logos, and the compliance tests that include refresh rate, flicker, and gray-to-gray response time.</p>
                     <p class="rrt-url"><a href="https://www.adaptivesync.org/" rel="noopener noreferrer">https://www.adaptivesync.org/</a></p>
+                </article>
+
+                <article class="rrt-source">
+                    <h3>NVIDIA GeForce, Why Does High FPS Matter For Esports?</h3>
+                    <p>At 60 FPS/Hz the animation looks choppy, as if it is skipping from point to point. At 240 FPS/Hz the steps are much smaller.</p>
+                    <p class="rrt-url"><a href="https://www.nvidia.com/en-us/geforce/news/what-is-fps-and-how-it-helps-you-win-games/" rel="noopener noreferrer">https://www.nvidia.com/en-us/geforce/news/what-is-fps-and-how-it-helps-you-win-games/</a></p>
                 </article>
 
                 <article class="rrt-source">

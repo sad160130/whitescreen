@@ -136,6 +136,42 @@ body.has-hz-nav .nav-links a {
     font-size: var(--font-size-sm);
 }
 
+.rrt-infographic,
+.rrt-embed {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.rrt-infographic-sources {
+    overflow-wrap: anywhere;
+}
+
+.rrt-embed {
+    margin-top: 0.75rem;
+}
+
+.rrt-embed summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.rrt-embed label {
+    display: block;
+    margin: 0.6rem 0 0.35rem;
+}
+
+.rrt-embed textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .rrt-table-wrap {
     overflow-x: auto;
     margin-top: var(--space-md);
