@@ -231,7 +231,7 @@
 
     function statsSentence(summary) {
         if (!summary || !summary.ready || document.visibilityState === 'hidden') {
-            return 'Frame-time jitter — · Dropped frames —';
+            return 'Frame-time jitter n/a · Dropped frames n/a';
         }
         return 'Frame-time jitter ' + summary.jitter.toFixed(1) + ' ms · Dropped frames ' + summary.dropped + ' · Median interval ' + summary.median.toFixed(1) + ' ms';
     }
