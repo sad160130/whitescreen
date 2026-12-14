@@ -39,6 +39,115 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        /* Homepage screen guide: comparison table and visible FAQ */
+        body:has(.home-compare) main {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .home-screen-guide {
+            padding: var(--space-section) 0;
+            background-color: #ffffff;
+        }
+
+        .home-screen-guide + .home-screen-guide {
+            background-color: #fefcfa;
+        }
+
+        .home-screen-guide h2 {
+            text-align: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .home-screen-guide .section-intro {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .home-compare-wrap {
+            max-width: 100%;
+            margin-top: var(--space-xl);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .home-compare {
+            width: 100%;
+            min-width: 40rem;
+            border-collapse: collapse;
+            background-color: var(--color-white);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-gray-light);
+            border-radius: var(--radius-md);
+        }
+
+        .home-compare caption {
+            caption-side: top;
+            text-align: left;
+            font-weight: 600;
+            color: var(--color-charcoal);
+            padding-bottom: var(--space-md);
+        }
+
+        .home-compare th:first-child,
+        .home-compare td:last-child {
+            white-space: nowrap;
+        }
+
+        .home-compare th,
+        .home-compare td {
+            padding: var(--space-md) var(--space-lg);
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--color-gray-light);
+        }
+
+        .home-compare th {
+            background-color: var(--color-gray-light);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .home-compare tbody th {
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: inherit;
+            background-color: transparent;
+        }
+
+        .home-compare tr:last-child th,
+        .home-compare tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .home-faq-list {
+            max-width: 42rem;
+            margin: var(--space-xl) auto 0;
+        }
+
+        .home-faq-item {
+            padding: var(--space-lg) 0;
+            border-top: 1px solid var(--color-gray-medium);
+        }
+
+        .home-faq-item:last-child {
+            border-bottom: 1px solid var(--color-gray-medium);
+        }
+
+        .home-faq-item h3 {
+            margin-bottom: var(--space-sm);
+            font-size: var(--font-size-lg);
+        }
+
+        .home-faq-item p {
+            color: var(--color-gray-dark);
+        }
+    </style>
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -67,6 +176,54 @@
         "url": "https://whitescreen.wiki/",
         "logo": "/favicon.svg",
         "description": "Digital wellness and productivity through color psychology"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a white screen used for?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A white screen is a full-screen display of pure white (#FFFFFF) for a distraction-free focus environment, testing monitors for dead pixels, soft lighting for photography and video calls, and making dust visible when you clean a screen. Open the white screen for that field."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I test for dead pixels with a white screen?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Dead pixels show as tiny black dots on white, and a dark subpixel can look like a small colored shadow. Clean the screen first, because dust and a speck of lint look like a dead pixel, then dim the room and check the edges and corners. A dead pixel stays black on every color, a stuck pixel stays lit in one color, usually red, green, or blue, and a hot pixel stays white because it never turns off, so cycle those fields on the dead pixel test."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can a white screen light a video call?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Point a white screen at your face at full brightness for a soft fill on video calls. It does not replace a ring light or a key light. Open Zoom Lighting, which uses 2700 K to 6500 K and starts at 4500 K."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I make the white screen fullscreen?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Click the Go White Screen button and the white field goes fullscreen. If it does not, press F11. Press Escape or click the X to exit."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is the white screen free?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. WhiteScreen.wiki is free to use, with no subscriptions, premium tiers, or hidden costs, and no account is required. The fullscreen canvas is always 100% ad-free."
+                }
+            }
+        ]
     }
     </script>
 </head>
@@ -547,6 +704,80 @@
                     <a href="/colors.html" class="btn btn-outline btn-large">Browse All 100 Colors</a>
                 </div>
                 <p class="cta-note">No signup required. The fullscreen canvas is always 100% ad-free. Just focus.</p>
+            </div>
+        </section>
+
+        <section class="home-screen-guide" id="test-colors" aria-labelledby="test-colors-heading">
+            <div class="container">
+                <h2 id="test-colors-heading">What each test color reveals</h2>
+                <p class="section-intro">Look for a dot that stays the same when the background changes. A dead pixel is black on white and on the primary colors. A stuck or hot pixel is bright on black. These notes are from the <a href="/dead-pixel-test.html#color-guide">dead pixel test</a>.</p>
+                <div class="home-compare-wrap">
+                    <table class="home-compare">
+                        <caption>What a defect looks like</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Colour</th>
+                                <th scope="col">What it reveals</th>
+                                <th scope="col">Tool page</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Pure White</th>
+                                <td>Dead pixels show as black dots. A dark subpixel can look like a small colored shadow.</td>
+                                <td><a href="/white-screen.html">White screen</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Pure Black</th>
+                                <td>Stuck and hot pixels show as bright dots. On an LCD, gray corners are often backlight bleed, which is a different issue.</td>
+                                <td><a href="/black-screen.html">Black screen</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Red</th>
+                                <td>A green or blue speck is another subpixel stuck on. A dark speck can be a red subpixel that is off.</td>
+                                <td><a href="/red-screen.html">Red screen</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Green</th>
+                                <td>A red or blue speck is another subpixel stuck on. A dark speck can be a green subpixel that is off.</td>
+                                <td><a href="/green-screen.html">Green screen</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Blue</th>
+                                <td>A red or green speck is another subpixel stuck on. A dark speck can be a blue subpixel that is off.</td>
+                                <td><a href="/blue-screen.html">Blue screen</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-screen-guide" id="white-screen-faq" aria-labelledby="white-screen-faq-heading">
+            <div class="container">
+                <h2 id="white-screen-faq-heading">White screen questions</h2>
+                <div class="home-faq-list">
+                    <article class="home-faq-item">
+                        <h3>What is a white screen used for?</h3>
+                        <p>A white screen is a full-screen display of pure white (#FFFFFF) for a distraction-free focus environment, testing monitors for dead pixels, soft lighting for photography and video calls, and making dust visible when you clean a screen. Open the <a href="/white-screen.html">white screen</a> for that field.</p>
+                    </article>
+                    <article class="home-faq-item">
+                        <h3>How do I test for dead pixels with a white screen?</h3>
+                        <p>Dead pixels show as tiny black dots on white, and a dark subpixel can look like a small colored shadow. Clean the screen first, because dust and a speck of lint look like a dead pixel, then dim the room and check the edges and corners. A dead pixel stays black on every color, a stuck pixel stays lit in one color, usually red, green, or blue, and a hot pixel stays white because it never turns off, so cycle those fields on the <a href="/dead-pixel-test.html">dead pixel test</a>.</p>
+                    </article>
+                    <article class="home-faq-item">
+                        <h3>Can a white screen light a video call?</h3>
+                        <p>Yes. Point a white screen at your face at full brightness for a soft fill on video calls. It does not replace a ring light or a key light. Open <a href="/zoom-lighting.html">Zoom Lighting</a>, which uses 2700 K to 6500 K and starts at 4500 K.</p>
+                    </article>
+                    <article class="home-faq-item">
+                        <h3>How do I make the white screen fullscreen?</h3>
+                        <p>Click the Go White Screen button and the white field goes fullscreen. If it does not, press F11. Press Escape or click the X to exit.</p>
+                    </article>
+                    <article class="home-faq-item">
+                        <h3>Is the white screen free?</h3>
+                        <p>Yes. WhiteScreen.wiki is free to use, with no subscriptions, premium tiers, or hidden costs, and no account is required. The fullscreen canvas is always 100% ad-free.</p>
+                    </article>
+                </div>
             </div>
         </section>
     </main>
