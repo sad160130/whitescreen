@@ -394,3 +394,63 @@
         display: none;
     }
 }
+
+.dpt-figure {
+    max-width: 100%;
+    margin: var(--space-xl) 0;
+}
+
+.dpt-figure img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--color-gray-medium);
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+}
+
+.dpt-figure figcaption {
+    margin-top: 0.5rem;
+    color: var(--color-gray-dark);
+    font-size: var(--font-size-sm);
+}
+
+.dpt-infographic,
+.dpt-embed {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.dpt-infographic-sources {
+    overflow-wrap: anywhere;
+}
+
+.dpt-embed {
+    margin-top: 0.75rem;
+}
+
+.dpt-embed summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-charcoal);
+}
+
+.dpt-embed label {
+    display: block;
+    margin: 0.6rem 0 0.35rem;
+}
+
+.dpt-embed textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: inherit;
+}
