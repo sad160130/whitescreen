@@ -1,0 +1,19 @@
+{
+  "site": "fixture",
+  "contentGlobs": [
+    "*.html"
+  ],
+  "bylineSelector": ".author-byline a",
+  "authorPages": [
+    "/about.html"
+  ],
+  "primaryDomains": [
+    "vesa.org",
+    "dell.com",
+    "nih.gov"
+  ],
+  "siteHosts": [
+    "example.test"
+  ],
+  "pages": {}
+}

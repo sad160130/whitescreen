@@ -1,0 +1,32 @@
+<!--
+  Evidence figure. Copy into a page where a real capture backs a claim.
+  Rules (see CLAUDE.md, "Components"):
+  - The image is a real screenshot or photo captured during research: the tool
+    running on a real screen, or the source page that supports the claim.
+    Never decoration, never added to look human-made.
+  - Save it as WebP under 200 KB in /assets/evidence/, with real width and height.
+  - The figcaption says what it shows, the source URL and the capture date (Month D, YYYY).
+  - Add the ImageObject JSON-LD below to the page head, with the same caption and date.
+  - The page needs /assets/css/components.css.
+-->
+<figure class="evidence" data-evidence>
+    <img src="/assets/evidence/FILE.webp" alt="WHAT THE IMAGE SHOWS" width="WIDTH" height="HEIGHT" loading="lazy">
+    <figcaption>WHAT IT SHOWS. Source: <a href="SOURCE_URL" rel="noopener noreferrer">SOURCE_URL</a>. Captured MONTH D, YYYY.</figcaption>
+</figure>
+
+<!-- In <head>:
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "contentUrl": "https://whitescreen.wiki/assets/evidence/FILE.webp",
+    "caption": "WHAT IT SHOWS",
+    "width": "WIDTH",
+    "height": "HEIGHT",
+    "encodingFormat": "image/webp",
+    "dateCreated": "YYYY-MM-DD",
+    "isBasedOn": "SOURCE_URL",
+    "creator": { "@type": "Organization", "name": "WhiteScreen.wiki", "url": "https://whitescreen.wiki/about.html" }
+}
+</script>
+-->

@@ -1,0 +1,34 @@
+<!--
+  Video explainer (lite YouTube embed). Keep the whole block commented out until
+  the video exists; without a data-video-id the figure renders nothing.
+  When you have the video:
+  1. Uncomment the figure and set data-video-id, the aria-label and the caption.
+  2. Add the VideoObject JSON-LD to <head> with real values (ISO 8601 duration, e.g. PT1M45S).
+  3. Load /assets/css/components.css and <script src="/assets/js/video-explainer.js" defer></script>.
+  The iframe (youtube-nocookie.com) loads only after a click, so no YouTube
+  request happens until the visitor asks for the video, apart from the thumbnail image.
+
+<figure class="video-explainer" data-video-id="VIDEO_ID">
+    <div class="video-explainer-frame">
+        <button type="button" class="video-explainer-play" aria-label="Play video: VIDEO TITLE">
+            <img src="https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-explainer-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+    <figcaption>VIDEO TITLE (M:SS). WHAT IT SHOWS.</figcaption>
+</figure>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "VIDEO TITLE",
+    "description": "WHAT THE VIDEO SHOWS",
+    "thumbnailUrl": "https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg",
+    "uploadDate": "YYYY-MM-DD",
+    "duration": "PT0M00S",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/VIDEO_ID",
+    "contentUrl": "https://www.youtube.com/watch?v=VIDEO_ID"
+}
+</script>
+-->

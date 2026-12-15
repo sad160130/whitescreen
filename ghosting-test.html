@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghosting Test: Free Moving-Object Motion Blur Check</title>
+    <meta name="description" content="Free ghosting test: watch moving saucers on dark, gray and light lanes to spot ghosting, overshoot and motion blur, with your measured refresh rate.">
+    <link rel="canonical" href="https://whitescreen.wiki/ghosting-test.html">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Snket Desai">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:title" content="Ghosting Test: Free Moving-Object Motion Blur Check">
+    <meta property="og:description" content="Free ghosting test: watch moving saucers on dark, gray and light lanes to spot ghosting, overshoot and motion blur, with your measured refresh rate.">
+    <meta property="og:image" content="https://whitescreen.wiki/assets/img/og-image.png">
+    <meta property="og:image:alt" content="WhiteScreen.wiki ghosting test">
+    <meta property="og:url" content="https://whitescreen.wiki/ghosting-test.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WhiteScreen.wiki">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ghosting Test: Free Moving-Object Motion Blur Check">
+    <meta name="twitter:description" content="Free ghosting test: watch moving saucers on dark, gray and light lanes to spot ghosting, overshoot and motion blur, with your measured refresh rate.">
+    <meta name="twitter:image" content="https://whitescreen.wiki/assets/img/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/tool-page.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Ghosting Test",
+        "description": "Free fullscreen ghosting test. Saucer shapes cross dark, gray and light lanes at 240 to 1920 pixels per second, with a live readout of the refresh rate your browser is drawing at.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "browserRequirements": "Requires JavaScript and a canvas. The guide and sources work without JavaScript.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Moving saucer test on dark, gray and light lanes",
+            "Speed selector: 240, 480, 960 and 1920 pixels per second",
+            "Measured refresh rate from requestAnimationFrame",
+            "Pixels moved per frame at the chosen speed",
+            "Fixed tick marks for a still reference",
+            "Screen Wake Lock while the test runs",
+            "Fullscreen field is always 100% ad-free"
+        ],
+        "url": "https://whitescreen.wiki/ghosting-test.html",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "author": {
+            "@type": "Person",
+            "name": "Snket Desai",
+            "url": "https://whitescreen.wiki/about.html",
+            "jobTitle": "Creator of WhiteScreen.wiki"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "WhiteScreen.wiki",
+            "url": "https://whitescreen.wiki/"
+        },
+        "inLanguage": "en-US"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://whitescreen.wiki/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Monitor Test",
+                "item": "https://whitescreen.wiki/monitor-test.html"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Ghosting Test",
+                "item": "https://whitescreen.wiki/ghosting-test.html"
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is monitor ghosting?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ghosting is a faint trail behind a moving object. It happens when pixels are slow to change from one color to the next, which Blur Busters calls GtG, or gray-to-gray, response time (Blur Busters)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is ghosting the same as motion blur?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Slow pixel changes cause ghosting. Motion blur also comes from how long each frame stays on screen while your eyes follow the object. Blur Busters calls that time MPRT, and says it blurs motion even when pixel changes are near instant (Blur Busters)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is inverse ghosting?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Inverse ghosting is a bright or colored halo next to a moving edge. Blur Busters says it comes from overdrive pushing a pixel past its target color (Blur Busters overdrive FAQ). Try a lower overdrive setting in your monitor menu."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does a higher refresh rate reduce ghosting?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A higher refresh rate shortens how long each frame stays on screen, which cuts motion blur. Blur Busters puts it as 1 ms of persistence for 1 pixel of blur at 1000 pixels per second (Blur Busters). Slow pixels can still leave a trail, so check both."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What does VESA ClearMR mean?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "ClearMR is a VESA logo program that grades motion blur by the ratio of clear pixels to blurry pixels (VESA). As of December 14, 2026, clearmr.org lists tiers from ClearMR 3000 to ClearMR 21000 (ClearMR criteria)."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="has-monitor-nav has-bleed-nav">
+    <header class="site-header" id="site-header">
+        <nav class="nav-container">
+            <a href="/" class="logo" aria-label="WhiteScreen.wiki Home">
+                <span class="logo-icon">&#9711;</span>
+                <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/colors.html">Colors</a></li>
+                <li><a href="/dead-pixel-test.html">Pixel Test</a></li>
+                <li><a href="/monitor-test.html">Monitor Test</a></li>
+                <li><a href="/oled-burn-in-test.html">Burn-in Test</a></li>
+                <li><a href="/backlight-bleed-test.html">Bleed Test</a></li>
+                <li><a href="/refresh-rate-test.html">Refresh Rate</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="tp-page" id="main">
+        <div class="container">
+            <nav class="tp-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/monitor-test.html">Monitor Test</a></li><li aria-current="page">Ghosting Test</li></ol></nav>
+            <p class="tp-kicker">Free online tool</p>
+            <h1>Ghosting Test</h1>
+            <p class="tp-answer" id="direct-answer">A ghosting test moves a sharp object across your screen so you can see what trails behind it. A faint trail is ghosting from slow pixels. A bright halo is overshoot from overdrive. Even blur with no trail is motion blur, and the test shows your measured refresh rate to explain it.</p>
+            <p class="author-byline">By <a href="/about.html">Snket Desai</a>, creator of WhiteScreen.wiki. Updated <time class="date-modified" datetime="2026-12-14">December 14, 2026</time>.</p>
+
+            <div class="tp-controls">
+                <label for="gt-speed">Speed</label>
+                <select id="gt-speed">
+                    <option value="0">240 px/s (slow)</option>
+                    <option value="1">480 px/s</option>
+                    <option value="2" selected>960 px/s</option>
+                    <option value="3">1920 px/s (fast)</option>
+                </select>
+            </div>
+            <div class="tp-actions">
+                <button type="button" class="btn btn-primary btn-large" id="gt-start">Start ghosting test</button>
+            </div>
+            <p class="tp-adfree">The fullscreen test never shows ads.</p>
+            <p id="gt-page-readout" aria-live="polite"></p>
+            <p>Keys 1 to 4 change the speed. Space pauses. Esc or a double-click ends the test. The controls hide after a few seconds and come back when you move the pointer or tap. Close other tabs first: Blur Busters says busy computers stutter in motion tests (<a href="https://www.testufo.com/" rel="noopener noreferrer">TestUFO</a>).</p>
+            <noscript><p>The moving test needs JavaScript. The guide, the ClearMR table and the sources on this page work without it.</p></noscript>
+
+            <section class="tp-section" id="how-to" aria-labelledby="howto-heading">
+                <h2 id="howto-heading">How to run the ghosting test</h2>
+                <ol>
+                    <li>Set your display to its highest refresh rate in the system settings.</li>
+                    <li>Start the test and check the measured Hz in the panel. If it reads lower than your setting, see the <a href="/refresh-rate-test.html">refresh rate test</a> first.</li>
+                    <li>Follow one saucer with your eyes. Look at its trailing edge and at the small window dots.</li>
+                    <li>Compare the dark, gray and light lanes. Some panels smear more on dark colors.</li>
+                    <li>Change the overdrive or response time setting in the monitor menu, then run the test again.</li>
+                </ol>
+            </section>
+
+            <section class="tp-section" id="what-you-see" aria-labelledby="see-heading">
+                <h2 id="see-heading">What the trails mean</h2>
+                <h3>A dark or faint trail: ghosting</h3>
+                <p>A trail that follows the saucer means pixels are slow to reach their new color. Blur Busters defines GtG as how long a pixel takes to change between two colors (<a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters, 2019</a>).</p>
+                <h3>A bright or colored halo: inverse ghosting</h3>
+                <p>A light outline or a colored fringe means overdrive is too strong. Overdrive speeds up pixel changes with higher voltages, and too much of it makes the pixel overshoot its target (<a href="https://www.blurbusters.com/faq/lcd-overdrive-artifact" rel="noopener noreferrer">Blur Busters overdrive FAQ</a>). Pick a lower overdrive level.</p>
+                <h3>Soft edges with no trail: motion blur</h3>
+                <p>An even blur with no ghost image comes from sample and hold. Each frame stays on screen until the next one, and your eyes smear it as they track (<a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters</a>). A higher refresh rate or a backlight strobing mode reduces it.</p>
+                <!-- evidence slot: add a real screenshot or photo of this test running on a real screen, captured from the live or preview page -->
+            </section>
+
+            <section class="tp-section" id="response-time-vs-mprt" aria-labelledby="mprt-heading">
+                <h2 id="mprt-heading">Response time (GtG) vs MPRT</h2>
+                <p>Response time on a spec sheet is usually GtG: how fast a pixel changes color. MPRT, or moving picture response time, is how long a pixel stays visible. Blur Busters says high MPRT creates motion blur even with near-instant GtG (<a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters</a>).</p>
+                <p>Blur Busters gives a rule of thumb: 1 ms of persistence makes about 1 pixel of blur at 1000 pixels per second (<a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters</a>). On a normal sample-and-hold screen, persistence is close to one frame. So the panel shows the pixels the saucer moves in one frame. At 960 px/s that is about 16 px at 60 Hz and about 7 px at 144 Hz. The test panel shows this number for your screen.</p>
+                <div class="tp-table-wrap">
+                    <table class="tp-table">
+                        <caption>Pixels moved per frame at 960 px/s, from the Blur Busters rule of thumb. Math checked December 14, 2026.</caption>
+                        <thead><tr><th scope="col">Refresh rate</th><th scope="col">Frame time</th><th scope="col">Blur at 960 px/s</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">60 Hz</th><td>16.7 ms</td><td>about 16 px</td></tr>
+                            <tr><th scope="row">120 Hz</th><td>8.3 ms</td><td>about 8 px</td></tr>
+                            <tr><th scope="row">144 Hz</th><td>6.9 ms</td><td>about 7 px</td></tr>
+                            <tr><th scope="row">240 Hz</th><td>4.2 ms</td><td>about 4 px</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="tp-section" id="clearmr" aria-labelledby="clearmr-heading">
+                <h2 id="clearmr-heading">VESA ClearMR ratings</h2>
+                <p>VESA launched ClearMR on August 22, 2022. It grades motion blur with a Clear Motion Ratio, the ratio of clear pixels to blurry pixels (<a href="https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/" rel="noopener noreferrer">VESA</a>). VESA added the 15000, 18000 and 21000 tiers on December 30, 2024 (<a href="https://vesa.org/featured-articles/vesa-adds-new-performance-levels-to-clearmr/" rel="noopener noreferrer">VESA</a>).</p>
+                <p>As of December 14, 2026, the ClearMR criteria page lists 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 15000, 18000 and 21000. Testing uses default settings with backlight strobing off, and it caps overshoot (<a href="https://www.clearmr.org/performance-criteria/" rel="noopener noreferrer">ClearMR performance criteria</a>). A higher tier means a clearer moving image. This page does not measure a CMR value. Use it to see the trails yourself.</p>
+            </section>
+
+            <section class="tp-section" id="measured-hz" aria-labelledby="hz-heading">
+                <h2 id="hz-heading">How the test measures refresh rate</h2>
+                <p>The test times each animation frame and shows the median. MDN says requestAnimationFrame calls usually match the display refresh rate, and pause in background tabs (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" rel="noopener noreferrer">MDN</a>). Keep this tab in front. The saucer moves by real elapsed time, so a dropped frame shows as a jump, not a slower saucer.</p>
+            </section>
+
+            <section class="tp-section tp-related" id="monitor-test-link" aria-labelledby="pillar-heading">
+                <h2 id="pillar-heading">Part of the monitor test</h2>
+                <p>Ghosting is one step of the <a href="/monitor-test.html">monitor test</a> checklist for a new screen. Run the <a href="/dead-pixel-test.html">dead pixel test</a> and the <a href="/backlight-bleed-test.html">backlight bleed test</a> too, before your return window closes.</p>
+            </section>
+
+            <section class="tp-section" id="sources" aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Sources</h2>
+                <p>Each link was opened on December 14, 2026.</p>
+                <ul>
+                    <li><a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters, GtG versus MPRT FAQ (May 7, 2019)</a></li>
+                    <li><a href="https://www.blurbusters.com/faq/lcd-overdrive-artifact" rel="noopener noreferrer">Blur Busters, LCD motion artifacts: overdrive (updated June 5, 2019)</a></li>
+                    <li><a href="https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/" rel="noopener noreferrer">VESA, ClearMR launch release (August 22, 2022)</a></li>
+                    <li><a href="https://vesa.org/featured-articles/vesa-adds-new-performance-levels-to-clearmr/" rel="noopener noreferrer">VESA, new ClearMR performance levels (December 30, 2024)</a></li>
+                    <li><a href="https://www.clearmr.org/performance-criteria/" rel="noopener noreferrer">ClearMR performance criteria</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" rel="noopener noreferrer">MDN, Window.requestAnimationFrame()</a></li>
+                    <li><a href="https://www.testufo.com/" rel="noopener noreferrer">TestUFO by Blur Busters</a></li>
+                </ul>
+            </section>
+
+            <!-- video explainer slot: no video yet. When a real video exists, use snippets/video-explainer.html here and add its VideoObject JSON-LD. -->
+            <section class="tp-section tp-faq" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Ghosting test FAQ</h2>
+                <details open>
+                    <summary>What is monitor ghosting?</summary>
+                    <p>Ghosting is a faint trail behind a moving object. It happens when pixels are slow to change from one color to the next, which Blur Busters calls GtG, or gray-to-gray, response time (<a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters</a>).</p>
+                </details>
+                <details open>
+                    <summary>Is ghosting the same as motion blur?</summary>
+                    <p>No. Slow pixel changes cause ghosting. Motion blur also comes from how long each frame stays on screen while your eyes follow the object. Blur Busters calls that time MPRT, and says it blurs motion even when pixel changes are near instant (<a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters</a>).</p>
+                </details>
+                <details open>
+                    <summary>What is inverse ghosting?</summary>
+                    <p>Inverse ghosting is a bright or colored halo next to a moving edge. Blur Busters says it comes from overdrive pushing a pixel past its target color (<a href="https://www.blurbusters.com/faq/lcd-overdrive-artifact" rel="noopener noreferrer">Blur Busters overdrive FAQ</a>). Try a lower overdrive setting in your monitor menu.</p>
+                </details>
+                <details open>
+                    <summary>Does a higher refresh rate reduce ghosting?</summary>
+                    <p>A higher refresh rate shortens how long each frame stays on screen, which cuts motion blur. Blur Busters puts it as 1 ms of persistence for 1 pixel of blur at 1000 pixels per second (<a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters</a>). Slow pixels can still leave a trail, so check both.</p>
+                </details>
+                <details open>
+                    <summary>What does VESA ClearMR mean?</summary>
+                    <p>ClearMR is a VESA logo program that grades motion blur by the ratio of clear pixels to blurry pixels (<a href="https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/" rel="noopener noreferrer">VESA</a>). As of December 14, 2026, clearmr.org lists tiers from ClearMR 3000 to ClearMR 21000 (<a href="https://www.clearmr.org/performance-criteria/" rel="noopener noreferrer">ClearMR criteria</a>).</p>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-icon">&#9711;</span>
+                        <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+                    </a>
+                    <p class="footer-tagline">The fullscreen field is always 100% ad-free.</p>
+                </div>
+                <div class="footer-meta">
+                    <p>&copy; 2026 WhiteScreen.wiki. All rights reserved.</p>
+                    <p class="footer-links">
+                        <a href="/privacy.html">Privacy</a> ·
+                        <a href="/terms.html">Terms</a> ·
+                        <a href="/contact.html">Contact</a> ·
+                        <a href="/sitemap.xml">Sitemap</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="gt-stage" class="tp-stage" hidden tabindex="-1" role="region" aria-label="Fullscreen ghosting test">
+        <canvas id="gt-canvas" class="tp-field"></canvas>
+        <div id="gt-hud" class="tp-hud">
+            <p class="tp-hud-name">Ghosting test</p>
+            <p id="gt-readout">Measuring refresh rate...</p>
+            <p id="gt-pxframe"></p>
+            <div class="tp-hud-row">
+                <label for="gt-speed-hud" class="tp-sr">Speed</label>
+                <select id="gt-speed-hud">
+                    <option value="0">240 px/s</option>
+                    <option value="1">480 px/s</option>
+                    <option value="2" selected>960 px/s</option>
+                    <option value="3">1920 px/s</option>
+                </select>
+                <button type="button" id="gt-pause" aria-pressed="false">Pause</button>
+                <button type="button" id="gt-exit">Exit</button>
+            </div>
+            <p>Follow one saucer with your eyes. 1 to 4: speed. Space: pause. Esc or double-click: exit.</p>
+        </div>
+        <p id="gt-live" class="tp-sr" aria-live="polite"></p>
+    </div>
+
+    <script src="/assets/js/ghosting-test.js"></script>
+</body>
+</html>

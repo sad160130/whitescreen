@@ -1,0 +1,35 @@
+name: Editorial lint
+
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'editorial-lint.config.json'
+      - 'scripts/editorial-lint.mjs'
+      - 'scripts/__fixtures__/**'
+      - '.github/workflows/editorial-lint.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  editorial-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Self-test
+        run: node scripts/editorial-lint.mjs --self-test
+
+      - name: Lint changed HTML pages
+        env:
+          EDITORIAL_LINT_BASE: origin/${{ github.base_ref }}
+        # New pages must pass every rule. Pages that already exist on the base
+        # branch fail only on problems this PR adds (see --new-only in the script).
+        run: node scripts/editorial-lint.mjs --changed --new-only

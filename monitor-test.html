@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitor Test — Free Display &amp; Color Accuracy Suite</title>
+    <title>Monitor Test: Free Display &amp; Color Accuracy Suite</title>
     <meta name="description" content="Free monitor test for dead pixels, gamma 2.2 banding, contrast, sRGB color accuracy, and backlight uniformity, plus a 9-step new-monitor checklist.">
     <meta name="keywords" content="monitor test, test my monitor, display test, color accuracy test, new monitor inspection, gamma 2.2, backlight bleed, dead pixel test">
     <link rel="canonical" href="https://whitescreen.wiki/monitor-test.html">
@@ -12,7 +12,7 @@
     <meta name="author" content="WhiteScreen.wiki">
     <meta name="theme-color" content="#111111">
 
-    <meta property="og:title" content="Monitor Test — Free Display &amp; Color Accuracy Suite">
+    <meta property="og:title" content="Monitor Test: Free Display &amp; Color Accuracy Suite">
     <meta property="og:description" content="Free monitor test for dead pixels, gamma 2.2 banding, contrast, sRGB color accuracy, and backlight uniformity, plus a 9-step new-monitor checklist.">
     <meta property="og:image" content="https://whitescreen.wiki/assets/img/og-monitor-test.png">
     <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
     <meta property="og:site_name" content="WhiteScreen.wiki">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Monitor Test — Free Display &amp; Color Accuracy Suite">
+    <meta name="twitter:title" content="Monitor Test: Free Display &amp; Color Accuracy Suite">
     <meta name="twitter:description" content="Free monitor test for dead pixels, gamma 2.2 banding, contrast, sRGB color accuracy, and backlight uniformity, plus a 9-step new-monitor checklist.">
     <meta name="twitter:image" content="https://whitescreen.wiki/assets/img/og-monitor-test.png">
 
@@ -36,6 +36,7 @@
 
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="/assets/css/monitor-test.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
 
     <script type="application/ld+json">
     {
@@ -43,7 +44,14 @@
         "@type": "WebApplication",
         "name": "Monitor Test",
         "url": "https://whitescreen.wiki/monitor-test.html",
-        "dateModified": "2026-12-08",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-14",
+        "author": {
+            "@type": "Person",
+            "name": "Snket Desai",
+            "url": "https://whitescreen.wiki/about.html",
+            "jobTitle": "Creator of WhiteScreen.wiki"
+        },
         "description": "A free fullscreen monitor test for dead pixels, grayscale and gamma banding, contrast, sharpness, sRGB color accuracy, and backlight uniformity. The fullscreen canvas is always 100% ad-free.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
@@ -156,12 +164,13 @@
             <h1>Monitor Test</h1>
             <p class="mt-subtitle">Free display and color accuracy suite</p>
             <p class="mt-answer" id="direct-answer">A monitor test is a fullscreen suite that checks dead pixels, grayscale and gamma banding, contrast, sharpness, sRGB color accuracy, and backlight uniformity. Cycle each pattern in a dim room and inspect the edges before your return window closes.</p>
+            <p class="author-byline">By <a href="/about.html">Snket Desai</a>, creator of WhiteScreen.wiki. Updated <time class="date-modified" datetime="2026-12-14">December 14, 2026</time>.</p>
 
             <div class="mt-actions">
                 <button type="button" class="btn btn-primary btn-large" id="mt-start">Start fullscreen test</button>
                 <a href="#checklist" class="btn btn-outline btn-large">Start inspection checklist</a>
             </div>
-            <p class="mt-adfree">The fullscreen canvas is always 100% ad-free.</p>
+            <p class="mt-adfree">The fullscreen canvas never shows ads.</p>
             <p>Works in a desktop, laptop, tablet, or TV browser. Nothing to install. Keys 1 through 6 open the six modules. Space or the right arrow moves to the next pattern. The left arrow moves back. Esc, or a double-tap on the pattern, leaves fullscreen. The on-screen controls hide after about 2 seconds without pointer movement and come back when the pointer moves or any key is pressed.</p>
             <noscript>
                 <p>The fullscreen patterns need JavaScript. The checklist, the reference chart, the definitions, and the source links on this page work without it. You can still open the solid <a href="/black-screen.html">black</a>, <a href="/white-screen.html">white</a>, <a href="/red-screen.html">red</a>, <a href="/green-screen.html">green</a>, <a href="/blue-screen.html">blue</a>, and <a href="/gray-screen.html">gray</a> screens, or the <a href="/dead-pixel-test.html">dead pixel test</a>.</p>
@@ -175,6 +184,20 @@
                 <button type="button" class="btn btn-outline" data-start="4">5 Uniformity</button>
                 <button type="button" class="btn btn-outline" data-start="5">6 Motion</button>
             </div>
+
+            <section class="mt-section" id="five-minute-test" aria-labelledby="five-minute-heading">
+                <h2 id="five-minute-heading">Test a new monitor in 5 minutes</h2>
+                <p>To test a new monitor in 5 minutes, clean the screen first. Then run five quick checks in a dim room: dead pixels, backlight bleed or burn-in, refresh rate, motion, and grayscale. Each link opens its own fullscreen test.</p>
+                <ol>
+                    <li><strong>Clean the screen (30 seconds).</strong> Use the <a href="/clean-screen.html">clean screen</a> white and black fields, so dust does not pass for a bad pixel.</li>
+                    <li><strong>Dead pixels (1 minute).</strong> Run the <a href="/dead-pixel-test.html">dead pixel test</a> and check the edges and corners.</li>
+                    <li><strong>Backlight bleed or burn-in (1 minute).</strong> LCD: run the <a href="/backlight-bleed-test.html">backlight bleed test</a>. OLED: run the <a href="/oled-burn-in-test.html">OLED burn-in test</a>.</li>
+                    <li><strong>Refresh rate (30 seconds).</strong> The <a href="/refresh-rate-test.html">refresh rate test</a> shows whether the screen runs at the rate you paid for.</li>
+                    <li><strong>Motion (1 minute).</strong> The <a href="/ghosting-test.html">ghosting test</a> shows trails, overshoot and motion blur.</li>
+                    <li><strong>Grayscale and color (1 minute).</strong> Start this page's fullscreen test and step through <a href="#modules">modules 2 to 5</a> for banding, sharpness and color patches.</li>
+                </ol>
+                <p>Found a problem? Photograph it, then work through the full <a href="#checklist">inspection checklist</a> before the return window closes.</p>
+            </section>
 
             <section class="mt-section" id="modules" aria-labelledby="modules-heading">
                 <h2 id="modules-heading">What this monitor test checks</h2>
@@ -267,14 +290,14 @@
                 <h2 id="checklist-heading">New Monitor Inspection Checklist</h2>
                 <p>Bookmark or print this list. Run it before the retailer’s return window closes.</p>
                 <ol>
-                    <li>Clean the panel and disable any dynamic contrast / Eco / auto-brightness modes.</li>
+                    <li>Clean the panel (see <a href="/clean-screen.html">clean screen</a>) and disable any dynamic contrast / Eco / auto-brightness modes.</li>
                     <li>Dim the room; sit on-axis at a normal viewing distance.</li>
                     <li>Run the <a href="/dead-pixel-test.html">Dead / Stuck Pixel</a> cycle (<a href="/black-screen.html">Black</a> → <a href="/white-screen.html">White</a> → <a href="/red-screen.html">Red</a> → <a href="/green-screen.html">Green</a> → <a href="/blue-screen.html">Blue</a>), checking edges and corners.</li>
                     <li>Inspect the Gamma 2.2 / <a href="/gray-screen.html">grayscale</a> ramp for banding and black crush.</li>
                     <li>Check sharpness / text legibility and the sRGB + 24-patch reference chart for obvious hue or tint errors.</li>
                     <li>View 0%, 5%, and 10% gray for backlight bleed, clouding, or dirty-screen effect. LCD? Run the <a href="/backlight-bleed-test.html">backlight bleed test</a>.</li>
                     <li>OLED? Run the <a href="/oled-burn-in-test.html">burn-in test</a>.</li>
-                    <li>Optionally run the motion/ghosting bar.</li>
+                    <li>Optionally run the motion bar, or the full <a href="/ghosting-test.html">ghosting test</a>.</li>
                     <li>Photograph any defects and finish before the retailer's return window closes. For a warranty-grade pixel-defect definition, see <a href="https://www.iso.org/standard/40102.html" rel="noopener noreferrer">ISO 9241-307</a> and the manufacturer's pixel policy.</li>
                 </ol>
             </section>
@@ -320,13 +343,13 @@
 
                 <article class="mt-source">
                     <h3>ISO 9241-307:2008</h3>
-                    <p>ISO catalog entry for <cite>Ergonomics of human-system interaction — Part 307: Analysis and compliance test methods for electronic visual displays</cite>. It is the compliance-test standard that includes pixel-fault classification. ISO confirmed this edition in 2024.</p>
+                    <p>ISO catalog entry for <cite>Ergonomics of human-system interaction, Part 307: Analysis and compliance test methods for electronic visual displays</cite>. It is the compliance-test standard that includes pixel-fault classification. ISO confirmed this edition in 2024.</p>
                     <p><a href="https://www.iso.org/standard/40102.html" rel="noopener noreferrer">ISO 9241-307:2008 on iso.org</a></p>
                 </article>
 
                 <article class="mt-source">
                     <h3>IEC 61966-2-1:1999</h3>
-                    <p><cite>Multimedia systems and equipment — Colour measurement and management — Part 2-1: Colour management — Default RGB colour space — sRGB</cite>. This is the document that defines the sRGB transfer function the gamma ramp approximates.</p>
+                    <p><cite>Multimedia systems and equipment: Colour measurement and management, Part 2-1: Colour management, Default RGB colour space (sRGB)</cite>. This is the document that defines the sRGB transfer function the gamma ramp approximates.</p>
                     <p><a href="https://webstore.iec.ch/en/publication/6169" rel="noopener noreferrer">IEC 61966-2-1:1999 on the IEC webstore</a></p>
                 </article>
 
@@ -404,7 +427,7 @@
 
             <section class="mt-care" id="monitor-care" aria-labelledby="monitor-care-heading">
                 <h2 id="monitor-care-heading">Monitor Care &amp; Replacement</h2>
-                <p>This area is reserved for monitor care guidance. Nothing here is monetized yet: no ads, no product links, and no affiliate offers. The fullscreen test canvas stays 100% ad-free.</p>
+                <p>This area is reserved for monitor care guidance. Nothing here is monetized yet: no ads, no product links, and no affiliate offers. The fullscreen test canvas stays ad-free.</p>
                 <div id="monitor-care-slot" data-slot="monitor-care" data-monetized="false"></div>
             </section>
         </div>

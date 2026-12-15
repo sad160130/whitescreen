@@ -1,0 +1,10 @@
+{
+  "pages": {
+    "pass.html": {
+      "pillar": "hub.html"
+    },
+    "fail.html": {
+      "pillar": "hub.html"
+    }
+  }
+}
