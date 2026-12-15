@@ -73,7 +73,8 @@
             "name": "WhiteScreen.wiki",
             "url": "https://whitescreen.wiki/"
         },
-        "inLanguage": "en-US"
+        "inLanguage": "en-US",
+        "image": "https://whitescreen.wiki/assets/evidence/ghosting-test-2026-12-15.webp"
     }
     </script>
     <script type="application/ld+json">
@@ -150,6 +151,24 @@
         ]
     }
     </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ImageObject",
+        "contentUrl": "https://whitescreen.wiki/assets/evidence/ghosting-test-2026-12-15.webp",
+        "caption": "The ghosting test running at 960 px/s in a cloud browser at 1440 by 813 pixels. The panel shows the refresh rate it measured in that browser, about 59.9 Hz.",
+        "width": "1440",
+        "height": "813",
+        "encodingFormat": "image/webp",
+        "dateCreated": "2026-12-15",
+        "isBasedOn": "https://github.com/sad160130/whitescreen/pull/23",
+        "creator": {
+            "@type": "Organization",
+            "name": "WhiteScreen.wiki",
+            "url": "https://whitescreen.wiki/"
+        }
+    }
+    </script>
 </head>
 <body class="has-monitor-nav has-bleed-nav">
     <header class="site-header" id="site-header">
@@ -222,7 +241,10 @@
                 <p>A light outline or a colored fringe means overdrive is too strong. Overdrive speeds up pixel changes with higher voltages, and too much of it makes the pixel overshoot its target (<a href="https://www.blurbusters.com/faq/lcd-overdrive-artifact" rel="noopener noreferrer">Blur Busters overdrive FAQ</a>). Pick a lower overdrive level.</p>
                 <h3>Soft edges with no trail: motion blur</h3>
                 <p>An even blur with no ghost image comes from sample and hold. Each frame stays on screen until the next one, and your eyes smear it as they track (<a href="https://www.blurbusters.com/gtg-versus-mprt-frequently-asked-questions-about-display-pixel-response/" rel="noopener noreferrer">Blur Busters</a>). A higher refresh rate or a backlight strobing mode reduces it.</p>
-                <!-- evidence slot: add a real screenshot or photo of this test running on a real screen, captured from the live or preview page -->
+                <figure class="evidence" data-evidence>
+                    <img src="/assets/evidence/ghosting-test-2026-12-15.webp" alt="Ghosting test in fullscreen: saucers crossing dark, gray and light lanes, with a control panel that reads about 59.9 Hz, 16.0 px per frame and a speed of 960 px/s." width="1440" height="813" loading="lazy">
+                    <figcaption>The ghosting test running at 960 px/s in a cloud browser at 1440 by 813 pixels. The panel shows the refresh rate it measured in that browser, about 59.9 Hz. Source: <a href="https://github.com/sad160130/whitescreen/pull/23" rel="noopener noreferrer">the page code in pull request 23</a>. Captured December 15, 2026.</figcaption>
+                </figure>
             </section>
 
             <section class="tp-section" id="response-time-vs-mprt" aria-labelledby="mprt-heading">
