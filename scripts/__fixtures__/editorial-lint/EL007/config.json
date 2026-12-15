@@ -1,0 +1,14 @@
+{
+  "pages": {
+    "pass.html": {
+      "queries": [
+        "sample screen test"
+      ]
+    },
+    "fail.html": {
+      "queries": [
+        "sample screen test"
+      ]
+    }
+  }
+}

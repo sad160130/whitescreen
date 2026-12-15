@@ -1,0 +1,126 @@
+{
+  "site": "whitescreen",
+  "contentGlobs": [
+    "*.html"
+  ],
+  "exclude": [],
+  "baseBranch": "Master",
+  "contentSelector": "main",
+  "bylineSelector": ".author-byline a",
+  "authorPages": [
+    "/about.html"
+  ],
+  "siteHosts": [
+    "whitescreen.wiki"
+  ],
+  "primaryDomains": [
+    "vesa.org",
+    "clearmr.org",
+    "iso.org",
+    "iec.ch",
+    "itu.int",
+    "w3.org",
+    "developer.mozilla.org",
+    "dell.com",
+    "lg.com",
+    "samsung.com",
+    "asus.com",
+    "apple.com",
+    "hp.com",
+    "benq.com",
+    "eizo.com",
+    "viewsonic.com",
+    "support.google.com",
+    "microsoft.com",
+    "rtings.com",
+    "displayninja.com",
+    "blurbusters.com",
+    "testufo.com"
+  ],
+  "minAuthoritativeLinks": 2,
+  "similarityThreshold": 0.55,
+  "evidencePathPrefix": "/assets/evidence/",
+  "maxEvidenceBytes": 204800,
+  "pages": {
+    "monitor-test.html": {
+      "queries": [
+        "monitor test",
+        "how to test a new monitor"
+      ],
+      "primaryEntity": "monitor test",
+      "role": "pillar"
+    },
+    "dead-pixel-test.html": {
+      "queries": [
+        "dead pixel test",
+        "how to check monitor for dead pixels"
+      ],
+      "pillar": "monitor-test.html"
+    },
+    "backlight-bleed-test.html": {
+      "queries": [
+        "backlight bleed test",
+        "backlight bleed vs ips glow"
+      ],
+      "pillar": "monitor-test.html"
+    },
+    "oled-burn-in-test.html": {
+      "queries": [
+        "oled burn-in test"
+      ],
+      "pillar": "monitor-test.html"
+    },
+    "refresh-rate-test.html": {
+      "queries": [
+        "refresh rate test"
+      ],
+      "pillar": "monitor-test.html"
+    },
+    "ghosting-test.html": {
+      "queries": [
+        "ghosting test",
+        "response time vs mprt"
+      ],
+      "primaryEntity": "ghosting test",
+      "pillar": "monitor-test.html"
+    },
+    "clean-screen.html": {
+      "queries": [
+        "clean screen",
+        "how to clean a monitor screen"
+      ],
+      "primaryEntity": "clean screen",
+      "pillar": "monitor-test.html"
+    },
+    "white-screen.html": {
+      "queries": [
+        "white screen"
+      ],
+      "role": "pillar"
+    },
+    "tracing-light-box.html": {
+      "queries": [
+        "tracing light box",
+        "light box for tracing"
+      ],
+      "primaryEntity": "tracing light box",
+      "pillar": "white-screen.html"
+    }
+  },
+  "fillerPhrases": [
+    "delve",
+    "in today's fast-paced",
+    "in todays fast-paced",
+    "it's important to note",
+    "it is important to note",
+    "unlock the power",
+    "unlock your",
+    "elevate",
+    "game-changer",
+    "game changer",
+    "navigating the world of"
+  ],
+  "_notes": {
+    "fillerPhrases": "Same as the default list, but \"unlock\" alone is allowed because the tracing light box has a real screen lock."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pages": {
+    "pass.html": {
+      "queries": [
+        "unique query"
+      ]
+    },
+    "fail.html": {
+      "queries": [
+        "shared query"
+      ]
+    },
+    "other.html": {
+      "queries": [
+        "Shared query"
+      ]
+    }
+  }
+}

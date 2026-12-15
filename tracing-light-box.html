@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracing Light Box: Free Full-Screen Light Pad Online</title>
+    <meta name="description" content="Turn a tablet or monitor into a tracing light box: fullscreen white with a brightness slider and a screen lock that ignores taps while you trace.">
+    <link rel="canonical" href="https://whitescreen.wiki/tracing-light-box.html">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Snket Desai">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:title" content="Tracing Light Box: Free Full-Screen Light Pad Online">
+    <meta property="og:description" content="Turn a tablet or monitor into a tracing light box: fullscreen white with a brightness slider and a screen lock that ignores taps while you trace.">
+    <meta property="og:image" content="https://whitescreen.wiki/assets/img/og-image.png">
+    <meta property="og:image:alt" content="WhiteScreen.wiki tracing light box">
+    <meta property="og:url" content="https://whitescreen.wiki/tracing-light-box.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WhiteScreen.wiki">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tracing Light Box: Free Full-Screen Light Pad Online">
+    <meta name="twitter:description" content="Turn a tablet or monitor into a tracing light box: fullscreen white with a brightness slider and a screen lock that ignores taps while you trace.">
+    <meta name="twitter:image" content="https://whitescreen.wiki/assets/img/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/tool-page.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Tracing Light Box",
+        "description": "Free fullscreen tracing light box for tablets and monitors, with a brightness slider and a screen lock that ignores taps while you trace.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "browserRequirements": "Requires JavaScript for the fullscreen light box. The guide works without JavaScript.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Fullscreen white light box",
+            "Brightness slider from 20 to 100",
+            "Screen lock overlay with hold-to-unlock",
+            "Screen Wake Lock while tracing"
+        ],
+        "url": "https://whitescreen.wiki/tracing-light-box.html",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "author": {
+            "@type": "Person",
+            "name": "Snket Desai",
+            "url": "https://whitescreen.wiki/about.html",
+            "jobTitle": "Creator of WhiteScreen.wiki"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "WhiteScreen.wiki",
+            "url": "https://whitescreen.wiki/"
+        },
+        "inLanguage": "en-US",
+        "image": "https://whitescreen.wiki/assets/evidence/tracing-light-box-2026-12-15.webp"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://whitescreen.wiki/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "White Screen",
+                "item": "https://whitescreen.wiki/white-screen.html"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Tracing Light Box",
+                "item": "https://whitescreen.wiki/tracing-light-box.html"
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Can I use an iPad as a light box for tracing?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Open this page, start the light box and lock it. For a full lock, turn on Guided Access, which keeps the iPad in one app and can turn off touch (Apple)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does the screen lock stop the home gesture?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. A web page cannot block the home gesture or the side button. Use Guided Access on iPhone and iPad (Apple) or app pinning on Android (Google) for that."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why does my screen turn off while I trace?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The light box asks the browser to keep the screen awake with the Screen Wake Lock API. MDN says the system can release that lock, for example on low battery, and it needs a secure HTTPS page (MDN). Plug in the device for long sessions."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Will tracing on a screen damage it?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Pressing hard can. HP warns that pressing hard can damage a display (HP), and LG advises against too much force on a monitor screen (LG). Trace with light pressure, and put a clear plastic sheet under the paper if you can."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How bright should the light box be?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Start at full brightness for thick paper and lower it for thin paper, so the lines show without glare. The slider dims the white field. Your device brightness sets the real backlight."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ImageObject",
+        "contentUrl": "https://whitescreen.wiki/assets/evidence/tracing-light-box-2026-12-15.webp",
+        "caption": "The tracing light box at 100 percent brightness in a cloud browser at 1440 by 813 pixels, before the screen lock is turned on.",
+        "width": "1440",
+        "height": "813",
+        "encodingFormat": "image/webp",
+        "dateCreated": "2026-12-15",
+        "isBasedOn": "https://github.com/sad160130/whitescreen/pull/23",
+        "creator": {
+            "@type": "Organization",
+            "name": "WhiteScreen.wiki",
+            "url": "https://whitescreen.wiki/"
+        }
+    }
+    </script>
+</head>
+<body class="has-monitor-nav has-bleed-nav">
+    <header class="site-header" id="site-header">
+        <nav class="nav-container">
+            <a href="/" class="logo" aria-label="WhiteScreen.wiki Home">
+                <span class="logo-icon">&#9711;</span>
+                <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/colors.html">Colors</a></li>
+                <li><a href="/dead-pixel-test.html">Pixel Test</a></li>
+                <li><a href="/monitor-test.html">Monitor Test</a></li>
+                <li><a href="/oled-burn-in-test.html">Burn-in Test</a></li>
+                <li><a href="/backlight-bleed-test.html">Bleed Test</a></li>
+                <li><a href="/refresh-rate-test.html">Refresh Rate</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="tp-page" id="main">
+        <div class="container">
+            <nav class="tp-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/white-screen.html">White Screen</a></li><li aria-current="page">Tracing Light Box</li></ol></nav>
+            <p class="tp-kicker">Free online tool</p>
+            <h1>Tracing Light Box</h1>
+            <p class="tp-answer" id="direct-answer">This tracing light box turns your tablet or monitor into a bright, even white light pad. Set the brightness, lock the screen so your pencil does not press anything, then lay your paper on top and trace. It works in any modern browser, with nothing to install.</p>
+            <p class="author-byline">By <a href="/about.html">Snket Desai</a>, creator of WhiteScreen.wiki. Updated <time class="date-modified" datetime="2026-12-14">December 14, 2026</time>.</p>
+
+            <div class="tp-controls">
+                <label for="tl-brightness">Brightness</label>
+                <input type="range" id="tl-brightness" min="20" max="100" step="5" value="100">
+            </div>
+            <div class="tp-actions">
+                <button type="button" class="btn btn-primary btn-large" id="tl-start">Start light box</button>
+            </div>
+            <p class="tp-adfree">The light box never shows ads.</p>
+            <p>In the light box, press L or tap Lock screen to lock it. Hold the unlock button for 2 seconds, or press U, to unlock. Esc leaves. Arrow keys change the brightness.</p>
+            <noscript><p>The light box needs JavaScript. You can still open the plain <a href="/white-screen.html">white screen</a>.</p></noscript>
+
+            <section class="tp-section" id="how-to" aria-labelledby="howto-heading">
+                <h2 id="howto-heading">How to use the tracing light box</h2>
+                <ol>
+                    <li>Turn your device brightness up and turn off any warm or night color filter.</li>
+                    <li>Lay the tablet or laptop flat on a steady table.</li>
+                    <li>Tap Start light box. Browsers only open fullscreen after a tap or click (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullscreen" rel="noopener noreferrer">MDN</a>).</li>
+                    <li>Set the brightness so the lines show through the paper without glare.</li>
+                    <li>Tap Lock screen, place the original, then the tracing paper, and tape the corners.</li>
+                    <li>Trace with light pressure. When you are done, hold the unlock button for 2 seconds.</li>
+                </ol>
+                <figure class="evidence" data-evidence>
+                    <img src="/assets/evidence/tracing-light-box-2026-12-15.webp" alt="Tracing light box showing a full white field with its control panel: a brightness slider at 100 percent, a Lock screen button and an Exit button." width="1440" height="813" loading="lazy">
+                    <figcaption>The tracing light box at 100 percent brightness in a cloud browser at 1440 by 813 pixels, before the screen lock is turned on. Source: <a href="https://github.com/sad160130/whitescreen/pull/23" rel="noopener noreferrer">the page code in pull request 23</a>. Captured December 15, 2026.</figcaption>
+                </figure>
+            </section>
+
+            <section class="tp-section" id="screen-lock" aria-labelledby="lock-heading">
+                <h2 id="lock-heading">What the screen lock does</h2>
+                <p>The lock covers the light box with a clear layer that ignores taps, strokes and scrolls. Your pencil, hand and paper cannot press a button or leave the page by mistake. The only way out is the small unlock button, which needs a 2 second hold.</p>
+                <p>A web page cannot block system gestures, such as swiping home or pressing the side button. For a full lock:</p>
+                <ul>
+                    <li><strong>iPhone and iPad:</strong> use Guided Access. It keeps the device in one app, lets you turn off touch, and you end it with a triple-click of the side or top button (<a href="https://support.apple.com/en-us/111795" rel="noopener noreferrer">Apple</a>).</li>
+                    <li><strong>Android:</strong> pin the browser app so it stays on screen until you unpin it (<a href="https://support.google.com/android/answer/9455138?hl=en" rel="noopener noreferrer">Google</a>).</li>
+                </ul>
+                <p>The light box also asks the browser to keep the screen awake. The W3C Screen Wake Lock API allows this, but the system can still turn it off, for example on low battery (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API" rel="noopener noreferrer">MDN</a>, <a href="https://www.w3.org/TR/screen-wake-lock/" rel="noopener noreferrer">W3C</a>).</p>
+            </section>
+
+            <section class="tp-section" id="tablets" aria-labelledby="tablets-heading">
+                <h2 id="tablets-heading">Tips for tablets</h2>
+                <ul>
+                    <li>A tablet lying flat works best. It does not wobble, and the paper stays put.</li>
+                    <li>Put a clear plastic sheet or a thin screen protector under the paper. It spreads pencil pressure and keeps graphite off the glass.</li>
+                    <li>Plug in the tablet for long sessions, so low battery does not dim the screen or end the wake lock (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API" rel="noopener noreferrer">MDN</a>).</li>
+                    <li>Clean the glass first with the <a href="/clean-screen.html">clean screen</a> steps. Dust shows through thin paper.</li>
+                </ul>
+            </section>
+
+            <section class="tp-section" id="monitors" aria-labelledby="monitors-heading">
+                <h2 id="monitors-heading">Tips for monitors and laptops</h2>
+                <ul>
+                    <li>Do not lean on an upright monitor. LG advises against too much force on its screens (<a href="https://www.lg.com/us/support/help-library/lg-monitor-how-to-clean-the-monitor-screen--20153255207578" rel="noopener noreferrer">LG</a>), and HP warns that pressing hard can damage a display (<a href="https://www.hp.com/us-en/tech-takes/laptops/glossary/cleaning-care.html" rel="noopener noreferrer">HP</a>).</li>
+                    <li>Tape the paper lightly at the bezel, not on the screen, and trace with a soft touch.</li>
+                    <li>A laptop opened flat on a desk is easier to trace on than a standing monitor, if its hinge allows it.</li>
+                    <li>Turn off the screen saver for the session, or keep the page in front so the wake lock holds.</li>
+                </ul>
+            </section>
+
+            <section class="tp-section tp-related" id="white-screen-link" aria-labelledby="pillar-heading">
+                <h2 id="pillar-heading">More white screen tools</h2>
+                <p>The light box is part of the <a href="/white-screen.html">white screen</a> collection. For video calls, try the <a href="/zoom-lighting.html">zoom lighting</a> page. For plain colors, see the <a href="/colors.html">color screens</a>.</p>
+            </section>
+
+            <section class="tp-section" id="sources" aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Sources</h2>
+                <p>Each link was opened on December 14, 2026.</p>
+                <ul>
+                    <li><a href="https://support.apple.com/en-us/111795" rel="noopener noreferrer">Apple Support: use Guided Access with iPhone or iPad</a></li>
+                    <li><a href="https://support.google.com/android/answer/9455138?hl=en" rel="noopener noreferrer">Android Help: pin and unpin apps</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullscreen" rel="noopener noreferrer">MDN: Element.requestFullscreen()</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API" rel="noopener noreferrer">MDN: Screen Wake Lock API</a></li>
+                    <li><a href="https://www.w3.org/TR/screen-wake-lock/" rel="noopener noreferrer">W3C: Screen Wake Lock API</a></li>
+                    <li><a href="https://www.hp.com/us-en/tech-takes/laptops/glossary/cleaning-care.html" rel="noopener noreferrer">HP Tech Takes: computer cleaning and care</a></li>
+                    <li><a href="https://www.lg.com/us/support/help-library/lg-monitor-how-to-clean-the-monitor-screen--20153255207578" rel="noopener noreferrer">LG Support: how to clean the monitor screen</a></li>
+                </ul>
+            </section>
+
+            <!-- video explainer slot: no video yet. When a real video exists, use snippets/video-explainer.html here and add its VideoObject JSON-LD. -->
+            <section class="tp-section tp-faq" id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Tracing light box FAQ</h2>
+                <details open>
+                    <summary>Can I use an iPad as a light box for tracing?</summary>
+                    <p>Yes. Open this page, start the light box and lock it. For a full lock, turn on Guided Access, which keeps the iPad in one app and can turn off touch (<a href="https://support.apple.com/en-us/111795" rel="noopener noreferrer">Apple</a>).</p>
+                </details>
+                <details open>
+                    <summary>Does the screen lock stop the home gesture?</summary>
+                    <p>No. A web page cannot block the home gesture or the side button. Use Guided Access on iPhone and iPad (<a href="https://support.apple.com/en-us/111795" rel="noopener noreferrer">Apple</a>) or app pinning on Android (<a href="https://support.google.com/android/answer/9455138?hl=en" rel="noopener noreferrer">Google</a>) for that.</p>
+                </details>
+                <details open>
+                    <summary>Why does my screen turn off while I trace?</summary>
+                    <p>The light box asks the browser to keep the screen awake with the Screen Wake Lock API. MDN says the system can release that lock, for example on low battery, and it needs a secure HTTPS page (<a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API" rel="noopener noreferrer">MDN</a>). Plug in the device for long sessions.</p>
+                </details>
+                <details open>
+                    <summary>Will tracing on a screen damage it?</summary>
+                    <p>Pressing hard can. HP warns that pressing hard can damage a display (<a href="https://www.hp.com/us-en/tech-takes/laptops/glossary/cleaning-care.html" rel="noopener noreferrer">HP</a>), and LG advises against too much force on a monitor screen (<a href="https://www.lg.com/us/support/help-library/lg-monitor-how-to-clean-the-monitor-screen--20153255207578" rel="noopener noreferrer">LG</a>). Trace with light pressure, and put a clear plastic sheet under the paper if you can.</p>
+                </details>
+                <details open>
+                    <summary>How bright should the light box be?</summary>
+                    <p>Start at full brightness for thick paper and lower it for thin paper, so the lines show without glare. The slider dims the white field. Your device brightness sets the real backlight.</p>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <span class="logo-icon">&#9711;</span>
+                        <span class="logo-text">WhiteScreen<span class="logo-wiki">.wiki</span></span>
+                    </a>
+                    <p class="footer-tagline">The fullscreen field is always 100% ad-free.</p>
+                </div>
+                <div class="footer-meta">
+                    <p>&copy; 2026 WhiteScreen.wiki. All rights reserved.</p>
+                    <p class="footer-links">
+                        <a href="/privacy.html">Privacy</a> ·
+                        <a href="/terms.html">Terms</a> ·
+                        <a href="/contact.html">Contact</a> ·
+                        <a href="/sitemap.xml">Sitemap</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="tl-stage" class="tp-stage" hidden tabindex="-1" role="region" aria-label="Fullscreen tracing light box">
+        <div id="tl-dim" class="tl-dim"></div>
+        <div id="tl-hud" class="tp-hud">
+            <p class="tp-hud-name">Tracing light box</p>
+            <div class="tp-hud-row">
+                <label for="tl-brightness-hud">Brightness</label>
+                <input type="range" id="tl-brightness-hud" min="20" max="100" step="5" value="100">
+                <span id="tl-brightness-value">100%</span>
+            </div>
+            <div class="tp-hud-row">
+                <button type="button" id="tl-lock-btn">Lock screen (L)</button>
+                <button type="button" id="tl-exit">Exit</button>
+            </div>
+            <p>Lock the screen before you place the paper. Esc: exit.</p>
+        </div>
+        <div id="tl-lock" class="tl-lock" hidden>
+            <button type="button" id="tl-unlock" class="tl-unlock"><span id="tl-unlock-fill" class="tl-unlock-fill"></span>Hold to unlock</button>
+        </div>
+        <p id="tl-live" class="tp-sr" aria-live="polite"></p>
+    </div>
+
+    <script src="/assets/js/tracing-light-box.js"></script>
+</body>
+</html>

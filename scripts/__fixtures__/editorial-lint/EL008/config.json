@@ -1,0 +1,14 @@
+{
+  "pages": {
+    "pass.html": {
+      "queries": [
+        "dust check and streak check"
+      ]
+    },
+    "fail.html": {
+      "queries": [
+        "dust check and streak check"
+      ]
+    }
+  }
+}
