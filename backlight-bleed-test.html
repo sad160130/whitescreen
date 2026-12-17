@@ -37,6 +37,7 @@
 
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="/assets/css/backlight-bleed-test.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
 
     <script type="application/ld+json">
     {
@@ -44,7 +45,7 @@
         "@type": "WebApplication",
         "name": "Backlight Bleed Test",
         "url": "https://whitescreen.wiki/backlight-bleed-test.html",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-17",
         "description": "Free fullscreen backlight bleed test for LCD monitors and TVs. Black, 5%, 10%, and 20% gray fields, an optional edge-marker overlay, and a viewing-angle check for IPS glow. The fullscreen field is always 100% ad-free.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
@@ -160,6 +161,7 @@
                 <button type="button" class="btn btn-primary btn-large" id="bbt-start">Start fullscreen test</button>
             </div>
             <p class="bbt-adfree">The fullscreen field is always 100% ad-free.</p>
+            <p class="author-byline">By <a href="/about.html">Snket Desai</a>, creator of WhiteScreen.wiki. Updated <time class="date-modified" datetime="2026-12-17">December 17, 2026</time>.</p>
             <p>Works on a monitor, TV, laptop, tablet, or phone. Nothing to install. Keys 1 through 5 open the five modules. Space or the right arrow moves forward. The left arrow moves back. G toggles the edge markers. R opens the results card. Esc or a double-tap leaves the test. On a touch screen, swipe, or tap the left and right edges. The on-screen controls hide after about 2 seconds without pointer movement and return when you move, tap, or press a key. While a field is showing, the page asks the browser to keep the screen awake and releases that lock when you leave or hide the tab. The gray levels are sRGB code steps, not a calibrated measurement.</p>
             <noscript>
                 <p>The fullscreen fields need JavaScript. The steps, the bleed and glow definitions, the manufacturer table, the sources, and the questions on this page work without it.</p>
@@ -186,6 +188,32 @@
             <section class="bbt-section" id="is-it-normal" aria-labelledby="normal-heading">
                 <h2 id="normal-heading">Is backlight bleed normal?</h2>
                 <p>Some edge light is allowed in manufacturing specs, especially on slim, frameless, or curved LCDs, and it shows more at higher brightness in a dark room. (<a href="https://www.benq.com/en-us/support/faq/0122012.html" rel="noopener noreferrer">BenQ US</a>.)</p>
+                <p>Some backlight bleed is normal. Whether to keep or return the screen depends on two checks. Does the light stay in place when you move your head? Can you still see it in a normally lit room? Work through this checklist before your return window closes. It gives no number for how much bleed is acceptable, because none of the maker pages checked here publishes one.</p>
+
+                <h3>1. Tell backlight bleed from IPS glow</h3>
+                <p>Show a black field, sit centered, then move your head up, down, left and right. Light at the edges or corners that stays in the same place is backlight bleed. Light that fades or shifts as your angle changes is IPS glow. (<a href="https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT52001646-20153186527203/" rel="noopener noreferrer">LG Canada</a>; <a href="https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/" rel="noopener noreferrer">ASUS, 2016</a>.)</p>
+                <p>LG Canada says: "Unlike the IPS Glow, Backlight Bleeding is considered a defect and the intensity does not change based on the angle." LG Canada also says this: "If the leak is constant between viewing angles or is visible in a very well-lit room then you might be dealing with a defect such as Backlight Bleeding". (<a href="https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT52001646-20153186527203/" rel="noopener noreferrer">LG Canada</a>.)</p>
+
+                <h3>2. Check it again in a normally lit room</h3>
+                <p>This test uses a dark room so edge light is easy to see. Makers inspect screens in lit rooms instead. Dell says: "Ideally, light leakage must not be inspected in a dark room. All Dell monitors are inspected as per industry standard with 150-Lux ambient lighting (similar to typical office lighting). However, for gaming monitors, ambient lighting is 70 Lux. Any visual inspection must be done in the same manner to help with the troubleshooting process." (<a href="https://www.dell.com/support/kbdoc/en-us/000132299/troubleshooting-light-leakage-bleeding-on-a-lcd-monitor-or-notebook-lcd-screen" rel="noopener noreferrer">Dell KB 000132299</a>.)</p>
+                <p>ASUS support says: "Please check for light leakage in a brightly lit environment, ensuring the ambient light meets industry standards of at least 150 lux per unit area (e.g., typical office lighting). Do not check for light leakage in low-light environments (e.g., dark rooms)." (<a href="https://www.asus.com/us/support/faq/1039102/" rel="noopener noreferrer">ASUS support, LCD screen light leakage judgement</a>.)</p>
+                <p>Those lux figures describe the room lighting makers inspect in. They are not a limit on how much bleed is allowed. Look again with the room lights on, from your normal seat, and note whether the light is still clear.</p>
+
+                <h3>3. Photograph it fairly</h3>
+                <p>A phone photo can make bleed look worse than the screen does. ASUS wrote in 2016: "Cameras can also amplify the effects, especially when shots are taken in darkened rooms and not adjusted to reflect what’s actually visible to the naked eye." (<a href="https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/" rel="noopener noreferrer">ASUS, 2016</a>.)</p>
+                <p>Follow the <a href="#photo-checklist">photo and evidence checklist</a>: marker overlay on, manual exposure, no brightness boost. Take one photo in the dark room and one with the room lights on, and note the brightness setting you used.</p>
+
+                <h3>4. Try these steps first</h3>
+                <ul>
+                    <li><strong>Lower the brightness.</strong> BenQ says: "You can try to lower the brightness or gamma, and see if that helps." (<a href="https://www.benq.com/en-us/support/faq/0122012.html" rel="noopener noreferrer">BenQ US</a>.)</li>
+                    <li><strong>Leave the bezel alone unless your maker says otherwise.</strong> Loosen bezel screws only if your maker's own instructions allow it. None of the maker pages checked for this guide says to loosen screws, press on the panel, or tape the edges.</li>
+                    <li><strong>Do not count on a break-in period.</strong> None of the maker pages checked for this guide says that bleed or glow improves after the screen has run for a while. If your return window is short, decide before it ends.</li>
+                </ul>
+
+                <h3>5. Decide whether to contact the seller or the maker</h3>
+                <p>Contact the seller or the maker in two cases. One is light that stays in place and is still clearly visible in a normally lit room. The other is light that still bothers you after you lower the brightness. BenQ says: "If you still find the issue bothersome, please contact BenQ Support." (<a href="https://www.benq.com/en-us/support/faq/0122012.html" rel="noopener noreferrer">BenQ US</a>.) ASUS support says that if light leakage persists in a well-lit environment, "take a photo" and "Contact ASUS Service Center for further assistance". (<a href="https://www.asus.com/us/support/faq/1039102/" rel="noopener noreferrer">ASUS support</a>.)</p>
+                <p>While you are still inside the seller's return window, ask the seller first. Return rules are the seller's. ASUS wrote in 2016: "Any exchange or return must be handled through the original vendor according to its policies." (<a href="https://edgeup.asus.com/2016/on-backlight-bleed-with-the-rog-swift-pg279q-gaming-monitor/" rel="noopener noreferrer">ASUS, 2016</a>.) After the return window, see the <a href="#maker-positions">manufacturer positions</a> for your brand and region. This page cannot tell you your warranty rights.</p>
+                <p>These checks answer a question people ask often. Recent r/Monitors post titles include <a href="https://www.reddit.com/r/Monitors/comments/1yi1lmt/is_it_backlight_bleeding_or_just_ips_glow/" rel="noopener noreferrer">"Is it backlight bleeding or just ips glow?"</a> (December 10, 2026), <a href="https://www.reddit.com/r/Monitors/comments/1yk9usx/is_this_level_of_backlight_bleed_on_my_monitor/" rel="noopener noreferrer">"Is this level of backlight bleed on my monitor normal?"</a> (December 13, 2026) and <a href="https://www.reddit.com/r/Monitors/comments/1xnxi6b/backlight_bleed_or_ips_glow_its_brand_new_should/" rel="noopener noreferrer">"Backlight Bleed or IPS Glow? It's brand new should I replace it?"</a> (November 4, 2026). The posts show the question. They are not a standard for what is acceptable.</p>
             </section>
 
             <section class="bbt-section" id="angle-decision" aria-labelledby="angle-heading">
