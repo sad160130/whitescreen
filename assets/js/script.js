@@ -41,7 +41,9 @@
         '#ffb6c1': { h: 351, s: 100, l: 86 },   // Pink
         '#fffdd0': { h: 55, s: 100, l: 91 },    // Cream
         '#808080': { h: 0, s: 0, l: 50 },       // Gray
-        '#f2f2f2': { h: 0, s: 0, l: 95 }        // Light Gray
+        '#f2f2f2': { h: 0, s: 0, l: 95 },       // Light Gray
+        '#d2b48c': { h: 34, s: 44, l: 69 }, // Tan
+        '#f5f5dc': { h: 60, s: 56, l: 91 }, // Beige
     };
 
     // Current state
