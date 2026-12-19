@@ -135,6 +135,14 @@
             return hslToHex(base.h, base.s, newL);
         }
 
+        // Tan and beige keep the named hex at 100% and only dim below that
+        if (['#d2b48c', '#f5f5dc'].includes(baseColor.toLowerCase())) {
+            if (brightness >= 100) return baseColor;
+            const minL = Math.max(10, base.l - 40);
+            const newL = minL + (brightness / 100) * (base.l - minL);
+            return hslToHex(base.h, base.s, newL);
+        }
+
         // For other colors, adjust lightness proportionally
         const minL = Math.max(10, base.l - 40);
         const maxL = Math.min(95, base.l + 30);
