@@ -41,7 +41,9 @@
         '#ffb6c1': { h: 351, s: 100, l: 86 },   // Pink
         '#fffdd0': { h: 55, s: 100, l: 91 },    // Cream
         '#808080': { h: 0, s: 0, l: 50 },       // Gray
-        '#f2f2f2': { h: 0, s: 0, l: 95 }        // Light Gray
+        '#f2f2f2': { h: 0, s: 0, l: 95 },       // Light Gray
+        '#d2b48c': { h: 34, s: 44, l: 69 }, // Tan
+        '#f5f5dc': { h: 60, s: 56, l: 91 }, // Beige
     };
 
     // Current state
@@ -130,6 +132,14 @@
         // For white, we adjust lightness from 100 downwards
         if (baseColor.toLowerCase() === '#ffffff') {
             const newL = Math.max(50, 50 + (brightness / 100) * 50);
+            return hslToHex(base.h, base.s, newL);
+        }
+
+        // Tan and beige keep the named hex at 100% and only dim below that
+        if (['#d2b48c', '#f5f5dc'].includes(baseColor.toLowerCase())) {
+            if (brightness >= 100) return baseColor;
+            const minL = Math.max(10, base.l - 40);
+            const newL = minL + (brightness / 100) * (base.l - minL);
             return hslToHex(base.h, base.s, newL);
         }
 
