@@ -164,6 +164,21 @@
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       goBack();
+    } else if (event.key === "Escape") {
+      if (document.fullscreenElement) {
+        var exit = document.exitFullscreen();
+        if (exit && typeof exit.then === "function") {
+          exit.then(function () {
+            setPanelVisible(true);
+          }).catch(function () {
+            setPanelVisible(true);
+          });
+        } else {
+          setPanelVisible(true);
+        }
+      } else {
+        setPanelVisible(true);
+      }
     }
   });
 
