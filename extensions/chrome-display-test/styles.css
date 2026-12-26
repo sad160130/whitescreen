@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.popup-body {
+  width: 320px;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.popup {
+  width: 320px;
+  padding: 16px;
+}
+
+.popup h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0 0 14px;
+  color: #333333;
+}
+
+.mode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mode-list button,
+.control-panel button,
+.fill-presets button {
+  appearance: none;
+  border: 1px solid #222222;
+  background: #f4f4f4;
+  color: #111111;
+  padding: 8px 10px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mode-list button:hover,
+.control-panel button:hover,
+.fill-presets button:hover {
+  background: #e8e8e8;
+}
+
+.section-label {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.site-links {
+  margin: 0;
+  padding: 0 0 0 18px;
+}
+
+.site-links li {
+  margin: 0 0 6px;
+}
+
+.site-links a,
+#tips-signup a {
+  color: #0b3d91;
+}
+
+.test-body {
+  min-height: 100vh;
+  background: #111111;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.test-surface {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+.control-panel {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 24px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #222222;
+}
+
+.control-panel.is-hidden,
+.control-panel[hidden] {
+  display: none;
+}
+
+.control-panel h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.control-panel p {
+  margin: 0 0 12px;
+}
+
+.fill-presets {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.brightness-label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+#brightness-slider {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+
+#enter-fullscreen {
+  margin-top: 4px;
+}
+
+#fullscreen-blocked {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.tab-fill .test-surface {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}

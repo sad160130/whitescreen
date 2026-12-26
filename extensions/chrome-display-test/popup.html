@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display Test</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup-body">
+  <main class="popup">
+    <h1>Display Test</h1>
+    <p class="subtitle">Free screen checks that run in this browser.</p>
+    <div class="mode-list">
+      <button type="button" data-mode="dead-pixel">Dead pixel sweep</button>
+      <button type="button" data-mode="bleed">Backlight bleed</button>
+      <button type="button" data-mode="gray">Gray uniformity</button>
+      <button type="button" data-mode="fill-light">Video call fill light</button>
+    </div>
+    <p class="section-label">More tests on whitescreen.wiki</p>
+    <ul class="site-links">
+      <li><a target="_blank" rel="noopener" href="https://whitescreen.wiki/monitor-test.html?utm_source=chrome_ext&utm_medium=popup">Monitor test</a></li>
+      <li><a target="_blank" rel="noopener" href="https://whitescreen.wiki/oled-burn-in-test.html?utm_source=chrome_ext&utm_medium=popup">OLED burn-in test</a></li>
+      <li><a target="_blank" rel="noopener" href="https://whitescreen.wiki/refresh-rate-test.html?utm_source=chrome_ext&utm_medium=popup">Refresh rate test</a></li>
+      <li><a target="_blank" rel="noopener" href="https://whitescreen.wiki/ghosting-test.html?utm_source=chrome_ext&utm_medium=popup">Ghosting test</a></li>
+    </ul>
+    <!-- WC-20 stub. Leave hidden until Snket provides the Buttondown username. Do not guess the username. -->
+    <p id="tips-signup" hidden>
+      <a id="tips-signup-link" href="https://whitescreen.wiki/monitor-test.html?utm_source=chrome_ext&utm_medium=popup">Get screen test tips and new tools</a>
+    </p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

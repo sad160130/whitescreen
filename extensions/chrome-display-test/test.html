@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display Test</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="test-body">
+  <div id="test-surface" class="test-surface"></div>
+  <div id="control-panel" class="control-panel">
+    <h1 id="mode-title">Display Test</h1>
+    <p id="mode-copy"></p>
+    <p id="current-hex" hidden></p>
+    <div id="fill-controls" hidden>
+      <div class="fill-presets">
+        <button type="button" data-fill-index="0">Warm</button>
+        <button type="button" data-fill-index="1">Neutral</button>
+        <button type="button" data-fill-index="2">Cool</button>
+      </div>
+      <label class="brightness-label" for="brightness-slider">Brightness
+        <input id="brightness-slider" type="range" min="10" max="100" value="100">
+      </label>
+      <p id="brightness-value">100</p>
+    </div>
+    <button type="button" id="enter-fullscreen">Enter fullscreen</button>
+    <p id="fullscreen-blocked" hidden>Fullscreen was blocked. The test still fills this tab.</p>
+  </div>
+  <script src="test.js"></script>
+</body>
+</html>
