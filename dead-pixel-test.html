@@ -205,6 +205,19 @@
             </aside>
             <p>The fixer is a 100 by 100 pixel square. Drag it onto a colored dot and pull the corner to resize it. Leave it there for 5 or 10 minutes, then recheck the solid colors. It does not repair a dead pixel. Dell’s pixel guidelines say a dead pixel cannot be brought back, and Dell tells owners not to rely on pixel-fixing software or to press on the panel. Treat the square as an optional attempt, not a repair.</p>
 
+            <section class="dpt-section" id="guided-diagnostic" aria-labelledby="guided-diagnostic-heading" data-source="https://whitescreen.wiki/dead-pixel-test.html">
+                <h2 id="guided-diagnostic-heading">60-Second Guided Display Defect Diagnostic</h2>
+                <div class="dpt-diag-card">
+                    <p>Run a guided 60-second check across solid colors, then mark any spot you see. The summary lists each marked spot and the maker policy row that applies. This tool does not repair pixels and does not decide a warranty claim.</p>
+                    <div class="dpt-actions">
+                        <button type="button" class="btn btn-primary btn-large" id="dpt-start-diagnostic">Start 60-second diagnostic</button>
+                        <button type="button" class="btn btn-outline btn-large" id="dpt-build-claim">Build claim checklist</button>
+                    </div>
+                    <p>The diagnostic overlay is 100% ad-free. Pause, resume, next, previous, and the five step buttons stay available while it is open. Esc returns to this page.</p>
+                    <div id="dpt-page-claim" hidden></div>
+                </div>
+            </section>
+
             <section class="dpt-section" id="checklist" aria-labelledby="checklist-heading">
                 <h2 id="checklist-heading">New Monitor Inspection Checklist</h2>
                 <ol>
@@ -340,15 +353,40 @@
 
                 <article class="dpt-source">
                     <h3>Samsung pixel policy and warranty</h3>
-                    <p>Samsung’s German support article on TFT pixel defects explains bright, dark, and subpixel faults and publishes a class table it attributes to ISO 9241-307. The page is in German. Samsung Singapore’s limited warranty says black dots not exceeding 7 are within that region’s factory specification, and it gives monitors a 7-day zero bright-dot exchange. Other countries publish different terms.</p>
+                    <p>Samsung’s German support article on TFT pixel defects explains bright, dark, and subpixel faults and publishes a class table it attributes to ISO 9241-307. Last update on that page: 23.04.2025. Samsung Singapore’s monitor section says: “The Zero Bright-Dot Warranty entitles the Monitor to a 1-to-1 exchange service.” The Singapore page checked on December 28, 2026 does not state a 7-day Zero Bright-Dot window. Other countries publish different terms.</p>
                     <p><a href="https://www.samsung.com/de/support/displays/pixelfehler-monitore/" rel="noopener noreferrer">Samsung: pixel defects on TFT monitors (Germany)</a></p>
                     <p><a href="https://www.samsung.com/sg/support/warranty/" rel="noopener noreferrer">Samsung product warranty (Singapore)</a></p>
+                </article>
+
+                <article class="dpt-source">
+                    <h3>Apple LCD display pixel anomalies</h3>
+                    <p>Apple’s support page describes dark and bright pixel anomalies for Apple products released in 2010 and later. Published date on the page: March 09, 2024. It does not publish a fixed numeric bright-dot or dark-dot threshold. Checked December 28, 2026.</p>
+                    <p><a href="https://support.apple.com/en-us/102187" rel="noopener noreferrer">About LCD display pixel anomalies for Apple products released in 2010 and later</a></p>
+                </article>
+
+                <article class="dpt-source">
+                    <h3>BenQ LCD Monitor Pixel Policy</h3>
+                    <p>BenQ publishes a Zero Bright Dot Guarantee for listed PV/SW/PD models and a separate table for models exclusive of ZBD. Specification is subject to change without notice and may vary from different regions. Checked December 28, 2026.</p>
+                    <p><a href="https://www.benq.com/en-us/support/registration-warranty/warranty-information/monitor.html" rel="noopener noreferrer">BenQ LCD monitor warranty information</a></p>
+                </article>
+
+                <article class="dpt-source">
+                    <h3>Acer defective or stuck pixel policy</h3>
+                    <p>Acer’s community knowledge base prints bright, dark, and total sub-pixel rules as inequalities for listed native resolutions, plus a premium model policy. Checked December 28, 2026.</p>
+                    <p><a href="https://community.acer.com/en/kb/articles/581-defective-or-stuck-pixels" rel="noopener noreferrer">What Is the Acer Policy on Defective or Stuck Pixel on My LCD Display?</a></p>
+                </article>
+
+                <article class="dpt-source">
+                    <h3>MSI monitor warranty page</h3>
+                    <p>MSI’s official monitor warranty page could not be read on December 28, 2026. No MSI bright-dot or dark-dot number is published here as verified today. Check the official page for the model and region. An MSI OLED news note dated February 06, 2024 discusses burn-in coverage and is not a dead-pixel threshold.</p>
+                    <p><a href="https://www.msi.com/page/warranty/monitor" rel="noopener noreferrer">MSI monitor warranty</a></p>
+                    <p><a href="https://www.msi.com/news/detail/3-Year-Burn-in-Warranty-for-MSI-OLED-Monitors-143207" rel="noopener noreferrer">3-Year Burn-in Warranty for MSI OLED Monitors</a></p>
                 </article>
             </section>
 
             <section class="dpt-section" id="warranty-policies" aria-labelledby="warranty-policies-heading">
-                <h2 id="warranty-policies-heading">Dead pixel warranty policies, by maker</h2>
-                <p>There is no single number of dead pixels that qualifies a monitor for replacement. Each maker publishes its own bright-dot and dark-dot rules, and the warranty that counts is the one for your exact model and country.</p>
+                <h2 id="warranty-policies-heading">2027 Monitor Brand Dead-Pixel Warranty Matrix</h2>
+                <p>There is no single number of dead pixels that qualifies a monitor for replacement. Each maker publishes its own bright-dot and dark-dot rules, and the warranty that counts is the one for your exact model and country. Last verified: Dec 28, 2026.</p>
                 <style>
                     @media (max-width: 640px) {
                         #warranty-policies .dpt-table thead {
@@ -380,50 +418,135 @@
                     }
                 </style>
                 <div class="dpt-table-wrap">
-                    <table class="dpt-table">
+                    <table class="dpt-table dpt-matrix" data-source="https://whitescreen.wiki/dead-pixel-test.html">
                         <thead>
                             <tr>
-                                <th scope="col">Maker</th>
-                                <th scope="col">Verified statement to use</th>
-                                <th scope="col">Source</th>
+                                <th scope="col">Brand</th>
+                                <th scope="col">Policy or program</th>
+                                <th scope="col">Bright-dot threshold</th>
+                                <th scope="col">Dark-dot threshold</th>
+                                <th scope="col">Total, cluster, or tier notes</th>
+                                <th scope="col">Primary source</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <th scope="row">ISO 9241-<wbr>307:2008</th>
-                                <td>ISO 9241-307:2008 is <cite>Ergonomics of human-system interaction, Part 307: Analysis and compliance test methods for electronic visual displays</cite>. The catalog states: “This publication was last reviewed and confirmed in 2024. Therefore this version remains current.” Pixel-fault class counts are not on this catalog page, so none are quoted here.</td>
+                                <td>ISO catalog entry for <cite>Ergonomics of human-system interaction, Part 307: Analysis and compliance test methods for electronic visual displays</cite>.</td>
+                                <td>The ISO catalog page does not publish pixel-fault class counts, so none are quoted here.</td>
+                                <td>The ISO catalog page does not publish pixel-fault class counts, so none are quoted here.</td>
+                                <td>The catalog states: “This publication was last reviewed and confirmed in 2024. Therefore this version remains current.”</td>
                                 <td><a href="https://www.iso.org/standard/40102.html" rel="noopener noreferrer" target="_blank">ISO 9241-<wbr>307:2008</a></td>
                             </tr>
                             <tr>
+                                <th scope="row">Apple</th>
+                                <td>About LCD display pixel anomalies for Apple products released in 2010 and later. Published date on the page: March 09, 2024.</td>
+                                <td>Apple's support page describes dark and bright pixel anomalies and says to take the product in for closer examination. It does not publish a fixed numeric bright-dot or dark-dot threshold.</td>
+                                <td>Apple's support page describes dark and bright pixel anomalies and says to take the product in for closer examination. It does not publish a fixed numeric bright-dot or dark-dot threshold.</td>
+                                <td>A subpixel may remain off (dark) or on (bright). Apple says: “If you are concerned about pixel anomalies on your display, take your Apple product in for closer examination at an Apple Store, Apple Authorized Service Provider, or an Independent Repair Provider. There may be a charge for the evaluation.” Foreign material can look like a pixel anomaly. Material trapped inside the screen must be removed by an Apple Authorized Service Provider or Apple Retail Store.</td>
+                                <td><a href="https://support.apple.com/en-us/102187" rel="noopener noreferrer" target="_blank">Apple Support 102187</a></td>
+                            </tr>
+                            <tr>
                                 <th scope="row">Dell</th>
-                                <td>Dell KB 000126004 publishes allowance tables for Dell monitors, laptops, and all-in-one computers. For Premium Panel Exchange, Dell states “zero tolerance for bright pixels” and “Bright pixels: Zero allowed.” On a dead pixel, Dell states “Cannot be fixed” and “A dead pixel has stopped working completely.” Dell also says “Avoid pixel-fixing software or applying pressure to the screen.”</td>
+                                <td>Dell Display Pixel Guidelines, KB 000126004. Includes Premium Panel Exchange.</td>
+                                <td>Premium Panel Exchange: “Bright pixels: Zero allowed” and “Bright subpixels: Zero allowed”. Standard models use the tier rows in the notes. Dell does not collapse every model to one bright-dot number.</td>
+                                <td>Premium Panel Exchange: “Dark subpixels: Up to 5 allowed (varies by model)”. Match the model row in the notes.</td>
+                                <td>
+                                    Dell definitions: a bright pixel is all three subpixels permanently on, seen as a bright white dot. A dead pixel is all three subpixels permanently off, seen as a black dot. A bright subpixel is one subpixel stuck on. A dark subpixel is one subpixel stuck off.
+                                    <ul class="dpt-tier-list">
+                                        <li>Premium Panel Exchange monitors, bright pixels/subpixels allowed, dark subpixels allowed, total combined defects allowed: Alienware, all models except AW5520QF, AW3926QW, AW2726DL and AW2526HL: 0, up to 5, up to 5. Alienware AW5520QF and AW3926QW: 0, up to 12, up to 12. C-series/P-series Conferencing Monitors (24 to 34 inches): 0, up to 5, up to 5. Dell S (S series, 2020+): 0, up to 5, up to 5. Dell Pro P (P series): 0, up to 5, up to 5. Gaming (G series): 0, up to 5, up to 5. UltraSharp (U series): 0, up to 5, up to 5. UltraSharp PremierColor (UP series): 0, up to 5, up to 5.</li>
+                                        <li>Standard monitors without Premium Panel Exchange: Alienware AW2526HL and AW2726DL: bright up to 2, dark up to 5, total up to 5. C-series/Large format (43 inches and larger): bright up to 5, dark up to 12 to 15, total up to 12 to 15. D series: bright up to 5, dark up to 8, total up to 8. Dell SE series: bright up to 5, dark up to 5, total up to 5. Dell IN series: bright up to 5, dark up to 5, total up to 5. Dell S2716DG and S2417DG: bright up to 5, dark up to 5, total up to 5. Dell Pro E-Series: bright up to 5, dark up to 5, total up to 5.</li>
+                                        <li>Laptops: HD+ (1600 x 900) or higher: bright 0, dark up to 5, total up to 5. HD (1366 x 768) or lower: bright up to 2, dark up to 5, total up to 5.</li>
+                                        <li>All-in-one: Premium Panel: bright 0, dark up to 5. Standard Display: bright up to 5, dark up to 5.</li>
+                                        <li>Without Premium Panel Exchange, coverage applies “Only if you have more than 5 total stuck pixels/subpixels”.</li>
+                                        <li>Dell says a dead pixel cannot be fixed, and says not to use pixel-fixing software or apply pressure to the screen. Partial subpixel anomalies, less than half a subpixel, are not classified as defects.</li>
+                                    </ul>
+                                </td>
                                 <td><a href="https://www.dell.com/support/kbdoc/en-us/000126004/dell-display-pixel-guidelines" rel="noopener noreferrer" target="_blank">Dell KB 000126004</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">LG</th>
-                                <td>LG’s LCD monitor pixel-policy PDF defines a bright sub-pixel as “some very small spots like red, green, or blue emit light on the screen,” and a dark sub-pixel as “some very small spots are visible on the screen.” It says this “is not considered a defect unless the number of bright and dark sub-pixels exceeds the maximum allowable threshold as shown in Table 1.” See the official table for those counts. LG USA troubleshooting says to check bright dots on a black background, and: “If there are 6 or more dark spots including all red/green/blue colors, then ask for help at the seller.” That 6 is from the troubleshooting article. The same article says the guide “was created for all models, so the images or content may be different from your product.”</td>
+                                <td>LG Electronics Pixel Policy, LCD monitors. The PDF says it applies to all LG Electronics LCD monitors. The PDF metadata creation date is May 23, 2012. The table below is the one in that PDF. A newer model or country policy can differ.</td>
+                                <td>Bright sub-pixel: small spots like red, green or blue that emit light. Not considered a defect unless the number exceeds the maximum in Table 1. Table 1 allowed bright sub-pixel: SXGA 1280x1024: 4. Wide XGA+ 1440x900: 4. Wide XGA 1366x768: 3. Wide HD+ 1600x900: 3. UXGA 1600x1200: 6. Wide Full HD 1920x1080: 6. Wide SXGA+ 1680x1050: 5. SXGA 1920x1080: 5. Wide Full HD (16:10) 1920x1200: 7. Wide QXGA+ 2560x1600: 12. The PDF table has no 4K row.</td>
+                                <td>Dark sub-pixel: small spots visible on the screen. Table 1 allowed dark sub-pixel: SXGA 1280x1024: 4. Wide XGA+ 1440x900: 4. Wide XGA 1366x768: 3. Wide HD+ 1600x900: 3. UXGA 1600x1200: 6. Wide Full HD 1920x1080: 6. Wide SXGA+ 1680x1050: 5. SXGA 1920x1080: 5. Wide Full HD (16:10) 1920x1200: 7. Wide QXGA+ 2560x1600: 12.</td>
+                                <td>The two 1920x1080 rows differ: Wide Full HD says 6, and the row labeled SXGA at 1920x1080 says 5. Both labels are shown as printed. Supporting US article, checked December 28, 2026, kept separate from Table 1: Bright dots: “After displaying the screen in black background, if there are bright spots then ask for help at the seller.” Dark dots: “If there are 6 or more dark spots including all red/green/blue colors, then ask for help at the seller.” The same article says the guide was created for all models, so content may differ from the product.</td>
                                 <td>
                                     <a href="https://www.lg.com/content/dam/channel/wcms/ca_en/products/documents/LG%20LCD%20Monitor%20Pixel%20Policy.pdf" rel="noopener noreferrer" target="_blank">LG LCD Monitor Pixel Policy (PDF)</a><br>
                                     <a href="https://www.lg.com/us/support/help-library/lg-monitor-troubleshooting-the-monitor-screen--20153192527480" rel="noopener noreferrer" target="_blank">LG monitor troubleshooting</a>
                                 </td>
                             </tr>
                             <tr>
+                                <th scope="row">Samsung</th>
+                                <td>Germany, TFT pixel defects, last update 23.04.2025. Singapore warranty, monitor section. US warranty page checked on December 28, 2026.</td>
+                                <td>Germany class II: 2 constantly lit pixels per 1 million pixels. Singapore: Zero Bright-Dot Warranty, 1-to-1 exchange for the monitor. No US numeric threshold found.</td>
+                                <td>Germany class II: 2 constantly black pixels per 1 million pixels. Singapore monitor section checked on Dec 28, 2026 does not publish a dark-dot count.</td>
+                                <td>Germany: the page attributes the tolerance table to ISO 9241-307 and says displays today usually have pixel fault class II. Per 1 million pixels, class II: Fehlertyp 1, constantly lit pixel, 2. Fehlertyp 2, constantly black pixel, 2. Fehlertyp 3, defective sub-pixel, 10. The detailed resolution table does not print a class name beside these rows. The 1920 x 1080 row is 4 constantly lit pixels, 4 constantly black pixels, and 20 defective sub-pixels. Other printed rows include 3840 x 2160: 16, 16, 80; 2560 x 1440: 8, 8, 40; 1366 x 768: 2, 2, 10. Cluster: two or more faults inside an area of 5 x 5 pixels. The page says a cluster pixel fault creates a warranty claim. Singapore: monitor warranty period listed: 36 months. The monitor section says: “The Zero Bright-Dot Warranty entitles the Monitor to a 1-to-1 exchange service.” The page checked on December 28, 2026 does not state a 7-day Zero Bright-Dot window. The Home Appliances black-dot sentence is not used as a monitor allowance. The US warranty page does not publish a monitor pixel threshold.</td>
+                                <td>
+                                    <a href="https://www.samsung.com/de/support/displays/pixelfehler-monitore/" rel="noopener noreferrer" target="_blank">Samsung TFT pixel defects (Germany)</a><br>
+                                    <a href="https://www.samsung.com/sg/support/warranty/" rel="noopener noreferrer" target="_blank">Samsung warranty (Singapore)</a><br>
+                                    <a href="https://www.samsung.com/us/support/warranty/" rel="noopener noreferrer" target="_blank">Samsung warranty (US)</a>
+                                </td>
+                            </tr>
+                            <tr>
                                 <th scope="row">ASUS</th>
-                                <td>“A bright dot is a sub-pixel defect that is permanently &quot;on&quot;, displaying a colored (red, green or blue) spot on the display at all times. A dark dot is a sub-pixel defect that is permanently &quot;off&quot;. Please note that dark dots are not included in the ZBD program.” ASUS “backs select LCD displays with a Zero Bright Dot guarantee” and may repair or replace a unit whose performance “falls outside of the Pixel Acceptance Detail.” No day count is stated in the article text. Covered models are not listed there; the page says to refer to the product warranty card or contact ASUS.</td>
+                                <td>Zero Bright Dot. Last Update on the page: 2017/05/17.</td>
+                                <td>Zero Bright Dot on select LCD displays. No numeric bright-dot count is stated in the article text.</td>
+                                <td>Dark dots are not included in the ZBD program. No numeric dark-dot threshold is stated.</td>
+                                <td>“ASUS backs select LCD displays with a Zero Bright Dot guarantee”. “If your select LCD display performance falls outside of the Pixel Acceptance Detail (see below), ASUS may repair or replace the unit.” The article text checked on December 28, 2026 does not include a numeric Pixel Acceptance Detail table. “A bright dot is a sub-pixel defect that is permanently "on", displaying a colored (red, green or blue) spot on the display at all times. A dark dot is a sub-pixel defect that is permanently "off". Please note that dark dots are not included in the ZBD program.” Covered models: refer to the product warranty card or contact ASUS.</td>
                                 <td><a href="https://www.asus.com/us/support/article/696/" rel="noopener noreferrer" target="_blank">ASUS Zero Bright Dot</a></td>
                             </tr>
                             <tr>
-                                <th scope="row">Samsung</th>
-                                <td>Singapore’s monitor terms: “Your Samsung monitor (the “Monitor”) is covered by a Zero Bright-Dot Warranty for a period of 7 days from the date of original retail purchase under normal use,” and “The Zero Bright-Dot Warranty entitles the Monitor to a 1-to-1 exchange service.” Bright dots are defined there as pixels that are always lit or “on.” Televisions on the same page have a separate 7-day, 1-to-1 Zero Bright-Dot Warranty. These are Singapore’s published terms; other countries differ. The sentence “Black Dots” not exceeding 7 dots “are within factory specification and are not considered a defect” appears in the Home Appliances limited warranty on that page, not in the Monitor section, so it is not stated here as a monitor allowance. Samsung’s German article on TFT pixel defects is in German.</td>
+                                <th scope="row">MSI</th>
+                                <td>Official MSI monitor warranty page. Live check on December 28, 2026: HTTP 403. The policy text was not readable from the live page today.</td>
+                                <td>MSI's official monitor warranty page could not be read on Dec 28, 2026. No MSI bright-dot or dark-dot number is published here as verified today. Check https://www.msi.com/page/warranty/monitor for the model and region.</td>
+                                <td>MSI's official monitor warranty page could not be read on Dec 28, 2026. No MSI bright-dot or dark-dot number is published here as verified today. Check https://www.msi.com/page/warranty/monitor for the model and region.</td>
+                                <td>No numeric MSI threshold is published here as verified on December 28, 2026. OLED note, official MSI news, not a pixel-count policy: the February 06, 2024 article says MSI guarantees a 3-year warranty on listed OLED panels and that this warranty includes protection against burn-in. That burn-in statement is not a dead-pixel threshold.</td>
                                 <td>
-                                    <a href="https://www.samsung.com/sg/support/warranty/" rel="noopener noreferrer" target="_blank">Samsung warranty (Singapore)</a><br>
-                                    <a href="https://www.samsung.com/de/support/displays/pixelfehler-monitore/" rel="noopener noreferrer" target="_blank">Samsung TFT pixel defects (Germany, German)</a>
+                                    <a href="https://www.msi.com/page/warranty/monitor" rel="noopener noreferrer" target="_blank">MSI monitor warranty</a><br>
+                                    <a href="https://www.msi.com/news/detail/3-Year-Burn-in-Warranty-for-MSI-OLED-Monitors-143207" rel="noopener noreferrer" target="_blank">MSI OLED burn-in warranty news</a>
                                 </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">BenQ</th>
+                                <td>LCD Monitor Pixel Policy, including Zero Bright Dot Guarantee (ZBD).</td>
+                                <td>ZBD: “Even if only one bright pixel is found, a free monitor exchange is guaranteed during the Limited Warranty period.” Models exclusive of ZBD: smaller than 1920x1080 bright sub-pixel 3; Full HD 1920x1080 bright 2; Quad HD 2560x1440 bright 2; Ultra HD 3840x2160 bright 2.</td>
+                                <td>Models exclusive of ZBD: smaller than 1920x1080 dark sub-pixel 3; Full HD 1920x1080 dark 5; Quad HD 2560x1440 dark 5; Ultra HD 3840x2160 dark 5.</td>
+                                <td>ZBD applicable models: PV/SW/PD models, not including PD2500Q, PD2710QC, PD3200U and SW271. ZBD warranty period stated in that criteria block: 30 days from date of purchase. Usage conditions: ambient illuminance more than 200 lux, viewing distance more than 35 cm. Totals for models exclusive of ZBD: smaller than 1920x1080 total allowable sub-pixel 5; Full HD, Quad HD, and Ultra HD total 5. Note on the page: specification is subject to change without notice and may vary from different regions. BenQ definitions: white is a bright/hot sub-pixel (always ON); black is a dark sub-pixel (always OFF); red, green or blue is a stuck sub-pixel.</td>
+                                <td><a href="https://www.benq.com/en-us/support/registration-warranty/warranty-information/monitor.html" rel="noopener noreferrer" target="_blank">BenQ monitor warranty</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Acer</th>
+                                <td>What Is the Acer Policy on Defective or Stuck Pixel on My LCD Display?</td>
+                                <td>General policy, printed as inequalities, for SXGA, HD, HD+, FHD, WUXGA, WFHD, QHD, WQHD, WQHD+ and UHD: Bright Sub-Pixel &lt; 2. Premium Model Policy for BM Series and ConceptD CP3, CP5, CP7 and CM3: Bright Sub-Pixel 0.</td>
+                                <td>General policy: Dark Sub-Pixel &lt; 5. Premium Model Policy: Dark Sub-Pixel &lt; 5.</td>
+                                <td>Bright sub-pixel: a sub-pixel displayed as a small white dot on a black pattern. Dark sub-pixel: a sub-pixel displayed as a small black dot on a white pattern. Replacement during the limited warranty if the number of dead pixels is greater than the allowable number. General policy total: Total Sub-Pixel &lt; 5. Premium total: Total Sub-Pixel &lt; 5. A sub-pixel less than or equal to 0.5 of a sub-pixel is excluded. Warranty duration and specification may vary by region.</td>
+                                <td><a href="https://community.acer.com/en/kb/articles/581-defective-or-stuck-pixels" rel="noopener noreferrer" target="_blank">Acer defective or stuck pixels</a></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+                <p class="dpt-matrix-stamp">Last verified: Dec 28, 2026.</p>
                 <p>Limits differ by brand, model, and country. Check the policy for the exact model before the return window closes.</p>
+
+                <div id="pixel-classification">
+                    <h3>Dead vs stuck vs hot vs subpixel</h3>
+                    <p>A dead pixel stays black because it never turns on. A stuck pixel stays red, green or blue. A hot pixel stays white because it never turns off. A subpixel fault is only one of the red, green or blue parts of a pixel. Dell calls an always-white pixel a bright pixel and an always-black pixel a dark or dead pixel. BenQ calls an always-on white sub-pixel a bright/hot sub-pixel, and an always-off black sub-pixel a dark sub-pixel.</p>
+                    <figure class="dpt-figure">
+                        <img src="/assets/img/dead-pixel-types-dead-stuck-hot.png" width="1600" height="739" loading="lazy" decoding="async"
+                             alt="Dead pixel types. A dead pixel is always black because it never turns on. A stuck pixel locks on red, green, or blue. A hot pixel stays white because it never turns off.">
+                    </figure>
+                </div>
+
+                <div id="unstick-rma">
+                    <h3>Unstick vs RMA decision tree</h3>
+                    <ol>
+                        <li>Clean the glass first with the <a href="/clean-screen.html">clean screen</a> page, so dust does not pass for a dead pixel.</li>
+                        <li>If the spot is always black on white and on red, green and blue, treat it as a dead pixel. Dell says a dead pixel cannot be fixed and says not to use pixel-fixing software or press on the screen.</li>
+                        <li>If the spot stays red, green, blue or white, it is a stuck or hot pixel. The stuck pixel fixer on this page is optional, keeps its seizure warning, and is not guaranteed.</li>
+                        <li>Count the marked spots and compare them with the maker row for the exact model and country.</li>
+                        <li>If the count is outside that maker's published rule, use the Warranty Claim Checklist and contact the seller or maker before the return window closes.</li>
+                    </ol>
+                </div>
             </section>
 
             <section class="dpt-section dpt-faq" id="faq" aria-labelledby="faq-heading">
@@ -584,6 +707,61 @@
         <p id="dpt-live" class="dpt-sr" aria-live="polite"></p>
     </div>
 
+    <div id="dpt-diag" class="dpt-diag" hidden tabindex="-1" role="region" aria-label="60-second guided display defect diagnostic" data-hex="#FF0000">
+        <div id="dpt-diag-fill"></div>
+        <div class="dpt-corner-guide" data-corner="tl" hidden></div>
+        <div class="dpt-corner-guide" data-corner="tr" hidden></div>
+        <div class="dpt-corner-guide" data-corner="bl" hidden></div>
+        <div class="dpt-corner-guide" data-corner="br" hidden></div>
+        <div id="dpt-diag-markers"></div>
+        <div id="dpt-diag-chooser" hidden>
+            <p>Tag this spot</p>
+            <button type="button" data-tag="Dead">Dead (always black)</button>
+            <button type="button" data-tag="Stuck">Stuck (always red, green or blue)</button>
+            <button type="button" data-tag="Hot">Hot (always white)</button>
+        </div>
+        <div id="dpt-diag-hud" class="dpt-diag-hud">
+            <p class="dpt-diag-hud-name" id="dpt-diag-step">Step 1 of 5</p>
+            <p><span id="dpt-diag-pattern">Red</span> <span id="dpt-diag-hex">#FF0000</span></p>
+            <p id="dpt-diag-prompt">Click a spot to mark it.</p>
+            <p id="dpt-diag-time">12s</p>
+            <div class="dpt-diag-row">
+                <button type="button" id="dpt-diag-pause">Pause</button>
+                <button type="button" id="dpt-diag-prev">Previous</button>
+                <button type="button" id="dpt-diag-next">Next</button>
+                <button type="button" id="dpt-diag-exit">Exit</button>
+            </div>
+            <div class="dpt-diag-row" role="group" aria-label="Jump to diagnostic step">
+                <button type="button" data-diag-step="1" aria-pressed="true">1</button>
+                <button type="button" data-diag-step="2" aria-pressed="false">2</button>
+                <button type="button" data-diag-step="3" aria-pressed="false">3</button>
+                <button type="button" data-diag-step="4" aria-pressed="false">4</button>
+                <button type="button" data-diag-step="5" aria-pressed="false">5</button>
+            </div>
+            <div class="dpt-diag-row">
+                <button type="button" id="dpt-diag-undo">Undo</button>
+                <button type="button" id="dpt-diag-clear">Clear</button>
+                <button type="button" id="dpt-diag-hide">Hide markers</button>
+                <button type="button" id="dpt-diag-show" hidden>Show markers</button>
+                <button type="button" id="dpt-diag-corners-toggle" aria-pressed="false" hidden>Corner-zone guide</button>
+            </div>
+        </div>
+        <div id="dpt-diag-results" hidden>
+            <div class="dpt-results-card">
+                <div class="dpt-diag-row" role="group" aria-label="Results controls">
+                    <button type="button" id="dpt-diag-results-prev">Previous</button>
+                    <button type="button" data-diag-step="1">1</button>
+                    <button type="button" data-diag-step="2">2</button>
+                    <button type="button" data-diag-step="3">3</button>
+                    <button type="button" data-diag-step="4">4</button>
+                    <button type="button" data-diag-step="5" aria-pressed="true">5</button>
+                    <button type="button" id="dpt-diag-results-exit">Return to page</button>
+                </div>
+                <div id="dpt-diag-claim"></div>
+            </div>
+        </div>
+    </div>
+
     <div id="dpt-warn" class="dpt-modal" hidden>
         <div class="dpt-modal-card" id="dpt-warn-card" role="dialog" aria-modal="true" aria-labelledby="dpt-warn-title" aria-describedby="dpt-warn-desc">
             <p class="dpt-modal-flag">Photosensitive epilepsy warning</p>
@@ -604,6 +782,8 @@
             </div>
         </div>
     </div>
+
+    <div id="dpt-claim-print-root" hidden></div>
 
     <script src="/assets/js/dead-pixel-test.js"></script>
 </body>
