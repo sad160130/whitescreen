@@ -733,19 +733,19 @@
 }
 
 @media print {
-    html,
-    body {
+    html:has(body.dpt-printing-claim),
+    body.dpt-printing-claim {
         height: auto !important;
         overflow: visible !important;
         background: #ffffff !important;
     }
 
-    body > * {
+    body.dpt-printing-claim > *:not(#dpt-claim-print-root) {
         display: none !important;
     }
 
-    body > #dpt-claim-print-root,
-    body > #dpt-claim-print-root[hidden] {
+    body.dpt-printing-claim > #dpt-claim-print-root,
+    body.dpt-printing-claim > #dpt-claim-print-root[hidden] {
         display: block !important;
         position: static !important;
         width: 100%;
@@ -753,13 +753,36 @@
         overflow: visible !important;
         background: #ffffff;
         color: #000000;
+        font-size: 10pt;
+        line-height: 1.3;
     }
 
-    #dpt-claim-print-root .dpt-claim-panel {
+    body.dpt-printing-claim #dpt-claim-print-root .dpt-claim-panel {
         max-width: none;
         margin: 0;
         padding: 0;
         border: 0;
         box-shadow: none;
+    }
+
+    body.dpt-printing-claim #dpt-claim-print-root h1,
+    body.dpt-printing-claim #dpt-claim-print-root h2,
+    body.dpt-printing-claim #dpt-claim-print-root h3 {
+        font-size: 12pt;
+        line-height: 1.25;
+        margin: 0 0 4pt;
+    }
+
+    body.dpt-printing-claim #dpt-claim-print-root p,
+    body.dpt-printing-claim #dpt-claim-print-root li,
+    body.dpt-printing-claim #dpt-claim-print-root pre {
+        margin: 0 0 3pt;
+        font-size: 10pt;
+        line-height: 1.3;
+    }
+
+    body.dpt-printing-claim #dpt-claim-print-root ol {
+        margin: 0 0 4pt;
+        padding-left: 1.1rem;
     }
 }

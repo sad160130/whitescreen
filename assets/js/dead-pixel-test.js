@@ -1123,9 +1123,15 @@
         root.hidden = true;
     }
 
+    function cleanupPrintClaim() {
+        document.body.classList.remove('dpt-printing-claim');
+    }
+
     function printSummary(wrap) {
         fillPrintRoot(wrap);
+        document.body.classList.add('dpt-printing-claim');
         window.print();
+        setTimeout(cleanupPrintClaim, 1000);
     }
 
     function openDiagnostic() {
@@ -1259,6 +1265,7 @@
         });
         overlay.addEventListener('pointerup', onOverlayPointer);
         document.addEventListener('keydown', onKey);
+        window.addEventListener('afterprint', cleanupPrintClaim);
         $('dpt-diag-show').hidden = true;
         $('dpt-diag-corners-toggle').hidden = true;
     }
