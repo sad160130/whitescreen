@@ -123,6 +123,16 @@
     background: var(--color-white);
 }
 
+.dpt-matrix {
+    min-width: 980px;
+}
+
+.dpt-matrix th,
+.dpt-matrix td {
+    min-width: 8.5rem;
+    overflow-wrap: anywhere;
+}
+
 .dpt-table th,
 .dpt-table td {
     text-align: left;
@@ -393,6 +403,15 @@
     .dpt-hud-help {
         display: none;
     }
+
+    .dpt-matrix {
+        min-width: 0;
+    }
+
+    .dpt-matrix th,
+    .dpt-matrix td {
+        min-width: 0;
+    }
 }
 
 .dpt-figure {
@@ -453,4 +472,286 @@
     overflow-wrap: anywhere;
     font-family: inherit;
     font-size: inherit;
+}
+
+/* Guided diagnostic, claim checklist, and warranty matrix. */
+
+.dpt-diag-card {
+    max-width: 46rem;
+    padding: var(--space-lg);
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-medium);
+    border-radius: var(--radius-lg);
+}
+
+.dpt-diag-card p {
+    margin-bottom: var(--space-md);
+}
+
+#dpt-diag[hidden],
+#dpt-diag-chooser[hidden],
+#dpt-diag-results[hidden],
+#dpt-claim-panel[hidden] {
+    display: none !important;
+}
+
+#dpt-diag {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: crosshair;
+}
+
+#dpt-diag-fill {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.dpt-diag-hud {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: min(640px, calc(100% - 16px));
+    max-height: 46vh;
+    overflow: auto;
+    padding: 10px 12px;
+    border-radius: var(--radius-lg);
+    background: rgba(0, 0, 0, 0.78);
+    color: #ffffff;
+}
+
+#dpt-diag.is-light-bg .dpt-diag-hud {
+    background: rgba(255, 255, 255, 0.9);
+    color: #1c1c1c;
+}
+
+.dpt-diag-hud p {
+    margin: 0 0 6px;
+    font-size: var(--font-size-sm);
+}
+
+.dpt-diag-hud-name {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.dpt-diag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.dpt-diag-hud button,
+.dpt-diag-chooser button,
+.dpt-results-card button,
+.dpt-claim-actions button,
+.dpt-rma-list button {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--color-gray-medium);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+}
+
+#dpt-diag.is-light-bg .dpt-diag-hud button {
+    background: #ffffff;
+    color: #1c1c1c;
+}
+
+.dpt-diag-hud button[aria-pressed="true"],
+.dpt-results-card button[aria-pressed="true"] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #ffffff;
+}
+
+.dpt-marker {
+    position: absolute;
+    z-index: 3;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #000000;
+    background: transparent;
+    pointer-events: none;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+    text-shadow: 0 0 2px #000000, 0 0 4px #000000;
+}
+
+#dpt-diag.is-light-bg .dpt-marker {
+    border-color: #000000;
+    box-shadow: 0 0 0 2px #ffffff;
+    color: #000000;
+    text-shadow: 0 0 2px #ffffff, 0 0 4px #ffffff;
+}
+
+#dpt-diag.markers-hidden .dpt-marker {
+    display: none;
+}
+
+.dpt-corner-guide {
+    position: absolute;
+    z-index: 2;
+    width: 18%;
+    height: 18%;
+    pointer-events: none;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: transparent;
+}
+
+.dpt-corner-guide[data-corner="tl"] { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.dpt-corner-guide[data-corner="tr"] { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+.dpt-corner-guide[data-corner="bl"] { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+.dpt-corner-guide[data-corner="br"] { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+#dpt-diag-chooser {
+    position: absolute;
+    z-index: 6;
+    min-width: 220px;
+    padding: 10px;
+    background: #ffffff;
+    color: #1c1c1c;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xl);
+    cursor: default;
+}
+
+#dpt-diag-chooser p {
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+#dpt-diag-chooser button {
+    display: block;
+    width: 100%;
+    margin: 4px 0;
+}
+
+#dpt-diag.is-results .dpt-diag-hud {
+    display: none;
+}
+
+#dpt-diag-results {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    overflow: auto;
+    padding: 16px;
+    background: #f7f6fb;
+    color: var(--color-charcoal);
+    cursor: default;
+}
+
+.dpt-results-card,
+.dpt-claim-panel {
+    max-width: 52rem;
+    margin: 0 auto 16px;
+    padding: var(--space-lg);
+    background: #ffffff;
+    border: 1px solid var(--color-gray-medium);
+    border-radius: var(--radius-lg);
+}
+
+.dpt-claim-panel h3,
+.dpt-results-card h2 {
+    margin-bottom: var(--space-sm);
+}
+
+.dpt-claim-panel label,
+.dpt-results-card label {
+    display: block;
+    margin: 0.5rem 0;
+}
+
+.dpt-claim-panel select,
+.dpt-results-card select,
+.dpt-claim-copy {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    margin: 0.35rem 0 0.75rem;
+}
+
+.dpt-claim-copy {
+    min-height: 10rem;
+    font-family: inherit;
+}
+
+.dpt-rma-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.dpt-rma-list li {
+    margin: 0.4rem 0;
+}
+
+.dpt-rma-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.dpt-tier-list {
+    margin: 0.4rem 0 0.6rem 1.1rem;
+}
+
+.dpt-matrix-stamp {
+    margin-top: var(--space-md);
+    font-weight: 600;
+}
+
+#pixel-classification,
+#unstick-rma {
+    margin-top: var(--space-xl);
+}
+
+@media (max-width: 640px) {
+    .dpt-diag-hud {
+        max-height: 52vh;
+    }
+}
+
+@media print {
+    body.dpt-print-claim * {
+        visibility: hidden !important;
+    }
+
+    body.dpt-print-claim #dpt-claim-print,
+    body.dpt-print-claim #dpt-claim-print * {
+        visibility: visible !important;
+    }
+
+    body.dpt-print-claim #dpt-claim-print {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff;
+        color: #000000;
+    }
+
+    body.dpt-print-claim .dpt-claim-actions,
+    body.dpt-print-claim .no-print {
+        display: none !important;
+    }
 }
