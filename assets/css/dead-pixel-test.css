@@ -491,7 +491,8 @@
 #dpt-diag[hidden],
 #dpt-diag-chooser[hidden],
 #dpt-diag-results[hidden],
-#dpt-claim-panel[hidden] {
+#dpt-claim-panel[hidden],
+#dpt-claim-print-root[hidden] {
     display: none !important;
 }
 
@@ -732,26 +733,33 @@
 }
 
 @media print {
-    body.dpt-print-claim * {
-        visibility: hidden !important;
+    html,
+    body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
     }
 
-    body.dpt-print-claim #dpt-claim-print,
-    body.dpt-print-claim #dpt-claim-print * {
-        visibility: visible !important;
+    body > * {
+        display: none !important;
     }
 
-    body.dpt-print-claim #dpt-claim-print {
-        position: absolute;
-        left: 0;
-        top: 0;
+    body > #dpt-claim-print-root,
+    body > #dpt-claim-print-root[hidden] {
+        display: block !important;
+        position: static !important;
         width: 100%;
+        height: auto !important;
+        overflow: visible !important;
         background: #ffffff;
         color: #000000;
     }
 
-    body.dpt-print-claim .dpt-claim-actions,
-    body.dpt-print-claim .no-print {
-        display: none !important;
+    #dpt-claim-print-root .dpt-claim-panel {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
     }
 }

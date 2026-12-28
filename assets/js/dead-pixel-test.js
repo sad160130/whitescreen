@@ -684,6 +684,7 @@
     var patternIndex = 0;
     var remaining = 0;
     var paused = false;
+    var pausedBeforeChooser = false;
     var running = false;
     var tickTimer = null;
     var lastTick = 0;
@@ -809,6 +810,7 @@
 
     function showChooser(x, y) {
         pending = { x: x, y: y };
+        pausedBeforeChooser = paused;
         paused = true;
         chooser.hidden = false;
         var left = Math.min(Math.max(8, x + 16), Math.max(8, overlay.clientWidth - 240));
@@ -836,7 +838,7 @@
             hex: p ? p.hex : overlay.getAttribute('data-hex')
         });
         hideChooser();
-        paused = false;
+        paused = pausedBeforeChooser;
         lastTick = Date.now();
         renderMarkers();
         renderHud();
@@ -990,7 +992,6 @@
         host.classList.add('dpt-claim-host');
         host.innerHTML = '';
         var wrap = document.createElement('div');
-        wrap.id = host.id === 'dpt-page-claim' ? 'dpt-claim-print' : '';
         wrap.className = 'dpt-claim-panel';
         wrap.innerHTML =
             '<h3>Warranty Claim Checklist</h3>' +
@@ -1080,15 +1081,51 @@
         }
     }
 
+    function rmaState(wrap) {
+        var labels = [
+            'Invoice or order date',
+            'Serial number',
+            'Macro photo of the spot, with a coin or ruler in the frame',
+            'Room-light note: lights on or off, and whether the spot was visible at normal viewing distance',
+            'Return-window check: confirm the seller or maker return window before it closes'
+        ];
+        var boxes = wrap ? wrap.querySelectorAll('input[type="checkbox"]') : [];
+        return labels.map(function (label, i) {
+            return { label: label, checked: !!(boxes[i] && boxes[i].checked) };
+        });
+    }
+
+    function fillPrintRoot(wrap) {
+        var root = $('dpt-claim-print-root');
+        if (!root) return;
+        if (!testDate) testDate = localDateString();
+        var select = wrap ? wrap.querySelector('select') : null;
+        var brand = select ? select.value : '';
+        var c = counts();
+        var rma = rmaState(wrap);
+        var html = '<div class="dpt-claim-panel" id="dpt-claim-print">' +
+            '<h1>Warranty Claim Checklist</h1>' +
+            '<p>WhiteScreen.wiki does not repair dead or stuck pixels and does not guarantee a pixel fix or a warranty replacement.</p>' +
+            '<p>Detected screen resolution: ' + screen.width + ' x ' + screen.height + '</p>' +
+            '<p>devicePixelRatio: ' + window.devicePixelRatio + '</p>' +
+            '<p>Test date: ' + testDate + '</p>' +
+            '<p>Marked Dead: ' + c.Dead + '. Marked Stuck: ' + c.Stuck + '. Marked Hot: ' + c.Hot + '.</p>' +
+            '<pre class="dpt-marker-list"></pre>' +
+            '<p>Brand: ' + (brand || 'None selected') + '</p>' +
+            '<div class="dpt-claim-compare">' + (brand ? comparisonHtml(brand) : '<p>' + COMPARE_LINE + '</p>') + '</div>' +
+            '<h2>RMA documentation checklist</h2><ol class="dpt-rma-list">';
+        rma.forEach(function (item) {
+            html += '<li>' + (item.checked ? '[x] ' : '[ ] ') + item.label + '</li>';
+        });
+        html += '</ol></div>';
+        root.innerHTML = html;
+        root.querySelector('.dpt-marker-list').textContent = markerLines();
+        root.hidden = true;
+    }
+
     function printSummary(wrap) {
-        var existing = $('dpt-claim-print');
-        if (existing && existing !== wrap) existing.removeAttribute('id');
-        wrap.id = 'dpt-claim-print';
-        document.body.classList.add('dpt-print-claim');
+        fillPrintRoot(wrap);
         window.print();
-        setTimeout(function () {
-            document.body.classList.remove('dpt-print-claim');
-        }, 300);
     }
 
     function openDiagnostic() {
