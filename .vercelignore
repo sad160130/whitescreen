@@ -1,3 +1,4 @@
 # Not part of the site: linter, its test fixtures and copy-paste snippets.
 scripts/
 snippets/
+extensions/
